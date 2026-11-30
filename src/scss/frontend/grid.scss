@@ -1,0 +1,65 @@
+// Blocco BEM: .wpsac-grid
+// Griglia di contenuti riservati (blocco "Reserved content grid").
+// Elementi: __filters, __filter, __items, __empty, __pagination.
+// Modificatori: __filter--current; --{slug del tipo} (per il tema).
+// Dipendenze: _variables.scss; le card usano .wpsac-card.
+
+@use "variables" as *;
+
+.wpsac-grid {
+	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-border: #{$wpsac-border};
+	--wpsac-radius: #{$wpsac-radius};
+	--wpsac-grid-gap: 1.5rem;
+
+	margin: 1.5rem 0;
+
+	&__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1.25rem;
+	}
+
+	&__filter {
+		padding: 0.35rem 0.9rem;
+		border: 1px solid var(--wpsac-border);
+		border-radius: 999px;
+		color: inherit;
+		font-size: 0.9em;
+		text-decoration: none;
+
+		&--current,
+		&:hover,
+		&:focus-visible {
+			border-color: var(--wpsac-accent);
+			color: var(--wpsac-accent);
+		}
+	}
+
+	&__items {
+		display: grid;
+		grid-template-columns: repeat(var(--wpsac-grid-columns, 3), minmax(0, 1fr));
+		gap: var(--wpsac-grid-gap);
+
+		@media (max-width: 900px) {
+			grid-template-columns: repeat(min(var(--wpsac-grid-columns, 3), 2), minmax(0, 1fr));
+		}
+
+		@media (max-width: 560px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&__empty {
+		margin: 0;
+		opacity: 0.8;
+	}
+
+	&__pagination {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+	}
+}

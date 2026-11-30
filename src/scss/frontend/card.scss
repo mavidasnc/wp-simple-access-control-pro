@@ -1,0 +1,115 @@
+// Blocco BEM: .wpsac-card
+// Card di un elemento riservato nella griglia.
+// Elementi: __media, __video, __body, __title, __title-link, __terms,
+//           __description, __downloads, __download, __download-link,
+//           __download-icon, __download-meta.
+// Modificatori: __media--video.
+// Dipendenze: _variables.scss
+
+@use "variables" as *;
+
+.wpsac-card {
+	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-border: #{$wpsac-border};
+	--wpsac-radius: #{$wpsac-radius};
+
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--wpsac-border);
+	border-radius: var(--wpsac-radius);
+	background: #fff;
+	color: $wpsac-text;
+
+	&__media {
+		display: block;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background: rgba(0, 0, 0, 0.04);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		&--video {
+			aspect-ratio: 16 / 9;
+
+			iframe {
+				width: 100%;
+				height: 100%;
+			}
+		}
+	}
+
+	&__video {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	&__body {
+		flex: 1;
+		padding: 1rem 1rem 0.5rem;
+	}
+
+	&__title {
+		margin: 0 0 0.35rem;
+		font-size: 1.05em;
+		line-height: 1.3;
+	}
+
+	&__title-link {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--wpsac-accent);
+		}
+	}
+
+	&__terms {
+		margin: 0 0 0.5rem;
+		font-size: 0.8em;
+		opacity: 0.7;
+	}
+
+	&__description {
+		margin: 0;
+		font-size: 0.9em;
+	}
+
+	&__downloads {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0.5rem 1rem 1rem;
+		list-style: none;
+	}
+
+	// Icona a sinistra, nome e dettagli (tipo, peso) uno sotto l'altro.
+	&__download-link {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 0.4rem;
+		color: var(--wpsac-accent);
+		font-weight: 600;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+
+	&__download-icon {
+		grid-row: span 2;
+		font-weight: 400;
+	}
+
+	&__download-meta {
+		font-size: 0.8em;
+		font-weight: 400;
+		opacity: 0.7;
+	}
+}

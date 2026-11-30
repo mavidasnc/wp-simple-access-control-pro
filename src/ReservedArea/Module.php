@@ -16,14 +16,20 @@ use WPSimpleAccessControl\Frontend\LoginRenderer;
 use WPSimpleAccessControl\Infrastructure\Container;
 use WPSimpleAccessControl\Infrastructure\Repository\AccessRuleRepository;
 use WPSimpleAccessControl\Logging\AccessLogger;
+use WPSimpleAccessControl\ReservedArea\Account\AccountHandler;
 use WPSimpleAccessControl\ReservedArea\Admin\ConfigRestController;
 use WPSimpleAccessControl\ReservedArea\Admin\ReservedAreaMenu;
 use WPSimpleAccessControl\ReservedArea\Blocks\BlockRegistrar;
+use WPSimpleAccessControl\ReservedArea\Blocks\ContentGridBlock;
+use WPSimpleAccessControl\ReservedArea\Blocks\DashboardBlock;
 use WPSimpleAccessControl\ReservedArea\Blocks\LoginFormBlock;
+use WPSimpleAccessControl\ReservedArea\Blocks\MyAccountBlock;
 use WPSimpleAccessControl\ReservedArea\Blocks\RegistrationFormBlock;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigSanitizer;
+use WPSimpleAccessControl\ReservedArea\Content\ItemDisplay;
 use WPSimpleAccessControl\ReservedArea\Content\ItemMeta;
+use WPSimpleAccessControl\ReservedArea\Content\ItemPresenter;
 use WPSimpleAccessControl\ReservedArea\Content\PostTypeRegistrar;
 use WPSimpleAccessControl\ReservedArea\Download\AttachmentGuard;
 use WPSimpleAccessControl\ReservedArea\Download\DownloadEndpoint;
@@ -129,6 +135,28 @@ final class Module {
 			)
 		);
 		$container->set( LoginFormBlock::class, static fn( Container $c ): LoginFormBlock => new LoginFormBlock( $c->get( LoginRenderer::class ) ) );
+		$container->set( ItemPresenter::class, static fn( Container $c ): ItemPresenter => new ItemPresenter( $c->get( ConfigRepository::class ), $c->get( DownloadEndpoint::class ) ) );
+		$container->set( ItemDisplay::class, static fn( Container $c ): ItemDisplay => new ItemDisplay( $c->get( ConfigRepository::class ), $c->get( ItemPresenter::class ) ) );
+		$container->set(
+			ContentGridBlock::class,
+			static fn( Container $c ): ContentGridBlock => new ContentGridBlock(
+				$c->get( ConfigRepository::class ),
+				$c->get( ContentAccess::class ),
+				$c->get( ItemPresenter::class ),
+				$c->get( LoginRenderer::class )
+			)
+		);
+		$container->set(
+			DashboardBlock::class,
+			static fn( Container $c ): DashboardBlock => new DashboardBlock(
+				$c->get( ConfigRepository::class ),
+				$c->get( ContentAccess::class ),
+				$c->get( RoleManager::class ),
+				$c->get( LoginRenderer::class )
+			)
+		);
+		$container->set( AccountHandler::class, static fn( Container $c ): AccountHandler => new AccountHandler( $c->get( RoleManager::class ) ) );
+		$container->set( MyAccountBlock::class, static fn( Container $c ): MyAccountBlock => new MyAccountBlock( $c->get( RoleManager::class ), $c->get( LoginRenderer::class ) ) );
 		$container->set(
 			BlockRegistrar::class,
 			static fn( Container $c ): BlockRegistrar => new BlockRegistrar(
@@ -138,6 +166,9 @@ final class Module {
 					// I renderer si creano solo quando un blocco viene davvero disegnato.
 					'registration-form' => static fn( $attributes ): string => $c->get( RegistrationFormBlock::class )->render( $attributes ),
 					'login-form'        => static fn( $attributes ): string => $c->get( LoginFormBlock::class )->render( $attributes ),
+					'reserved-grid'     => static fn( $attributes ): string => $c->get( ContentGridBlock::class )->render( $attributes ),
+					'area-dashboard'    => static fn( $attributes ): string => $c->get( DashboardBlock::class )->render( $attributes ),
+					'my-account'        => static fn( $attributes ): string => $c->get( MyAccountBlock::class )->render( $attributes ),
 				)
 			)
 		);
@@ -146,6 +177,8 @@ final class Module {
 		$container->get( RegistrationHandler::class )->register();
 		$container->get( Notifier::class )->register();
 		$container->get( BlockRegistrar::class )->register();
+		$container->get( ItemDisplay::class )->register();
+		$container->get( AccountHandler::class )->register();
 		$container->get( PostTypeRegistrar::class )->register();
 		$container->get( ItemMeta::class )->register();
 		$container->get( ProtectedStorage::class )->register();

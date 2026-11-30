@@ -1,0 +1,102 @@
+// Blocco BEM: .wpsac-dashboard
+// Dashboard dell'area riservata (blocco "Reserved area dashboard").
+// Elementi: __header, __greeting, __type, __logout, __empty, __sections,
+//           __section, __link, __icon, __label, __count.
+// Modificatori: --cards, --list.
+// Dipendenze: _variables.scss, dashicons.
+
+@use "variables" as *;
+
+.wpsac-dashboard {
+	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-border: #{$wpsac-border};
+	--wpsac-radius: #{$wpsac-radius};
+
+	margin: 1.5rem 0;
+	color: $wpsac-text;
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		margin-bottom: 1.25rem;
+	}
+
+	&__greeting {
+		margin: 0;
+		font-size: 1.25em;
+		font-weight: 600;
+	}
+
+	&__type {
+		margin-left: 0.5rem;
+		padding: 0.15rem 0.6rem;
+		border-radius: 999px;
+		background: rgba(0, 0, 0, 0.06);
+		font-size: 0.7em;
+		font-weight: 400;
+		vertical-align: middle;
+	}
+
+	&__logout {
+		color: var(--wpsac-accent);
+		font-size: 0.9em;
+	}
+
+	&__empty {
+		margin: 0;
+	}
+
+	&__sections {
+		display: grid;
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&--cards &__sections {
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	}
+
+	&__link {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		height: 100%;
+		padding: 1rem 1.25rem;
+		box-sizing: border-box;
+		border: 1px solid var(--wpsac-border);
+		border-radius: var(--wpsac-radius);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a#{&}__link:hover,
+	a#{&}__link:focus-visible {
+		border-color: var(--wpsac-accent);
+		color: var(--wpsac-accent);
+	}
+
+	&__icon {
+		flex: none;
+		color: var(--wpsac-accent);
+	}
+
+	&__label {
+		flex: 1;
+		font-weight: 600;
+	}
+
+	&__count {
+		min-width: 1.75rem;
+		padding: 0.1rem 0.5rem;
+		border-radius: 999px;
+		background: var(--wpsac-accent);
+		color: #fff;
+		font-size: 0.8em;
+		text-align: center;
+	}
+}

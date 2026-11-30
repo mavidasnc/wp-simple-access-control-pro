@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpsac/area-dashboard",
+	"title": "Reserved area dashboard",
+	"category": "widgets",
+	"icon": "dashboard",
+	"description": "Greets the user and lists the sections of the reserved area they can access.",
+	"keywords": [ "reserved area", "dashboard", "sections" ],
+	"textdomain": "wp-simple-access-control",
+	"attributes": {
+		"sections": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"contentType": { "type": "string" },
+					"pageId": { "type": "number" },
+					"label": { "type": "string" }
+				}
+			}
+		},
+		"layout": { "type": "string", "enum": [ "cards", "list" ], "default": "cards" },
+		"showCounts": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "align": [ "wide" ] },
+	"editorScript": "wpsac-blocks",
+	"style": "wpsac-frontend"
+}

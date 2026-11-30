@@ -52,62 +52,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</p>
 
 		<?php foreach ( $args['fields'] as $wpsac_field ) : ?>
-			<?php
-			$wpsac_error_id = $wpsac_field['id'] . '-error';
-			$wpsac_invalid  = '' !== $wpsac_field['error'] ? ' aria-invalid="true" aria-describedby="' . esc_attr( $wpsac_error_id ) . '"' : '';
-			$wpsac_required = $wpsac_field['required'] ? ' required' : '';
-			?>
-			<div class="wpsac-register__field wpsac-register__field--<?php echo esc_attr( $wpsac_field['type'] ); ?>">
-				<?php if ( 'privacy' === $wpsac_field['type'] || 'checkbox' === $wpsac_field['type'] ) : ?>
-					<label class="wpsac-register__label wpsac-register__label--inline">
-						<input type="checkbox" name="<?php echo esc_attr( $wpsac_field['name'] ); ?>" id="<?php echo esc_attr( $wpsac_field['id'] ); ?>" value="1"<?php checked( '1', $wpsac_field['value'] ); ?><?php echo $wpsac_required . $wpsac_invalid; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributi costruiti sopra con esc_attr(). ?> />
-						<span class="wpsac-register__choice">
-							<?php echo esc_html( $wpsac_field['label'] ); ?>
-							<?php if ( ! empty( $wpsac_field['link'] ) ) : ?>
-								<a class="wpsac-register__link" href="<?php echo esc_url( $wpsac_field['link'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Read the privacy policy', 'wp-simple-access-control' ); ?></a>
-							<?php endif; ?>
-						</span>
-					</label>
-				<?php elseif ( 'radio' === $wpsac_field['type'] ) : ?>
-					<fieldset class="wpsac-register__group"<?php echo $wpsac_invalid; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- costruito sopra con esc_attr(). ?>>
-						<legend class="wpsac-register__label"><?php echo esc_html( $wpsac_field['label'] ); ?><?php echo $wpsac_field['required'] ? ' <span class="wpsac-register__required" aria-hidden="true">*</span>' : ''; ?></legend>
-						<?php foreach ( $wpsac_field['options'] as $wpsac_index => $wpsac_option ) : ?>
-							<label class="wpsac-register__label wpsac-register__label--inline">
-								<input type="radio" name="<?php echo esc_attr( $wpsac_field['name'] ); ?>" value="<?php echo esc_attr( $wpsac_option ); ?>"<?php checked( $wpsac_option, $wpsac_field['value'] ); ?><?php echo $wpsac_required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- valore fisso. ?> />
-								<span class="wpsac-register__choice"><?php echo esc_html( $wpsac_option ); ?></span>
-							</label>
-						<?php endforeach; ?>
-					</fieldset>
-				<?php else : ?>
-					<label class="wpsac-register__label" for="<?php echo esc_attr( $wpsac_field['id'] ); ?>">
-						<?php echo esc_html( $wpsac_field['label'] ); ?><?php echo $wpsac_field['required'] ? ' <span class="wpsac-register__required" aria-hidden="true">*</span>' : ''; ?>
-					</label>
-					<?php if ( 'textarea' === $wpsac_field['type'] ) : ?>
-						<textarea class="wpsac-register__input" name="<?php echo esc_attr( $wpsac_field['name'] ); ?>" id="<?php echo esc_attr( $wpsac_field['id'] ); ?>" rows="4"<?php echo $wpsac_required . $wpsac_invalid; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributi costruiti sopra con esc_attr(). ?>><?php echo esc_textarea( $wpsac_field['value'] ); ?></textarea>
-					<?php elseif ( 'select' === $wpsac_field['type'] ) : ?>
-						<select class="wpsac-register__input" name="<?php echo esc_attr( $wpsac_field['name'] ); ?>" id="<?php echo esc_attr( $wpsac_field['id'] ); ?>"<?php echo $wpsac_required . $wpsac_invalid; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributi costruiti sopra con esc_attr(). ?>>
-							<option value=""><?php esc_html_e( '— Choose —', 'wp-simple-access-control' ); ?></option>
-							<?php foreach ( $wpsac_field['options'] as $wpsac_option ) : ?>
-								<option value="<?php echo esc_attr( $wpsac_option ); ?>"<?php selected( $wpsac_option, $wpsac_field['value'] ); ?>><?php echo esc_html( $wpsac_option ); ?></option>
-							<?php endforeach; ?>
-						</select>
-					<?php else : ?>
-						<input class="wpsac-register__input" type="<?php echo esc_attr( $wpsac_field['type'] ); ?>" name="<?php echo esc_attr( $wpsac_field['name'] ); ?>" id="<?php echo esc_attr( $wpsac_field['id'] ); ?>" value="<?php echo esc_attr( $wpsac_field['value'] ); ?>" autocomplete="<?php echo esc_attr( $wpsac_field['autocomplete'] ); ?>"<?php echo $wpsac_required . $wpsac_invalid; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributi costruiti sopra con esc_attr(). ?> />
-					<?php endif; ?>
-				<?php endif; ?>
-
-				<?php if ( '' !== $wpsac_field['help'] ) : ?>
-					<p class="wpsac-register__help"><?php echo esc_html( $wpsac_field['help'] ); ?></p>
-				<?php endif; ?>
-
-				<?php if ( '' !== $wpsac_field['error'] ) : ?>
-					<p class="wpsac-register__field-error" id="<?php echo esc_attr( $wpsac_error_id ); ?>"><?php echo esc_html( $wpsac_field['error'] ); ?></p>
-				<?php endif; ?>
-			</div>
+			<?php echo \WPSimpleAccessControl\Support\Template::render( 'reserved-field', $wpsac_field ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML già escapato dal template. ?>
 		<?php endforeach; ?>
 
 		<p class="wpsac-register__submit">
-			<button class="wpsac-register__button" type="submit"><?php esc_html_e( 'Register', 'wp-simple-access-control' ); ?></button>
+			<button class="wpsac-button" type="submit"><?php esc_html_e( 'Register', 'wp-simple-access-control' ); ?></button>
 		</p>
 	</form>
 

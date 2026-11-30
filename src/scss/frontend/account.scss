@@ -1,0 +1,67 @@
+// Blocco BEM: .wpsac-account
+// Pagina "Il mio account" (blocco "My account").
+// Elementi: __message, __type, __section, __title, __text, __form, __actions,
+//           __logout.
+// Modificatori: __message--success, __message--error, __section--danger.
+// Dipendenze: _variables.scss; campi in .wpsac-field, pulsanti .wpsac-button.
+
+@use "variables" as *;
+
+.wpsac-account {
+	--wpsac-border: #{$wpsac-border};
+	--wpsac-error-bg: #{$wpsac-error-bg};
+	--wpsac-error-text: #{$wpsac-error-text};
+	--wpsac-radius: #{$wpsac-radius};
+
+	box-sizing: border-box;
+	max-width: 36rem;
+	margin: 2rem auto;
+	color: $wpsac-text;
+
+	&__message {
+		margin: 0 0 1.5rem;
+		padding: 0.75rem 1rem;
+		border-left: 4px solid #2f7d32;
+		border-radius: var(--wpsac-radius);
+		background: rgba(47, 125, 50, 0.08);
+
+		&--error {
+			border-left-color: var(--wpsac-error-text);
+			background: var(--wpsac-error-bg);
+			color: var(--wpsac-error-text);
+		}
+	}
+
+	&__type {
+		margin: 0 0 1.5rem;
+		opacity: 0.8;
+	}
+
+	&__section {
+		margin: 0 0 2rem;
+		padding: 0 0 2rem;
+		border-bottom: 1px solid var(--wpsac-border);
+
+		&--danger {
+			border-bottom: 0;
+		}
+	}
+
+	&__title {
+		margin: 0 0 1rem;
+		font-size: 1.2em;
+	}
+
+	&__text {
+		margin: 0 0 1rem;
+	}
+
+	&__actions {
+		margin: 1.25rem 0 0;
+	}
+
+	&__logout {
+		margin: 0;
+		font-size: 0.9em;
+	}
+}

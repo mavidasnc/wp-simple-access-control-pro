@@ -8,15 +8,21 @@ import { registerBlockType } from '@wordpress/blocks';
 
 import registrationForm from '../../../blocks/registration-form/block.json';
 import loginForm from '../../../blocks/login-form/block.json';
+import reservedGrid from '../../../blocks/reserved-grid/block.json';
+import areaDashboard from '../../../blocks/area-dashboard/block.json';
+import myAccount from '../../../blocks/my-account/block.json';
 import RegistrationFormEdit from './registration-form/edit';
 import LoginFormEdit from './login-form/edit';
+import ReservedGridEdit from './reserved-grid/edit';
+import AreaDashboardEdit from './area-dashboard/edit';
+import MyAccountEdit from './my-account/edit';
 
-registerBlockType( registrationForm, {
-	edit: RegistrationFormEdit,
-	save: () => null,
-} );
-
-registerBlockType( loginForm, {
-	edit: LoginFormEdit,
-	save: () => null,
-} );
+[
+	[ registrationForm, RegistrationFormEdit ],
+	[ loginForm, LoginFormEdit ],
+	[ reservedGrid, ReservedGridEdit ],
+	[ areaDashboard, AreaDashboardEdit ],
+	[ myAccount, MyAccountEdit ],
+].forEach( ( [ metadata, edit ] ) =>
+	registerBlockType( metadata, { edit, save: () => null } )
+);

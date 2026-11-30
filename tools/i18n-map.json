@@ -14,5 +14,8 @@
 	"src/js/blocks/registration-form/edit.js": [ "build/blocks.js" ],
 	"src/js/blocks/login-form/edit.js": [ "build/blocks.js" ],
 	"src/js/admin/reserved-area/components/EmailsTab.js": [ "build/admin-reserved-area.js" ],
-	"src/js/editor/components/ReservedFieldsPanel.js": [ "build/editor.js" ]
+	"src/js/editor/components/ReservedFieldsPanel.js": [ "build/editor.js" ],
+	"src/js/blocks/reserved-grid/edit.js": [ "build/blocks.js" ],
+	"src/js/blocks/area-dashboard/edit.js": [ "build/blocks.js" ],
+	"src/js/blocks/my-account/edit.js": [ "build/blocks.js" ]
 }

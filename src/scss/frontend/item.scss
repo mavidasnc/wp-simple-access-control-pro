@@ -1,0 +1,64 @@
+// Blocco BEM: .wpsac-item
+// Video e file in fondo alla pagina di un elemento riservato.
+// Elementi: __video, __player, __title, __downloads, __download,
+//           __download-link, __download-meta, __all.
+// Dipendenze: _variables.scss; il pulsante "Scarica tutto" usa .wpsac-button.
+
+@use "variables" as *;
+
+.wpsac-item {
+	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-border: #{$wpsac-border};
+
+	margin: 2rem 0;
+
+	&__video {
+		aspect-ratio: 16 / 9;
+		margin-bottom: 1.5rem;
+
+		iframe {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	&__player {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	&__title {
+		margin: 0 0 0.75rem;
+		font-size: 1.2em;
+	}
+
+	&__downloads {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__download {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.6rem 0;
+		border-bottom: 1px solid var(--wpsac-border);
+	}
+
+	&__download-link {
+		color: var(--wpsac-accent);
+		font-weight: 600;
+	}
+
+	&__download-meta {
+		font-size: 0.85em;
+		opacity: 0.7;
+	}
+
+	&__all {
+		margin: 1.25rem 0 0;
+	}
+}

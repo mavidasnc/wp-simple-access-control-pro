@@ -1,0 +1,51 @@
+// Blocco BEM: .wpsac-button
+// Pulsanti e link-pulsante dell'area riservata (form, download).
+// Modificatori: --secondary, --danger, --small.
+// Dipendenze: _variables.scss
+
+@use "variables" as *;
+
+.wpsac-button {
+	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-accent-contrast: #{$wpsac-accent-contrast};
+	--wpsac-radius: #{$wpsac-radius};
+
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.65rem 1.5rem;
+	border: 1px solid var(--wpsac-accent);
+	border-radius: var(--wpsac-radius);
+	background: var(--wpsac-accent);
+	color: var(--wpsac-accent-contrast);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		filter: brightness(0.92);
+		color: var(--wpsac-accent-contrast);
+	}
+
+	&--secondary {
+		background: transparent;
+		color: var(--wpsac-accent);
+
+		&:hover,
+		&:focus-visible {
+			color: var(--wpsac-accent);
+		}
+	}
+
+	&--danger {
+		border-color: $wpsac-error-text;
+		background: $wpsac-error-text;
+	}
+
+	&--small {
+		padding: 0.4rem 0.9rem;
+		font-size: 0.9em;
+	}
+}

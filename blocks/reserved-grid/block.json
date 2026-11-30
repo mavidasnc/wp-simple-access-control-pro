@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpsac/reserved-grid",
+	"title": "Reserved content grid",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Cards of a reserved content type, filtered by what the current user can see.",
+	"keywords": [ "reserved area", "downloads", "catalogue" ],
+	"textdomain": "wp-simple-access-control",
+	"attributes": {
+		"contentType": { "type": "string", "default": "" },
+		"columns": { "type": "number", "default": 3 },
+		"perPage": { "type": "number", "default": 12 },
+		"orderBy": { "type": "string", "enum": [ "date", "title", "menu_order" ], "default": "date" },
+		"order": { "type": "string", "enum": [ "desc", "asc" ], "default": "desc" },
+		"showFilters": { "type": "boolean", "default": false },
+		"showDescription": { "type": "boolean", "default": true },
+		"showDownload": { "type": "boolean", "default": true },
+		"showDownloadAll": { "type": "boolean", "default": true },
+		"showVideo": { "type": "boolean", "default": true },
+		"emptyMessage": { "type": "string", "default": "" },
+		"guestFallback": { "type": "string", "enum": [ "login", "message", "nothing" ], "default": "login" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "wpsac-blocks",
+	"style": "wpsac-frontend"
+}

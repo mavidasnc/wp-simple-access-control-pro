@@ -1,0 +1,83 @@
+// Blocco BEM: .wpsac-field
+// Campo dei form dell'area riservata (template reserved-field.php).
+// Elementi: __group, __label, __choice, __required, __input, __help, __error,
+//           __link.
+// Modificatori: --privacy, --checkbox (e uno per tipo), __label--inline.
+// Dipendenze: _variables.scss
+
+@use "variables" as *;
+
+.wpsac-field {
+	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-border: #{$wpsac-border};
+	--wpsac-error-text: #{$wpsac-error-text};
+	--wpsac-radius: #{$wpsac-radius};
+
+	margin: 0 0 1rem;
+
+	&--privacy,
+	&--checkbox {
+		margin-top: 1.25rem;
+	}
+
+	&__group {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	&__label {
+		display: block;
+		margin-bottom: 0.25rem;
+		font-weight: 600;
+
+		&--inline {
+			display: flex;
+			align-items: baseline;
+			gap: 0.5rem;
+			font-weight: 400;
+		}
+	}
+
+	&__choice {
+		flex: 1;
+	}
+
+	&__required {
+		color: var(--wpsac-error-text);
+	}
+
+	&__input {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--wpsac-border);
+		border-radius: var(--wpsac-radius);
+		font: inherit;
+
+		&[aria-invalid="true"] {
+			border-color: var(--wpsac-error-text);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wpsac-accent);
+			outline-offset: 1px;
+		}
+	}
+
+	&__help {
+		margin: 0.25rem 0 0;
+		font-size: 0.875em;
+		opacity: 0.8;
+	}
+
+	&__error {
+		margin: 0.25rem 0 0;
+		color: var(--wpsac-error-text);
+		font-size: 0.875em;
+	}
+
+	&__link {
+		color: var(--wpsac-accent);
+	}
+}

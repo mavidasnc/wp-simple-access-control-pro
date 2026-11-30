@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpsac/my-account",
+	"title": "My account",
+	"category": "widgets",
+	"icon": "admin-users",
+	"description": "Lets the user edit their profile, change the password and delete the account.",
+	"keywords": [ "account", "profile", "password", "reserved area" ],
+	"textdomain": "wp-simple-access-control",
+	"attributes": {
+		"showProfile": { "type": "boolean", "default": true },
+		"showPassword": { "type": "boolean", "default": true },
+		"showDelete": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "align": [ "wide" ] },
+	"editorScript": "wpsac-blocks",
+	"style": "wpsac-frontend"
+}

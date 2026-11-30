@@ -1,17 +1,12 @@
 // Blocco BEM: .wpsac-register
 // Form di registrazione all'area riservata (blocco "Registration form").
-// Elementi: __error, __form, __trap, __field, __group, __label, __required,
-//           __choice, __input, __help, __field-error, __submit, __button,
-//           __links, __link.
-// Modificatori: __field--privacy, __field--checkbox, __label--inline.
-// Dipendenze: _variables.scss
+// Elementi: __error, __form, __trap, __submit, __links, __link.
+// Dipendenze: _variables.scss; campi in .wpsac-field, pulsante .wpsac-button.
 
 @use "variables" as *;
 
 .wpsac-register {
 	--wpsac-accent: #{$wpsac-accent};
-	--wpsac-accent-contrast: #{$wpsac-accent-contrast};
-	--wpsac-border: #{$wpsac-border};
 	--wpsac-error-bg: #{$wpsac-error-bg};
 	--wpsac-error-text: #{$wpsac-error-text};
 	--wpsac-radius: #{$wpsac-radius};
@@ -40,90 +35,8 @@
 		overflow: hidden;
 	}
 
-	&__field {
-		margin: 0 0 1rem;
-
-		&--privacy,
-		&--checkbox {
-			margin-top: 1.25rem;
-		}
-	}
-
-	&__group {
-		margin: 0;
-		padding: 0;
-		border: 0;
-	}
-
-	&__label {
-		display: block;
-		margin-bottom: 0.25rem;
-		font-weight: 600;
-
-		&--inline {
-			display: flex;
-			align-items: baseline;
-			gap: 0.5rem;
-			font-weight: 400;
-		}
-	}
-
-	&__choice {
-		flex: 1;
-	}
-
-	&__required {
-		color: var(--wpsac-error-text);
-	}
-
-	&__input {
-		box-sizing: border-box;
-		width: 100%;
-		padding: 0.6rem 0.75rem;
-		border: 1px solid var(--wpsac-border);
-		border-radius: var(--wpsac-radius);
-		font: inherit;
-
-		&[aria-invalid="true"] {
-			border-color: var(--wpsac-error-text);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--wpsac-accent);
-			outline-offset: 1px;
-		}
-	}
-
-	&__help {
-		margin: 0.25rem 0 0;
-		font-size: 0.875em;
-		opacity: 0.8;
-	}
-
-	&__field-error {
-		margin: 0.25rem 0 0;
-		color: var(--wpsac-error-text);
-		font-size: 0.875em;
-	}
-
 	&__submit {
 		margin: 1.5rem 0 0;
-	}
-
-	&__button {
-		padding: 0.65rem 1.5rem;
-		border: 0;
-		border-radius: var(--wpsac-radius);
-		background: var(--wpsac-accent);
-		color: var(--wpsac-accent-contrast);
-		font: inherit;
-		font-weight: 600;
-		cursor: pointer;
-
-		&:hover,
-		&:focus-visible {
-			filter: brightness(0.92);
-		}
 	}
 
 	&__links {

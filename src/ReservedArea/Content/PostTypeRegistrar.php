@@ -28,6 +28,11 @@ class PostTypeRegistrar {
 	public const OPTION_REWRITE_HASH = 'wpsac_ra_rewrite_hash';
 
 	/**
+	 * Versione delle regole di rewrite del modulo: incrementarla quando se ne aggiunge o cambia una.
+	 */
+	private const RULES_VERSION = 2;
+
+	/**
 	 * Configurazione dell'area riservata.
 	 *
 	 * @var ConfigRepository
@@ -120,7 +125,7 @@ class PostTypeRegistrar {
 	 * @return string
 	 */
 	private function rewrite_hash(): string {
-		$parts = array( 'download:' . (string) $this->config->general()['download_base'] );
+		$parts = array( 'rules:' . self::RULES_VERSION, 'download:' . (string) $this->config->general()['download_base'] );
 
 		foreach ( $this->config->content_types() as $type ) {
 			$parts[] = $type->post_type() . ':' . $type->rewrite_slug;

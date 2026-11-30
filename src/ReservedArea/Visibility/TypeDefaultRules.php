@@ -113,6 +113,7 @@ class TypeDefaultRules {
 			$types[ $type->post_type() ] = array(
 				'label'     => $type->plural,
 				'userTypes' => $labels,
+				'fields'    => $type->fields,
 			);
 		}
 

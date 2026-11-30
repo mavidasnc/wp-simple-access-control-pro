@@ -25,6 +25,7 @@ final class AccessLogEntry {
 	 * @param string|null   $referer    Referer (troncato a 500 caratteri dal repository).
 	 * @param string|null   $created_at Data/ora UTC `Y-m-d H:i:s`; se null la imposta il repository.
 	 * @param int|null      $id         ID della riga, null se non ancora salvata.
+	 * @param int|null      $object_id  Oggetto coinvolto oltre al contenuto (es. il file scaricato), null se nessuno.
 	 */
 	public function __construct(
 		public readonly int $post_id,
@@ -34,6 +35,7 @@ final class AccessLogEntry {
 		public readonly ?string $user_agent = null,
 		public readonly ?string $referer = null,
 		public readonly ?string $created_at = null,
-		public readonly ?int $id = null
+		public readonly ?int $id = null,
+		public readonly ?int $object_id = null
 	) {}
 }

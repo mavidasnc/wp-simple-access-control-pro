@@ -55,6 +55,7 @@ class AccessLogRepository {
 			Schema::logs_table(),
 			array(
 				'post_id'    => $entry->post_id,
+				'object_id'  => $entry->object_id,
 				'user_id'    => $entry->user_id,
 				'ip_address' => $this->pack_ip( $entry->ip_address ),
 				'user_agent' => $this->truncate( $entry->user_agent ),
@@ -62,7 +63,7 @@ class AccessLogRepository {
 				'referer'    => $this->truncate( $entry->referer ),
 				'created_at' => $entry->created_at ?? current_time( 'mysql', true ),
 			),
-			array( '%d', '%d', '%s', '%s', '%s', '%s', '%s' )
+			array( '%d', '%d', '%d', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		return false === $result ? false : (int) $wpdb->insert_id;
@@ -266,7 +267,8 @@ class AccessLogRepository {
 				null === $row['user_agent'] ? null : (string) $row['user_agent'],
 				null === $row['referer'] ? null : (string) $row['referer'],
 				(string) $row['created_at'],
-				(int) $row['id']
+				(int) $row['id'],
+				isset( $row['object_id'] ) ? (int) $row['object_id'] : null
 			);
 		}
 

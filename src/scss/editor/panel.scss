@@ -1,6 +1,7 @@
 // Blocco BEM: .wpsac-panel
-// Pannello "Access control" nella sidebar del documento.
-// Elementi: __roles, __legend, __help, __logs-link.
+// Pannelli "Access control" e "Files" nella sidebar del documento.
+// Elementi: __roles, __legend, __help, __logs-link, __group, __files, __file,
+//           __file-name.
 // Nessuna dipendenza: usa i token CSS dell'editor WordPress.
 
 .wpsac-panel {
@@ -29,5 +30,35 @@
 	&__logs-link {
 		display: inline-block;
 		margin-top: 12px;
+	}
+
+	&__group {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+		margin-bottom: 20px;
+	}
+
+	&__files {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__file {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 4px 0;
+		border-bottom: 1px solid #e0e0e0;
+	}
+
+	&__file-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 }

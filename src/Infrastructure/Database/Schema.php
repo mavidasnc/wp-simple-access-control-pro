@@ -20,7 +20,7 @@ final class Schema {
 	/**
 	 * Versione corrente dello schema: incrementarla a ogni modifica delle tabelle.
 	 */
-	public const DB_VERSION = '1.0.0';
+	public const DB_VERSION = '1.1.0';
 
 	/**
 	 * Nome dell'opzione che memorizza la versione dello schema installato.
@@ -83,6 +83,7 @@ final class Schema {
 		$sql_logs = "CREATE TABLE {$logs} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			post_id bigint(20) unsigned NOT NULL,
+			object_id bigint(20) unsigned NULL,
 			user_id bigint(20) unsigned NULL,
 			ip_address varbinary(16) NULL,
 			user_agent varchar(500) NULL,
@@ -93,6 +94,7 @@ final class Schema {
 			KEY post_created (post_id,created_at),
 			KEY user_created (user_id,created_at),
 			KEY outcome (outcome),
+			KEY object_id (object_id),
 			KEY created_at (created_at)
 		) {$charset_collate};";
 

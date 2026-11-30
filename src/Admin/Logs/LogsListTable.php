@@ -63,6 +63,7 @@ final class LogsListTable extends \WP_List_Table {
 			'cb'         => '<input type="checkbox" />',
 			'created_at' => __( 'Date', 'wp-simple-access-control' ),
 			'post'       => __( 'Content', 'wp-simple-access-control' ),
+			'object'     => __( 'File', 'wp-simple-access-control' ),
 			'user'       => __( 'User', 'wp-simple-access-control' ),
 			'ip'         => __( 'IP address', 'wp-simple-access-control' ),
 			'outcome'    => __( 'Outcome', 'wp-simple-access-control' ),
@@ -180,6 +181,23 @@ final class LogsListTable extends \WP_List_Table {
 		}
 
 		return sprintf( '<a href="%s">%s</a>', esc_url( $link ), esc_html( get_the_title( $post ) ) );
+	}
+
+	/**
+	 * File coinvolto (download dell'area riservata), se c'è.
+	 *
+	 * @param AccessLogEntry $item Voce.
+	 * @return string
+	 */
+	protected function column_object( AccessLogEntry $item ): string {
+		if ( null === $item->object_id || 0 === $item->object_id ) {
+			return '<span class="wpsac-logs-table__muted">—</span>';
+		}
+
+		$title = get_the_title( $item->object_id );
+
+		/* translators: %d: ID of a file that no longer exists. */
+		return esc_html( '' !== $title ? $title : sprintf( __( '#%d (deleted)', 'wp-simple-access-control' ), $item->object_id ) );
 	}
 
 	/**

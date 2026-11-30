@@ -13,5 +13,6 @@
 	"src/js/admin/reserved-area/components/ImportExportTab.js": [ "build/admin-reserved-area.js" ],
 	"src/js/blocks/registration-form/edit.js": [ "build/blocks.js" ],
 	"src/js/blocks/login-form/edit.js": [ "build/blocks.js" ],
-	"src/js/admin/reserved-area/components/EmailsTab.js": [ "build/admin-reserved-area.js" ]
+	"src/js/admin/reserved-area/components/EmailsTab.js": [ "build/admin-reserved-area.js" ],
+	"src/js/editor/components/ReservedFieldsPanel.js": [ "build/editor.js" ]
 }

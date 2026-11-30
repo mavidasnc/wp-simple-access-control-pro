@@ -303,7 +303,7 @@ class LogsPage {
 		// BOM UTF-8: senza, Excel apre il file con la codifica sbagliata.
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 
-		$this->put_csv_row( $out, array( 'id', 'created_at_utc', 'post_id', 'post_title', 'user_id', 'user_login', 'ip_address', 'outcome', 'user_agent', 'referer' ) );
+		$this->put_csv_row( $out, array( 'id', 'created_at_utc', 'post_id', 'post_title', 'object_id', 'object_title', 'user_id', 'user_login', 'ip_address', 'outcome', 'user_agent', 'referer' ) );
 
 		foreach ( $this->logs->stream( $filters ) as $entry ) {
 			$this->put_csv_row( $out, $this->csv_row( $entry ) );
@@ -326,6 +326,8 @@ class LogsPage {
 			(string) $entry->created_at,
 			(string) $entry->post_id,
 			$entry->post_id > 0 ? get_the_title( $entry->post_id ) : '',
+			(string) $entry->object_id,
+			null !== $entry->object_id && $entry->object_id > 0 ? get_the_title( $entry->object_id ) : '',
 			(string) $entry->user_id,
 			false === $user ? '' : $user->user_login,
 			(string) $entry->ip_address,

@@ -50,9 +50,10 @@ class AccessLogger {
 	 * @param int           $post_id ID del contenuto coinvolto.
 	 * @param AccessOutcome $outcome Esito della richiesta.
 	 * @param int|null      $user_id ID utente; null = utente corrente (se non loggato resta null).
+	 * @param int|null      $object_id Oggetto coinvolto (es. l'allegato scaricato), null se nessuno.
 	 * @return void
 	 */
-	public function log( int $post_id, AccessOutcome $outcome, ?int $user_id = null ): void {
+	public function log( int $post_id, AccessOutcome $outcome, ?int $user_id = null, ?int $object_id = null ): void {
 		$user_id ??= get_current_user_id();
 
 		$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : null;
@@ -64,7 +65,10 @@ class AccessLogger {
 			$user_id > 0 ? $user_id : null,
 			$this->ip->ip_for_log(),
 			$user_agent,
-			false === $referer ? null : esc_url_raw( $referer )
+			false === $referer ? null : esc_url_raw( $referer ),
+			null,
+			null,
+			$object_id
 		);
 
 		$id = $this->logs->add( $entry );

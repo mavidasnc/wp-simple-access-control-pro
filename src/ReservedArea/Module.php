@@ -10,31 +10,38 @@ declare(strict_types=1);
 namespace WPSimpleAccessControl\ReservedArea;
 
 use WPSimpleAccessControl\Domain\AccessPolicy;
+use WPSimpleAccessControl\Frontend\CacheHeaders;
+use WPSimpleAccessControl\Frontend\ContentAccess;
+use WPSimpleAccessControl\Frontend\LoginRenderer;
 use WPSimpleAccessControl\Infrastructure\Container;
 use WPSimpleAccessControl\Infrastructure\Repository\AccessRuleRepository;
 use WPSimpleAccessControl\Logging\AccessLogger;
 use WPSimpleAccessControl\ReservedArea\Admin\ConfigRestController;
 use WPSimpleAccessControl\ReservedArea\Admin\ReservedAreaMenu;
-use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
-use WPSimpleAccessControl\ReservedArea\Config\ConfigSanitizer;
-use WPSimpleAccessControl\Frontend\CacheHeaders;
-use WPSimpleAccessControl\Frontend\LoginRenderer;
 use WPSimpleAccessControl\ReservedArea\Blocks\BlockRegistrar;
 use WPSimpleAccessControl\ReservedArea\Blocks\LoginFormBlock;
 use WPSimpleAccessControl\ReservedArea\Blocks\RegistrationFormBlock;
+use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
+use WPSimpleAccessControl\ReservedArea\Config\ConfigSanitizer;
+use WPSimpleAccessControl\ReservedArea\Content\ItemMeta;
 use WPSimpleAccessControl\ReservedArea\Content\PostTypeRegistrar;
+use WPSimpleAccessControl\ReservedArea\Download\AttachmentGuard;
+use WPSimpleAccessControl\ReservedArea\Download\DownloadEndpoint;
+use WPSimpleAccessControl\ReservedArea\Download\FileStreamer;
+use WPSimpleAccessControl\ReservedArea\Download\ProtectedStorage;
+use WPSimpleAccessControl\ReservedArea\Download\ZipBuilder;
 use WPSimpleAccessControl\ReservedArea\Mail\Notifier;
 use WPSimpleAccessControl\ReservedArea\Registration\RegistrationHandler;
 use WPSimpleAccessControl\ReservedArea\Registration\RegistrationRateLimiter;
 use WPSimpleAccessControl\ReservedArea\Registration\SpamGuard;
-use WPSimpleAccessControl\Security\IpResolver;
-use WPSimpleAccessControl\Support\Settings;
 use WPSimpleAccessControl\ReservedArea\Users\AdminLockout;
 use WPSimpleAccessControl\ReservedArea\Users\ProfileFields;
 use WPSimpleAccessControl\ReservedArea\Users\RoleManager;
 use WPSimpleAccessControl\ReservedArea\Users\UsersListScreen;
 use WPSimpleAccessControl\ReservedArea\Visibility\IndexingGuard;
 use WPSimpleAccessControl\ReservedArea\Visibility\TypeDefaultRules;
+use WPSimpleAccessControl\Security\IpResolver;
+use WPSimpleAccessControl\Support\Settings;
 
 /**
  * Punto d'ingresso del modulo opzionale: registra i suoi servizi nel container.
@@ -83,6 +90,23 @@ final class Module {
 		$container->set( ProfileFields::class, static fn( Container $c ): ProfileFields => new ProfileFields( $c->get( ConfigRepository::class ), $c->get( RoleManager::class ) ) );
 		$container->set( AdminLockout::class, static fn( Container $c ): AdminLockout => new AdminLockout( $c->get( RoleManager::class ) ) );
 
+		// File e download protetti.
+		$container->set( ItemMeta::class, static fn( Container $c ): ItemMeta => new ItemMeta( $c->get( ConfigRepository::class ) ) );
+		$container->set( ProtectedStorage::class, static fn( Container $c ): ProtectedStorage => new ProtectedStorage( $c->get( ConfigRepository::class ) ) );
+		$container->set( FileStreamer::class, static fn(): FileStreamer => new FileStreamer() );
+		$container->set( ZipBuilder::class, static fn(): ZipBuilder => new ZipBuilder() );
+		$container->set(
+			DownloadEndpoint::class,
+			static fn( Container $c ): DownloadEndpoint => new DownloadEndpoint(
+				$c->get( ConfigRepository::class ),
+				$c->get( ContentAccess::class ),
+				$c->get( AccessLogger::class ),
+				$c->get( FileStreamer::class ),
+				$c->get( ZipBuilder::class )
+			)
+		);
+		$container->set( AttachmentGuard::class, static fn( Container $c ): AttachmentGuard => new AttachmentGuard( $c->get( DownloadEndpoint::class ) ) );
+
 		// Registrazione, email e blocchi.
 		$container->set( SpamGuard::class, static fn(): SpamGuard => new SpamGuard() );
 		$container->set( RegistrationRateLimiter::class, static fn( Container $c ): RegistrationRateLimiter => new RegistrationRateLimiter( $c->get( Settings::class ), $c->get( IpResolver::class ) ) );
@@ -123,6 +147,10 @@ final class Module {
 		$container->get( Notifier::class )->register();
 		$container->get( BlockRegistrar::class )->register();
 		$container->get( PostTypeRegistrar::class )->register();
+		$container->get( ItemMeta::class )->register();
+		$container->get( ProtectedStorage::class )->register();
+		$container->get( DownloadEndpoint::class )->register();
+		$container->get( AttachmentGuard::class )->register();
 		$container->get( TypeDefaultRules::class )->register();
 		$container->get( IndexingGuard::class )->register();
 		$container->get( RoleManager::class )->register();

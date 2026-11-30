@@ -12,6 +12,7 @@ namespace WPSimpleAccessControl\ReservedArea\Admin;
 use WPSimpleAccessControl\ReservedArea\Config\ContentType;
 use WPSimpleAccessControl\ReservedArea\Config\ExtraField;
 use WPSimpleAccessControl\ReservedArea\Config\UserType;
+use WPSimpleAccessControl\ReservedArea\Mail\EmailTemplates;
 
 /**
  * Menu di primo livello "Reserved area".
@@ -143,6 +144,8 @@ class ReservedAreaMenu {
 			'maxUserTypeSlug'    => UserType::MAX_SLUG_LENGTH,
 			'maxContentTypeSlug' => ContentType::MAX_SLUG_LENGTH,
 			'zipAvailable'       => class_exists( \ZipArchive::class ),
+			'emailDefaults'      => EmailTemplates::defaults(),
+			'emailPlaceholders'  => EmailTemplates::PLACEHOLDERS,
 		);
 
 		wp_add_inline_script( self::HANDLE, 'window.wpsacReservedArea = ' . wp_json_encode( $data ) . ';', 'before' );

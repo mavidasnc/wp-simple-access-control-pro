@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpsac/registration-form",
+	"title": "Registration form",
+	"category": "widgets",
+	"icon": "id-alt",
+	"description": "Registration form of a reserved area user type.",
+	"keywords": [ "register", "sign up", "reserved area" ],
+	"textdomain": "wp-simple-access-control",
+	"attributes": {
+		"userType": {
+			"type": "string",
+			"default": ""
+		},
+		"showLoginLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"loginPageId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "wpsac-blocks",
+	"style": "wpsac-frontend"
+}

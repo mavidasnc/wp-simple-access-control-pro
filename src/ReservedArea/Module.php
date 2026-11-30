@@ -17,7 +17,18 @@ use WPSimpleAccessControl\ReservedArea\Admin\ConfigRestController;
 use WPSimpleAccessControl\ReservedArea\Admin\ReservedAreaMenu;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigSanitizer;
+use WPSimpleAccessControl\Frontend\CacheHeaders;
+use WPSimpleAccessControl\Frontend\LoginRenderer;
+use WPSimpleAccessControl\ReservedArea\Blocks\BlockRegistrar;
+use WPSimpleAccessControl\ReservedArea\Blocks\LoginFormBlock;
+use WPSimpleAccessControl\ReservedArea\Blocks\RegistrationFormBlock;
 use WPSimpleAccessControl\ReservedArea\Content\PostTypeRegistrar;
+use WPSimpleAccessControl\ReservedArea\Mail\Notifier;
+use WPSimpleAccessControl\ReservedArea\Registration\RegistrationHandler;
+use WPSimpleAccessControl\ReservedArea\Registration\RegistrationRateLimiter;
+use WPSimpleAccessControl\ReservedArea\Registration\SpamGuard;
+use WPSimpleAccessControl\Security\IpResolver;
+use WPSimpleAccessControl\Support\Settings;
 use WPSimpleAccessControl\ReservedArea\Users\AdminLockout;
 use WPSimpleAccessControl\ReservedArea\Users\ProfileFields;
 use WPSimpleAccessControl\ReservedArea\Users\RoleManager;
@@ -72,7 +83,45 @@ final class Module {
 		$container->set( ProfileFields::class, static fn( Container $c ): ProfileFields => new ProfileFields( $c->get( ConfigRepository::class ), $c->get( RoleManager::class ) ) );
 		$container->set( AdminLockout::class, static fn( Container $c ): AdminLockout => new AdminLockout( $c->get( RoleManager::class ) ) );
 
+		// Registrazione, email e blocchi.
+		$container->set( SpamGuard::class, static fn(): SpamGuard => new SpamGuard() );
+		$container->set( RegistrationRateLimiter::class, static fn( Container $c ): RegistrationRateLimiter => new RegistrationRateLimiter( $c->get( Settings::class ), $c->get( IpResolver::class ) ) );
+		$container->set(
+			RegistrationHandler::class,
+			static fn( Container $c ): RegistrationHandler => new RegistrationHandler(
+				$c->get( ConfigRepository::class ),
+				$c->get( SpamGuard::class ),
+				$c->get( RegistrationRateLimiter::class ),
+				$c->get( AccessLogger::class )
+			)
+		);
+		$container->set( Notifier::class, static fn( Container $c ): Notifier => new Notifier( $c->get( ConfigRepository::class ) ) );
+		$container->set(
+			RegistrationFormBlock::class,
+			static fn( Container $c ): RegistrationFormBlock => new RegistrationFormBlock(
+				$c->get( ConfigRepository::class ),
+				$c->get( SpamGuard::class ),
+				$c->get( RegistrationHandler::class )
+			)
+		);
+		$container->set( LoginFormBlock::class, static fn( Container $c ): LoginFormBlock => new LoginFormBlock( $c->get( LoginRenderer::class ) ) );
+		$container->set(
+			BlockRegistrar::class,
+			static fn( Container $c ): BlockRegistrar => new BlockRegistrar(
+				$c->get( ConfigRepository::class ),
+				$c->get( CacheHeaders::class ),
+				array(
+					// I renderer si creano solo quando un blocco viene davvero disegnato.
+					'registration-form' => static fn( $attributes ): string => $c->get( RegistrationFormBlock::class )->render( $attributes ),
+					'login-form'        => static fn( $attributes ): string => $c->get( LoginFormBlock::class )->render( $attributes ),
+				)
+			)
+		);
+
 		$container->get( ConfigRestController::class )->register();
+		$container->get( RegistrationHandler::class )->register();
+		$container->get( Notifier::class )->register();
+		$container->get( BlockRegistrar::class )->register();
 		$container->get( PostTypeRegistrar::class )->register();
 		$container->get( TypeDefaultRules::class )->register();
 		$container->get( IndexingGuard::class )->register();

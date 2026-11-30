@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace WPSimpleAccessControl\ReservedArea\Users;
 
+use WPSimpleAccessControl\ReservedArea\Support\PageLink;
+
 /**
  * Tiene gli utenti delle tipologie con "Keep these users out of the dashboard" fuori
  * da wp-admin (reindirizzati al sito) e senza admin bar.
@@ -43,6 +45,28 @@ class AdminLockout {
 		add_action( 'admin_init', array( $this, 'maybe_redirect' ), 1 );
 		add_filter( 'show_admin_bar', array( $this, 'filter_admin_bar' ) );
 		add_filter( 'login_redirect', array( $this, 'filter_login_redirect' ), 20, 3 );
+		add_filter( 'wpsac_login_redirect', array( $this, 'filter_form_login_redirect' ), 10, 3 );
+	}
+
+	/**
+	 * Form di login del plugin: se richiesto, porta alla pagina della tipologia dell'utente.
+	 *
+	 * @param mixed $redirect_to URL di ritorno.
+	 * @param mixed $user        Utente autenticato.
+	 * @param mixed $by_type     True se il form chiede la pagina della tipologia.
+	 * @return string
+	 */
+	public function filter_form_login_redirect( $redirect_to, $user, $by_type ): string {
+		$redirect_to = (string) $redirect_to;
+
+		if ( ! $by_type || ! $user instanceof \WP_User ) {
+			return $redirect_to;
+		}
+
+		$type = $this->roles->type_of( $user );
+		$page = null === $type ? '' : PageLink::url( $type->login_redirect_page_id );
+
+		return '' !== $page ? $page : $redirect_to;
 	}
 
 	/**
@@ -63,9 +87,9 @@ class AdminLockout {
 		}
 
 		$type = $this->roles->type_of( $user );
-		$page = null !== $type && $type->login_redirect_page_id > 0 ? get_permalink( $type->login_redirect_page_id ) : false;
+		$page = null === $type ? '' : PageLink::url( $type->login_redirect_page_id );
 
-		return is_string( $page ) && '' !== $page ? $page : home_url( '/' );
+		return '' !== $page ? $page : home_url( '/' );
 	}
 
 	/**

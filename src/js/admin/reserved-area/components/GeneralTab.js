@@ -39,6 +39,15 @@ export default function GeneralTab( { value, onChange } ) {
 						value={ value.privacy_page_id }
 						onChange={ ( id ) => set( { privacy_page_id: id } ) }
 					/>
+					<PageSelect
+						label={ __( 'Login page', 'wp-simple-access-control' ) }
+						help={ __(
+							'The page with the "Login form" block. Used in the emails and in the "Already have an account?" link. Empty: wp-login.php.',
+							'wp-simple-access-control'
+						) }
+						value={ value.login_page_id }
+						onChange={ ( id ) => set( { login_page_id: id } ) }
+					/>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize

@@ -5,10 +5,13 @@
 	"src/js/editor/components/LoginMessageField.js": [ "build/editor.js" ],
 	"src/js/editor/components/RolesSelector.js": [ "build/editor.js" ],
 	"src/js/admin/reserved-area/App.js": [ "build/admin-reserved-area.js" ],
-	"src/js/admin/reserved-area/components/PageSelect.js": [ "build/admin-reserved-area.js" ],
+	"src/js/admin/reserved-area/components/PageSelect.js": [ "build/admin-reserved-area.js", "build/blocks.js" ],
 	"src/js/admin/reserved-area/components/UserTypesTab.js": [ "build/admin-reserved-area.js" ],
 	"src/js/admin/reserved-area/components/ExtraFieldsEditor.js": [ "build/admin-reserved-area.js" ],
 	"src/js/admin/reserved-area/components/ContentTypesTab.js": [ "build/admin-reserved-area.js" ],
 	"src/js/admin/reserved-area/components/GeneralTab.js": [ "build/admin-reserved-area.js" ],
-	"src/js/admin/reserved-area/components/ImportExportTab.js": [ "build/admin-reserved-area.js" ]
+	"src/js/admin/reserved-area/components/ImportExportTab.js": [ "build/admin-reserved-area.js" ],
+	"src/js/blocks/registration-form/edit.js": [ "build/blocks.js" ],
+	"src/js/blocks/login-form/edit.js": [ "build/blocks.js" ],
+	"src/js/admin/reserved-area/components/EmailsTab.js": [ "build/admin-reserved-area.js" ]
 }

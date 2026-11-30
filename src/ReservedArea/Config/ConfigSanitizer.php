@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace WPSimpleAccessControl\ReservedArea\Config;
 
+use WPSimpleAccessControl\ReservedArea\Mail\EmailTemplates;
+
 /**
  * Valida e normalizza la configurazione ricevuta dall'app di amministrazione o da un import JSON.
  *
@@ -36,6 +38,7 @@ class ConfigSanitizer {
 	public static function general_defaults(): array {
 		return array(
 			'privacy_page_id'   => 0,
+			'login_page_id'     => 0,
 			'download_base'     => 'reserved-files',
 			'zip_max_mb'        => 200,
 			'download_delivery' => 'php',
@@ -47,7 +50,7 @@ class ConfigSanitizer {
 	 * Valida l'intera configurazione.
 	 *
 	 * @param mixed $input Configurazione grezza (array decodificato dal JSON).
-	 * @return array{general: array<string,mixed>, user_types: array<int,array<string,mixed>>, content_types: array<int,array<string,mixed>>}|\WP_Error
+	 * @return array{general: array<string,mixed>, user_types: array<int,array<string,mixed>>, content_types: array<int,array<string,mixed>>, emails: array<string,mixed>}|\WP_Error
 	 */
 	public function sanitize( mixed $input ): array|\WP_Error {
 		$errors = new \WP_Error();
@@ -60,6 +63,7 @@ class ConfigSanitizer {
 		$user_types    = $this->sanitize_user_types( $input['user_types'] ?? array(), $errors );
 		$content_types = $this->sanitize_content_types( $input['content_types'] ?? array(), array_column( $user_types, 'slug' ), $errors );
 		$general       = $this->sanitize_general( $input['general'] ?? array() );
+		$emails        = $this->sanitize_emails( $input['emails'] ?? array() );
 
 		if ( $errors->has_errors() ) {
 			$errors->add_data( array( 'status' => 400 ), $errors->get_error_code() );
@@ -70,6 +74,63 @@ class ConfigSanitizer {
 			'general'       => $general,
 			'user_types'    => $user_types,
 			'content_types' => $content_types,
+			'emails'        => $emails,
+		);
+	}
+
+	/**
+	 * Valori di default delle email: destinatari extra vuoti, modelli col solo flag "attiva".
+	 *
+	 * Oggetto e testo vuoti significano "usa il testo predefinito" (vedi EmailTemplates).
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function emails_defaults(): array {
+		$templates = array();
+
+		foreach ( EmailTemplates::defaults() as $key => $default ) {
+			$templates[ $key ] = array(
+				'enabled' => $default['enabled'],
+				'subject' => '',
+				'body'    => '',
+			);
+		}
+
+		return array(
+			'admin_recipients' => '',
+			'templates'        => $templates,
+		);
+	}
+
+	/**
+	 * Valida la configurazione delle email.
+	 *
+	 * @param mixed $input Configurazione grezza.
+	 * @return array<string,mixed>
+	 */
+	public function sanitize_emails( mixed $input ): array {
+		$input    = is_array( $input ) ? $input : array();
+		$defaults = self::emails_defaults();
+		$raw      = is_array( $input['templates'] ?? null ) ? $input['templates'] : array();
+
+		// Destinatari extra: solo indirizzi validi, separati da virgola.
+		$recipients = array_filter( array_map( 'sanitize_email', explode( ',', (string) ( $input['admin_recipients'] ?? '' ) ) ), 'is_email' );
+
+		$templates = array();
+
+		foreach ( $defaults['templates'] as $key => $default ) {
+			$item = is_array( $raw[ $key ] ?? null ) ? $raw[ $key ] : array();
+
+			$templates[ $key ] = array(
+				'enabled' => array_key_exists( 'enabled', $item ) ? (bool) $item['enabled'] : $default['enabled'],
+				'subject' => sanitize_text_field( (string) ( $item['subject'] ?? '' ) ),
+				'body'    => sanitize_textarea_field( (string) ( $item['body'] ?? '' ) ),
+			);
+		}
+
+		return array(
+			'admin_recipients' => implode( ', ', $recipients ),
+			'templates'        => $templates,
 		);
 	}
 
@@ -88,6 +149,7 @@ class ConfigSanitizer {
 
 		return array(
 			'privacy_page_id'   => absint( $input['privacy_page_id'] ?? 0 ),
+			'login_page_id'     => absint( $input['login_page_id'] ?? 0 ),
 			'download_base'     => '' !== $base ? $base : $defaults['download_base'],
 			'zip_max_mb'        => min( 2048, max( 1, absint( $input['zip_max_mb'] ?? $defaults['zip_max_mb'] ) ) ),
 			'download_delivery' => in_array( $input['download_delivery'] ?? '', self::DELIVERIES, true ) ? (string) $input['download_delivery'] : $defaults['download_delivery'],

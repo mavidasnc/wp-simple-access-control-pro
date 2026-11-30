@@ -12,6 +12,7 @@ import { Button, Notice, Spinner, TabPanel } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import GeneralTab from './components/GeneralTab';
+import EmailsTab from './components/EmailsTab';
 import UserTypesTab from './components/UserTypesTab';
 import ContentTypesTab from './components/ContentTypesTab';
 import ImportExportTab from './components/ImportExportTab';
@@ -144,6 +145,10 @@ export default function App() {
 			title: __( 'Content types', 'wp-simple-access-control' ),
 		},
 		{
+			name: 'emails',
+			title: __( 'Emails', 'wp-simple-access-control' ),
+		},
+		{
 			name: 'general',
 			title: __( 'General', 'wp-simple-access-control' ),
 		},
@@ -195,6 +200,15 @@ export default function App() {
 									userTypes={ config.user_types }
 									onChange={ ( value ) =>
 										update( 'content_types', value )
+									}
+								/>
+							);
+						case 'emails':
+							return (
+								<EmailsTab
+									value={ config.emails }
+									onChange={ ( value ) =>
+										update( 'emails', value )
 									}
 								/>
 							);

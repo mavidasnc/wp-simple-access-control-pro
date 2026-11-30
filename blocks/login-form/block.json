@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpsac/login-form",
+	"title": "Login form",
+	"category": "widgets",
+	"icon": "admin-network",
+	"description": "Login form of the reserved area. Logged-in users see their name and a log out link.",
+	"keywords": [ "login", "sign in", "reserved area" ],
+	"textdomain": "wp-simple-access-control",
+	"attributes": {
+		"redirect": {
+			"type": "string",
+			"enum": [ "current", "user_type", "page" ],
+			"default": "current"
+		},
+		"redirectPageId": {
+			"type": "number",
+			"default": 0
+		},
+		"showRegisterLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"registerPageId": {
+			"type": "number",
+			"default": 0
+		},
+		"message": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "wpsac-blocks",
+	"style": "wpsac-frontend"
+}

@@ -137,7 +137,40 @@ class LoginRenderer {
 			'lost_password_url' => $this->settings->get( 'enable_lost_password' ) ? wp_lostpassword_url( $redirect_to ) : '',
 			'register_url'      => ( $this->settings->get( 'enable_registration' ) && get_option( 'users_can_register' ) ) ? wp_registration_url() : '',
 			'logout_url'        => wp_logout_url( $redirect_to ),
+			'redirect_by_type'  => false,
+			'back_url'          => '',
 		);
+	}
+
+	/**
+	 * Form di login indipendente da un contenuto protetto (es. blocco "Login form").
+	 *
+	 * @param string              $redirect_to URL a cui tornare dopo il login.
+	 * @param array<string,mixed> $overrides   Valori del template da sostituire (message, register_url, redirect_by_type, back_url, ...).
+	 * @return string HTML del form.
+	 */
+	public function standalone_form( string $redirect_to, array $overrides = array() ): string {
+		Assets::enqueue();
+
+		$context = array(
+			'reason'            => AccessOutcome::DENIED_NOT_LOGGED,
+			'message'           => '',
+			'error'             => $this->resolve_error(),
+			'is_logged_in'      => is_user_logged_in(),
+			'post_id'           => 0,
+			'redirect_to'       => $redirect_to,
+			'action_url'        => admin_url( 'admin-post.php' ),
+			'action'            => LoginHandler::ACTION,
+			'nonce_action'      => LoginHandler::NONCE_ACTION,
+			'show_remember'     => (bool) $this->settings->get( 'enable_remember_me' ),
+			'lost_password_url' => $this->settings->get( 'enable_lost_password' ) ? wp_lostpassword_url( $redirect_to ) : '',
+			'register_url'      => '',
+			'logout_url'        => wp_logout_url( $redirect_to ),
+			'redirect_by_type'  => false,
+			'back_url'          => '',
+		);
+
+		return Template::render( 'login-form', array_merge( $context, array_intersect_key( $overrides, $context ) ) );
 	}
 
 	/**

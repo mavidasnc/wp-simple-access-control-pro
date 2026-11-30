@@ -36,6 +36,11 @@ class ConfigRepository {
 	public const OPTION_CONTENT_TYPES = 'wpsac_content_types';
 
 	/**
+	 * Opzione delle email.
+	 */
+	public const OPTION_EMAILS = 'wpsac_ra_emails';
+
+	/**
 	 * Identificativo del formato di export.
 	 */
 	public const EXPORT_FORMAT = 'wpsac-reserved-area';
@@ -68,6 +73,33 @@ class ConfigRepository {
 		$saved = get_option( self::OPTION_GENERAL, array() );
 
 		return array_merge( ConfigSanitizer::general_defaults(), is_array( $saved ) ? $saved : array() );
+	}
+
+	/**
+	 * Configurazione delle email (con i default per le chiavi mancanti).
+	 *
+	 * @return array{admin_recipients: string, templates: array<string,array{enabled: bool, subject: string, body: string}>}
+	 */
+	public function emails(): array {
+		$saved    = get_option( self::OPTION_EMAILS, array() );
+		$saved    = is_array( $saved ) ? $saved : array();
+		$defaults = ConfigSanitizer::emails_defaults();
+		$result   = array(
+			'admin_recipients' => (string) ( $saved['admin_recipients'] ?? '' ),
+			'templates'        => array(),
+		);
+
+		foreach ( $defaults['templates'] as $key => $default ) {
+			$item = is_array( $saved['templates'][ $key ] ?? null ) ? $saved['templates'][ $key ] : array();
+
+			$result['templates'][ $key ] = array(
+				'enabled' => (bool) ( $item['enabled'] ?? $default['enabled'] ),
+				'subject' => (string) ( $item['subject'] ?? '' ),
+				'body'    => (string) ( $item['body'] ?? '' ),
+			);
+		}
+
+		return $result;
 	}
 
 	/**
@@ -190,13 +222,14 @@ class ConfigRepository {
 			'general'       => $this->general(),
 			'user_types'    => array_values( array_map( static fn( UserType $type ): array => $type->to_array(), $this->user_types() ) ),
 			'content_types' => array_values( array_map( static fn( ContentType $type ): array => $type->to_array(), $this->content_types() ) ),
+			'emails'        => $this->emails(),
 		);
 	}
 
 	/**
 	 * Salva una configurazione già validata da ConfigSanitizer.
 	 *
-	 * @param array{general: array<string,mixed>, user_types: array<int,array<string,mixed>>, content_types: array<int,array<string,mixed>>} $config Configurazione validata.
+	 * @param array{general: array<string,mixed>, user_types: array<int,array<string,mixed>>, content_types: array<int,array<string,mixed>>, emails: array<string,mixed>} $config Configurazione validata.
 	 * @return void
 	 */
 	public function save( array $config ): void {
@@ -205,6 +238,7 @@ class ConfigRepository {
 		update_option( self::OPTION_GENERAL, $config['general'] );
 		update_option( self::OPTION_USER_TYPES, $config['user_types'] );
 		update_option( self::OPTION_CONTENT_TYPES, $config['content_types'] );
+		update_option( self::OPTION_EMAILS, $config['emails'] );
 
 		$this->user_types    = null;
 		$this->content_types = null;

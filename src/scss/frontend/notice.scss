@@ -1,0 +1,40 @@
+// Blocco BEM: .wpsac-notice
+// Avviso dell'area riservata (esito della registrazione, utente loggato).
+// Elementi: __message, __link.
+// Modificatori: --info, --success, --error.
+// Dipendenze: _variables.scss
+
+@use "variables" as *;
+
+.wpsac-notice {
+	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-radius: #{$wpsac-radius};
+	--wpsac-notice-border: var(--wpsac-accent);
+
+	box-sizing: border-box;
+	max-width: 36rem;
+	margin: 1.5rem auto;
+	padding: 0.85rem 1rem;
+	border-left: 4px solid var(--wpsac-notice-border);
+	border-radius: var(--wpsac-radius);
+	background: rgba(0, 0, 0, 0.03);
+	color: $wpsac-text;
+
+	&--success {
+		--wpsac-notice-border: #2f7d32;
+	}
+
+	&--error {
+		--wpsac-notice-border: #{$wpsac-error-text};
+	}
+
+	&__message {
+		margin: 0;
+	}
+
+	&__link {
+		margin-left: 0.25rem;
+		color: var(--wpsac-accent);
+		font-weight: 600;
+	}
+}

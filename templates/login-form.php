@@ -19,6 +19,8 @@
  * - lost_password_url string         Link "Password dimenticata", vuoto se disattivato.
  * - register_url      string         Link "Registrati", vuoto se disattivato.
  * - logout_url        string         URL di logout (utile se l'utente è già loggato).
+ * - redirect_by_type  bool           True per mandare l'utente, dopo il login, alla pagina della sua tipologia (area riservata).
+ * - back_url          string         Pagina del form, dove tornare in caso di errore (vuoto = redirect_to).
  *
  * @package WPSimpleAccessControl
  *
@@ -47,6 +49,12 @@ $wpsac_uid = 'wpsac-login-' . (int) $args['post_id'];
 		<input type="hidden" name="action" value="<?php echo esc_attr( $args['action'] ); ?>" />
 		<input type="hidden" name="redirect_to" value="<?php echo esc_url( $args['redirect_to'] ); ?>" />
 		<input type="hidden" name="post_id" value="<?php echo (int) $args['post_id']; ?>" />
+		<?php if ( ! empty( $args['back_url'] ) ) : ?>
+			<input type="hidden" name="wpsac_back" value="<?php echo esc_url( $args['back_url'] ); ?>" />
+		<?php endif; ?>
+		<?php if ( ! empty( $args['redirect_by_type'] ) ) : ?>
+			<input type="hidden" name="wpsac_redirect_by_type" value="1" />
+		<?php endif; ?>
 		<?php wp_nonce_field( $args['nonce_action'], 'wpsac_nonce' ); ?>
 
 		<p class="wpsac-login__field">

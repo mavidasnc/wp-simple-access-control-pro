@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WP Simple Access Control 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/miziomon/wp-simple-access-control/issues\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-simple-access-control\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-28T11:04:34+00:00\n"
+"POT-Creation-Date: 2026-11-30T14:44:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-simple-access-control\n"
@@ -44,42 +44,50 @@ msgid "Date"
 msgstr ""
 
 #: src/Admin/Logs/LogsListTable.php:65
+#: src/js/blocks/reserved-grid/edit.js:51
 msgid "Content"
 msgstr ""
 
 #: src/Admin/Logs/LogsListTable.php:66
-msgid "User"
+#: src/js/editor/components/ReservedFieldsPanel.js:102
+msgid "File"
 msgstr ""
 
 #: src/Admin/Logs/LogsListTable.php:67
-msgid "IP address"
+msgid "User"
 msgstr ""
 
 #: src/Admin/Logs/LogsListTable.php:68
+msgid "IP address"
+msgstr ""
+
+#: src/Admin/Logs/LogsListTable.php:69
 #: src/Admin/Logs/LogsPage.php:180
 msgid "Outcome"
 msgstr ""
 
-#: src/Admin/Logs/LogsListTable.php:69
+#: src/Admin/Logs/LogsListTable.php:70
 msgid "User agent"
 msgstr ""
 
-#: src/Admin/Logs/LogsListTable.php:94
+#: src/Admin/Logs/LogsListTable.php:95
 msgid "Delete"
 msgstr ""
 
-#: src/Admin/Logs/LogsListTable.php:142
+#: src/Admin/Logs/LogsListTable.php:143
 msgid "No log entries found."
 msgstr ""
 
 #. translators: %d: ID of a content or user that no longer exists.
-#: src/Admin/Logs/LogsListTable.php:179
+#. translators: %d: ID of a file that no longer exists.
+#: src/Admin/Logs/LogsListTable.php:180
 #: src/Admin/Logs/LogsListTable.php:200
+#: src/Admin/Logs/LogsListTable.php:218
 #, php-format
 msgid "#%d (deleted)"
 msgstr ""
 
-#: src/Admin/Logs/LogsListTable.php:193
+#: src/Admin/Logs/LogsListTable.php:211
 msgid "Guest"
 msgstr ""
 
@@ -137,6 +145,9 @@ msgid "Access Control"
 msgstr ""
 
 #: src/Admin/Settings/SettingsPage.php:89
+#: src/js/blocks/area-dashboard/edit.js:47
+#: src/js/blocks/login-form/edit.js:38
+#: src/js/blocks/registration-form/edit.js:32
 msgid "Settings"
 msgstr ""
 
@@ -157,179 +168,220 @@ msgid "Feeds"
 msgstr ""
 
 #: src/Admin/Settings/SettingsPage.php:159
+#: src/Admin/Settings/SettingsPage.php:258
+#: src/ReservedArea/Admin/ReservedAreaMenu.php:67
+#: src/ReservedArea/Admin/ReservedAreaMenu.php:68
+#: src/ReservedArea/Users/ProfileFields.php:83
+msgid "Reserved area"
+msgstr ""
+
+#: src/Admin/Settings/SettingsPage.php:160
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:175
+#: src/Admin/Settings/SettingsPage.php:176
 msgid "Login form mode"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:178
+#: src/Admin/Settings/SettingsPage.php:179
 msgid "Inline, inside the theme"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:179
+#: src/Admin/Settings/SettingsPage.php:180
 msgid "Standalone page"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:181
+#: src/Admin/Settings/SettingsPage.php:182
 msgid "Inline keeps the header and footer of your theme. The standalone page is a minimal, self-contained login page."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:185
-#: templates/login-form.php:70
+#: src/Admin/Settings/SettingsPage.php:186
+#: templates/login-form.php:78
 msgid "Remember me"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:187
+#: src/Admin/Settings/SettingsPage.php:188
 msgid "Show the \"Remember me\" checkbox."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:191
+#: src/Admin/Settings/SettingsPage.php:192
 msgid "Lost password"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:193
+#: src/Admin/Settings/SettingsPage.php:194
 msgid "Show the \"Lost your password?\" link."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:197
+#: src/Admin/Settings/SettingsPage.php:198
+#: src/Domain/AccessOutcome.php:55
 msgid "Registration"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:199
+#: src/Admin/Settings/SettingsPage.php:200
 msgid "Show the \"Register\" link. It only appears when \"Anyone can register\" is also enabled in Settings > General."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:203
+#: src/Admin/Settings/SettingsPage.php:204
 msgid "Default login message"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:205
+#: src/Admin/Settings/SettingsPage.php:206
 msgid "Shown above the login form. A message set on a single content overrides it. Leave empty to use the built-in text."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:209
+#: src/Admin/Settings/SettingsPage.php:210
 msgid "Default block message"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:211
+#: src/Admin/Settings/SettingsPage.php:212
 msgid "Shown in place of a block restricted to logged-in users. Plain text; use [login]link text[/login] for a link to the login page. Leave empty to hide the block without a message."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:215
+#: src/Admin/Settings/SettingsPage.php:216
 msgid "Failed attempts allowed"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:219
+#: src/Admin/Settings/SettingsPage.php:220
 msgid "After this many failed logins from the same IP, further attempts are refused. Set 0 to disable the limit."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:223
+#: src/Admin/Settings/SettingsPage.php:224
 msgid "Counting window (seconds)"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:227
+#: src/Admin/Settings/SettingsPage.php:228
 msgid "Failed attempts are counted within this time frame."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:231
+#: src/Admin/Settings/SettingsPage.php:232
 msgid "Lockout duration (seconds)"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:235
+#: src/Admin/Settings/SettingsPage.php:236
 msgid "How long an IP stays blocked once the limit is reached."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:239
+#: src/Admin/Settings/SettingsPage.php:240
 msgid "Anonymize IP addresses"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:241
+#: src/Admin/Settings/SettingsPage.php:242
 msgid "Store IP addresses in the access log with the last part removed (/24 for IPv4, /64 for IPv6)."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:245
+#: src/Admin/Settings/SettingsPage.php:246
 msgid "Trust proxy headers"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:247
+#: src/Admin/Settings/SettingsPage.php:248
 msgid "Read the visitor IP from X-Forwarded-For. Enable it only if your site is behind a proxy or CDN that sets this header: otherwise visitors can fake their IP and escape the login limit."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:251
+#: src/Admin/Settings/SettingsPage.php:252
 msgid "Protected contents in feeds"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:253
+#: src/Admin/Settings/SettingsPage.php:254
 msgid "Show the excerpt with a \"Read more\" link. When off, the feed shows only title and link. The automatic excerpt reveals the first words of the content: write a manual excerpt for protected contents."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:257
+#: src/Admin/Settings/SettingsPage.php:260
+msgid "Enable user registration with approval, reserved content types, protected downloads and the related blocks. Configure it from the \"Reserved area\" menu."
+msgstr ""
+
+#: src/Admin/Settings/SettingsPage.php:264
 msgid "Keep the access log for (days)"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:261
+#: src/Admin/Settings/SettingsPage.php:268
 msgid "Older entries are deleted automatically once a day. Set 0 to keep them forever."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:265
+#: src/Admin/Settings/SettingsPage.php:272
 msgid "Two-factor authentication"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:268
+#: src/Admin/Settings/SettingsPage.php:275
 msgid "Automatic (detect compatible plugins)"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:269
+#: src/Admin/Settings/SettingsPage.php:276
 msgid "Off"
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:271
+#: src/Admin/Settings/SettingsPage.php:278
 msgid "The login form uses the standard WordPress authentication, so two-factor plugins work as they do on wp-login.php."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:338
+#: src/Admin/Settings/SettingsPage.php:345
 msgid "Remove the plugin tables and settings when the plugin is deleted. By default your data is kept."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:395
+#: src/Admin/Settings/SettingsPage.php:402
 msgid "Protect a page, a post or a single block from the editor sidebar."
 msgstr ""
 
-#: src/Admin/Settings/SettingsPage.php:397
+#: src/Admin/Settings/SettingsPage.php:404
 msgid "View the access log"
 msgstr ""
 
-#: src/Domain/AccessOutcome.php:34
+#: src/Domain/AccessOutcome.php:44
 msgid "Granted"
 msgstr ""
 
-#: src/Domain/AccessOutcome.php:35
+#: src/Domain/AccessOutcome.php:45
 msgid "Denied (not logged in)"
 msgstr ""
 
-#: src/Domain/AccessOutcome.php:36
+#: src/Domain/AccessOutcome.php:46
 msgid "Denied (wrong role)"
 msgstr ""
 
-#: src/Domain/AccessOutcome.php:37
+#: src/Domain/AccessOutcome.php:47
 msgid "Denied (disabled)"
 msgstr ""
 
-#: src/Domain/AccessOutcome.php:38
+#: src/Domain/AccessOutcome.php:48
 msgid "Login successful"
 msgstr ""
 
-#: src/Domain/AccessOutcome.php:39
+#: src/Domain/AccessOutcome.php:49
 msgid "Login failed"
 msgstr ""
 
-#: src/Domain/AccessOutcome.php:40
+#: src/Domain/AccessOutcome.php:50
 msgid "Login rate limited"
 msgstr ""
 
-#: src/Frontend/FeedGate.php:106
+#: src/Domain/AccessOutcome.php:51
+msgid "Login refused (pending approval)"
+msgstr ""
+
+#: src/Domain/AccessOutcome.php:52
+msgid "Login refused (registration rejected)"
+msgstr ""
+
+#: src/Domain/AccessOutcome.php:53
+msgid "Download"
+msgstr ""
+
+#: src/Domain/AccessOutcome.php:54
+msgid "Download denied"
+msgstr ""
+
+#: src/Domain/AccessOutcome.php:56
+msgid "Registration blocked"
+msgstr ""
+
+#: src/Domain/AccessOutcome.php:57
+msgid "User approved"
+msgstr ""
+
+#: src/Domain/AccessOutcome.php:58
+msgid "User rejected"
+msgstr ""
+
+#: src/Frontend/FeedGate.php:108
 msgid "Read more"
 msgstr ""
 
@@ -339,35 +391,49 @@ msgstr ""
 msgid "Log in - %s"
 msgstr ""
 
-#: src/Frontend/LoginRenderer.php:163
+#: src/Frontend/LoginRenderer.php:197
 msgid "Your account is not allowed to view this content."
 msgstr ""
 
-#: src/Frontend/LoginRenderer.php:166
+#: src/Frontend/LoginRenderer.php:200
+#: src/ReservedArea/Blocks/ContentGridBlock.php:256
+#: src/ReservedArea/Blocks/ContentGridBlock.php:261
 msgid "This content is reserved. Please log in to view it."
 msgstr ""
 
-#: src/Frontend/LoginRenderer.php:180
+#: src/Frontend/LoginRenderer.php:214
 msgid "Invalid username or password."
 msgstr ""
 
-#: src/Frontend/LoginRenderer.php:181
+#: src/Frontend/LoginRenderer.php:215
 msgid "Please enter your username and password."
 msgstr ""
 
-#: src/Frontend/LoginRenderer.php:182
+#: src/Frontend/LoginRenderer.php:216
+#: src/ReservedArea/Blocks/MyAccountBlock.php:172
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:130
 msgid "The form has expired. Please try again."
 msgstr ""
 
-#: src/Frontend/LoginRenderer.php:183
+#: src/Frontend/LoginRenderer.php:217
 msgid "Too many failed attempts. Please try again later."
 msgstr ""
 
-#: src/Frontend/LoopGate.php:95
-msgid "This content is reserved."
+#: src/Frontend/LoginRenderer.php:218
+#: src/ReservedArea/Users/StatusGuard.php:110
+msgid "Your account is waiting for approval. You will receive an email when it is activated."
+msgstr ""
+
+#: src/Frontend/LoginRenderer.php:219
+#: src/ReservedArea/Users/StatusGuard.php:116
+msgid "Your registration was not approved."
 msgstr ""
 
 #: src/Frontend/LoopGate.php:97
+msgid "This content is reserved."
+msgstr ""
+
+#: src/Frontend/LoopGate.php:99
 msgid "Log in to read more"
 msgstr ""
 
@@ -375,36 +441,1350 @@ msgstr ""
 msgid "You are not allowed to view this content."
 msgstr ""
 
-#: templates/login-form.php:54
-msgid "Username or email address"
+#: src/ReservedArea/Admin/ConfigRestController.php:139
+#: src/ReservedArea/Config/ConfigSanitizer.php:59
+msgid "The configuration is not valid JSON."
 msgstr ""
 
-#: templates/login-form.php:61
-msgid "Password"
+#: src/ReservedArea/Admin/ConfigRestController.php:144
+msgid "This file is not a reserved area configuration."
 msgstr ""
 
-#: templates/login-form.php:76
+#: src/ReservedArea/Admin/ConfigRestController.php:148
+msgid "This configuration was exported by a newer version of the plugin."
+msgstr ""
+
+#: src/ReservedArea/Admin/ReservedAreaMenu.php:85
+#: src/ReservedArea/Admin/ReservedAreaMenu.php:161
+msgid "Reserved area configuration"
+msgstr ""
+
+#: src/ReservedArea/Admin/ReservedAreaMenu.php:86
+msgid "Configuration"
+msgstr ""
+
+#: src/ReservedArea/Admin/ReservedAreaMenu.php:164
+msgid "The configuration screen is not built. Run \"npm run build\" in the plugin folder."
+msgstr ""
+
+#: src/ReservedArea/Blocks/ContentGridBlock.php:86
+msgid "Choose the content type of this grid in the block settings."
+msgstr ""
+
+#: src/ReservedArea/Blocks/ContentGridBlock.php:119
+msgid "There are no contents available for your account."
+msgstr ""
+
+#: src/ReservedArea/Blocks/ContentGridBlock.php:126
+msgid "Previous"
+msgstr ""
+
+#: src/ReservedArea/Blocks/ContentGridBlock.php:127
+msgid "Next"
+msgstr ""
+
+#: src/ReservedArea/Blocks/ContentGridBlock.php:227
+msgid "All"
+msgstr ""
+
+#: src/ReservedArea/Blocks/DashboardBlock.php:88
+msgid "Log in to access the reserved area."
+msgstr ""
+
+#. translators: %s: display name of the current user.
+#: src/ReservedArea/Blocks/DashboardBlock.php:116
+#, php-format
+msgid "Hello %s"
+msgstr ""
+
+#: src/ReservedArea/Blocks/DashboardBlock.php:120
+msgid "There are no contents available for your account yet."
+msgstr ""
+
+#. translators: %s: display name of the current user.
+#: src/ReservedArea/Blocks/LoginFormBlock.php:55
+#, php-format
+msgid "You are logged in as %s."
+msgstr ""
+
+#: src/ReservedArea/Blocks/LoginFormBlock.php:58
+#: templates/reserved-account.php:103
+#: templates/reserved-dashboard.php:34
+msgid "Log out"
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:68
+msgid "Your account has been deleted."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:73
+msgid "Log in to manage your account."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:81
+#: src/ReservedArea/Registration/FormDefinition.php:131
+msgid "First name"
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:82
+#: src/ReservedArea/Registration/FormDefinition.php:132
+msgid "Last name"
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:83
+#: src/ReservedArea/Registration/FormDefinition.php:133
+msgid "Email address"
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:84
+#: src/ReservedArea/Blocks/MyAccountBlock.php:98
+#: src/ReservedArea/Blocks/MyAccountBlock.php:105
+msgid "Current password"
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:84
+msgid "Needed only to change the email address."
+msgstr ""
+
+#. translators: %d: minimum number of characters.
+#: src/ReservedArea/Blocks/MyAccountBlock.php:100
+msgid "New password"
+msgstr ""
+
+#. translators: %d: minimum number of characters.
+#: src/ReservedArea/Blocks/MyAccountBlock.php:100
+#: src/ReservedArea/Registration/FormDefinition.php:153
+#, php-format
+msgid "At least %d characters."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:101
+msgid "Repeat the new password"
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:106
+msgid "I understand that my account will be deleted permanently."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:166
+msgid "Your profile has been updated."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:167
+msgid "Your password has been changed. Your other sessions have been closed."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:171
+msgid "Your session has expired. Please log in again."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:173
+msgid "Please enter your first and last name."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:174
+#: src/ReservedArea/Registration/FormDefinition.php:74
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:175
+msgid "Another account already uses this email address."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:176
+msgid "The current password is not correct."
+msgstr ""
+
+#. translators: %d: minimum number of characters.
+#: src/ReservedArea/Blocks/MyAccountBlock.php:179
+#, php-format
+msgid "The new password must be at least %d characters long."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:182
+msgid "The two new passwords do not match."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:183
+msgid "Please check the required fields of your profile."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:184
+msgid "Your changes could not be saved. Please try again."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:185
+msgid "Tick the confirmation box to delete your account."
+msgstr ""
+
+#: src/ReservedArea/Blocks/MyAccountBlock.php:186
+msgid "This account cannot be deleted from here. Please contact the site administrator."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:76
+msgid "Choose the user type of this registration form in the block settings."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:80
+msgid "You already have an account on this site, so you do not need to register again."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:89
+msgid "Thank you! We received your registration. You will receive an email as soon as your account is approved."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:93
+msgid "Thank you! Your account is active: you can log in now."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:93
+#: templates/login-form.php:84
+#: templates/reserved-registration-form.php:68
 msgid "Log in"
 msgstr ""
 
-#: templates/login-form.php:83
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:131
+msgid "This registration form is not available."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:132
+msgid "You are already logged in."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:133
+msgid "Too many registrations from your connection. Please try again later."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:134
+msgid "Your request could not be processed. Please wait a few seconds and send the form again."
+msgstr ""
+
+#: src/ReservedArea/Blocks/RegistrationFormBlock.php:145
+msgid "Please correct the highlighted fields."
+msgstr ""
+
+#. translators: %d: position of the user type in the list.
+#: src/ReservedArea/Config/ConfigSanitizer.php:179
+#, php-format
+msgid "User type #%d"
+msgstr ""
+
+#. translators: 1: user type name, 2: maximum number of characters.
+#. translators: 1: content type name, 2: maximum number of characters.
+#: src/ReservedArea/Config/ConfigSanitizer.php:183
+#: src/ReservedArea/Config/ConfigSanitizer.php:306
+#, php-format
+msgid "%1$s: the slug is required and can be at most %2$d characters (lowercase letters, numbers, dashes, underscores)."
+msgstr ""
+
+#. translators: %s: slug.
+#: src/ReservedArea/Config/ConfigSanitizer.php:189
+#, php-format
+msgid "Two user types use the slug \"%s\"."
+msgstr ""
+
+#. translators: %s: slug.
+#: src/ReservedArea/Config/ConfigSanitizer.php:195
+#, php-format
+msgid "The user type \"%s\" needs a name."
+msgstr ""
+
+#. translators: 1: user type name, 2: field label.
+#: src/ReservedArea/Config/ConfigSanitizer.php:243
+#, php-format
+msgid "%1$s: the field \"%2$s\" needs a key of at most 32 characters that is not used by the base fields."
+msgstr ""
+
+#. translators: 1: user type name, 2: field key.
+#: src/ReservedArea/Config/ConfigSanitizer.php:249
+#, php-format
+msgid "%1$s: two fields use the key \"%2$s\"."
+msgstr ""
+
+#. translators: 1: user type name, 2: field key.
+#: src/ReservedArea/Config/ConfigSanitizer.php:255
+#, php-format
+msgid "%1$s: the field \"%2$s\" needs a label."
+msgstr ""
+
+#. translators: 1: user type name, 2: field label.
+#: src/ReservedArea/Config/ConfigSanitizer.php:261
+#, php-format
+msgid "%1$s: the field \"%2$s\" needs at least one option."
+msgstr ""
+
+#. translators: %d: position of the content type in the list.
+#: src/ReservedArea/Config/ConfigSanitizer.php:302
+#, php-format
+msgid "Content type #%d"
+msgstr ""
+
+#. translators: %s: slug.
+#: src/ReservedArea/Config/ConfigSanitizer.php:312
+#, php-format
+msgid "Two content types use the slug \"%s\"."
+msgstr ""
+
+#. translators: %s: slug.
+#: src/ReservedArea/Config/ConfigSanitizer.php:318
+#, php-format
+msgid "The content type \"%s\" needs a singular and a plural name."
+msgstr ""
+
+#. translators: %s: URL slug.
+#: src/ReservedArea/Config/ConfigSanitizer.php:327
+#, php-format
+msgid "Two content types use the URL slug \"%s\"."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/ReservedArea/Config/ExtraField.php:102
+#, php-format
+msgid "\"%s\" is required."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/ReservedArea/Config/ExtraField.php:107
+#, php-format
+msgid "\"%s\" is not valid."
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:82
+#: src/ReservedArea/Content/PostTypeRegistrar.php:84
+#: src/ReservedArea/Content/PostTypeRegistrar.php:196
+#, php-format
+msgid "%s categories"
+msgstr ""
+
+#: src/ReservedArea/Content/PostTypeRegistrar.php:197
+msgid "Category"
+msgstr ""
+
+#: src/ReservedArea/Content/PostTypeRegistrar.php:198
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:55
+msgid "Categories"
+msgstr ""
+
+#: src/ReservedArea/Content/PostTypeRegistrar.php:199
+msgid "All categories"
+msgstr ""
+
+#: src/ReservedArea/Content/PostTypeRegistrar.php:200
+msgid "Add category"
+msgstr ""
+
+#: src/ReservedArea/Content/PostTypeRegistrar.php:201
+msgid "Edit category"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:228
+#, php-format
+msgid "Add %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:230
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:232
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:234
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:236
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:238
+#, php-format
+msgid "No %s found."
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: src/ReservedArea/Content/PostTypeRegistrar.php:240
+#, php-format
+msgid "No %s found in Trash."
+msgstr ""
+
+#: src/ReservedArea/Download/AttachmentGuard.php:110
+msgid "Sorry, you are not allowed to view this file."
+msgstr ""
+
+#: src/ReservedArea/Download/DownloadEndpoint.php:205
+msgid "Your account is not allowed to download this file."
+msgstr ""
+
+#: src/ReservedArea/Download/DownloadEndpoint.php:205
+msgid "Access denied"
+msgstr ""
+
+#: src/ReservedArea/Download/DownloadEndpoint.php:301
+msgid "File not found."
+msgstr ""
+
+#: src/ReservedArea/Download/DownloadEndpoint.php:301
+msgid "Not found"
+msgstr ""
+
+#: src/ReservedArea/Download/ProtectedStorage.php:266
+msgid "Reserved area: protected files are reachable without logging in."
+msgstr ""
+
+#. translators: %s: folder name.
+#: src/ReservedArea/Download/ProtectedStorage.php:270
+#, php-format
+msgid "The web server ignores the .htaccess file of the \"%s\" folder (for example on nginx). Deny the access to that folder in the server configuration: see the plugin README."
+msgstr ""
+
+#: src/ReservedArea/Download/ZipBuilder.php:54
+msgid "The server cannot create ZIP archives."
+msgstr ""
+
+#: src/ReservedArea/Download/ZipBuilder.php:64
+#: src/ReservedArea/Download/ZipBuilder.php:82
+msgid "The archive could not be created."
+msgstr ""
+
+#: src/ReservedArea/Mail/EmailTemplates.php:68
+msgid "To the administrators: new registration"
+msgstr ""
+
+#. translators: Email subject. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:71
+msgid "[{site_name}] New registration: {first_name} {last_name}"
+msgstr ""
+
+#. translators: Email body. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:73
+msgid ""
+"A new user registered to the reserved area.\n"
+"\n"
+"Name: {first_name} {last_name}\n"
+"Email: {email}\n"
+"User type: {user_type}\n"
+"{fields}\n"
+"\n"
+"Review the registrations waiting for approval:\n"
+"{pending_url}"
+msgstr ""
+
+#: src/ReservedArea/Mail/EmailTemplates.php:76
+msgid "To the user: registration received (manual approval)"
+msgstr ""
+
+#. translators: Email subject. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:79
+msgid "[{site_name}] We received your registration"
+msgstr ""
+
+#. translators: Email body. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:81
+msgid ""
+"Hello {first_name},\n"
+"\n"
+"thank you for registering as {user_type}. Our staff will review your request: you will receive an email as soon as your account is active.\n"
+"\n"
+"{site_name}"
+msgstr ""
+
+#: src/ReservedArea/Mail/EmailTemplates.php:84
+msgid "To the user: account active (automatic approval)"
+msgstr ""
+
+#. translators: Email subject. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:87
+msgid "[{site_name}] Your account is active"
+msgstr ""
+
+#. translators: Email body. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:89
+msgid ""
+"Hello {first_name},\n"
+"\n"
+"your account is active. Log in here:\n"
+"{login_url}\n"
+"\n"
+"{site_name}"
+msgstr ""
+
+#: src/ReservedArea/Mail/EmailTemplates.php:92
+msgid "To the user: registration approved"
+msgstr ""
+
+#. translators: Email subject. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:95
+msgid "[{site_name}] Your account has been approved"
+msgstr ""
+
+#. translators: Email body. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:97
+msgid ""
+"Hello {first_name},\n"
+"\n"
+"your registration has been approved. Log in here:\n"
+"{login_url}\n"
+"\n"
+"{site_name}"
+msgstr ""
+
+#: src/ReservedArea/Mail/EmailTemplates.php:100
+msgid "To the user: registration rejected"
+msgstr ""
+
+#. translators: Email subject. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:103
+msgid "[{site_name}] About your registration"
+msgstr ""
+
+#. translators: Email body. Keep the {placeholders} untranslated.
+#: src/ReservedArea/Mail/EmailTemplates.php:105
+msgid ""
+"Hello {first_name},\n"
+"\n"
+"we are sorry, but your registration could not be approved. You can reply to this email for more information.\n"
+"\n"
+"{site_name}"
+msgstr ""
+
+#: src/ReservedArea/Mail/Notifier.php:214
+msgid "Yes"
+msgstr ""
+
+#: src/ReservedArea/Mail/Notifier.php:214
+msgid "No"
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:66
+msgid "Please enter your first name."
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:70
+msgid "Please enter your last name."
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:76
+msgid "An account with this email address already exists. Log in, or reset your password if you do not remember it."
+msgstr ""
+
+#. translators: %d: minimum number of characters.
+#: src/ReservedArea/Registration/FormDefinition.php:81
+#, php-format
+msgid "The password must be at least %d characters long."
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:83
+msgid "The two passwords do not match."
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:87
+msgid "Please accept the privacy policy."
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:134
+#: templates/login-form.php:69
+#: templates/reserved-account.php:66
+msgid "Password"
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:135
+msgid "Repeat the password"
+msgstr ""
+
+#: src/ReservedArea/Registration/FormDefinition.php:178
+msgid "I have read the privacy policy and I agree to the processing of my personal data."
+msgstr ""
+
+#: src/ReservedArea/Users/ProfileFields.php:158
+#: src/ReservedArea/Users/UsersListScreen.php:141
+#: src/js/blocks/registration-form/edit.js:37
+msgid "User type"
+msgstr ""
+
+#: src/ReservedArea/Users/ProfileFields.php:160
+#: src/js/admin/reserved-area/components/PageSelect.js:43
+msgid "— None —"
+msgstr ""
+
+#: src/ReservedArea/Users/ProfileFields.php:170
+#: src/ReservedArea/Users/UsersListScreen.php:142
+#: src/js/admin/reserved-area/components/UserTypesTab.js:206
+msgid "Approval"
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/ReservedArea/Users/ProfileFields.php:183
+#, php-format
+msgid "Last change: %s"
+msgstr ""
+
+#. translators: 1: user type name, 2: number of users.
+#: src/ReservedArea/Users/RoleManager.php:126
+#, php-format
+msgid "The user type \"%1$s\" still has %2$d user: choose the user type to move it to."
+msgid_plural "The user type \"%1$s\" still has %2$d users: choose the user type to move them to."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ReservedArea/Users/UsersListScreen.php:117
+#: src/ReservedArea/Users/UsersListScreen.php:125
+msgid "Pending users"
+msgstr ""
+
+#: src/ReservedArea/Users/UsersListScreen.php:260
+msgid "Approve (reserved area)"
+msgstr ""
+
+#: src/ReservedArea/Users/UsersListScreen.php:261
+msgid "Reject (reserved area)"
+msgstr ""
+
+#: src/ReservedArea/Users/UsersListScreen.php:285
+#: src/ReservedArea/Users/UsersListScreen.php:347
+msgid "Sorry, you are not allowed to change the approval of users."
+msgstr ""
+
+#: src/ReservedArea/Users/UsersListScreen.php:325
+msgid "Approve"
+msgstr ""
+
+#: src/ReservedArea/Users/UsersListScreen.php:329
+msgid "Reject"
+msgstr ""
+
+#. translators: %d: number of users.
+#: src/ReservedArea/Users/UsersListScreen.php:383
+#, php-format
+msgid "%d user approved."
+msgid_plural "%d users approved."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of users.
+#: src/ReservedArea/Users/UsersListScreen.php:385
+#, php-format
+msgid "%d user rejected."
+msgid_plural "%d users rejected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ReservedArea/Users/UserStatus.php:115
+msgid "Pending"
+msgstr ""
+
+#: src/ReservedArea/Users/UserStatus.php:116
+msgid "Rejected"
+msgstr ""
+
+#: src/ReservedArea/Users/UserStatus.php:117
+msgid "Approved"
+msgstr ""
+
+#: templates/login-form.php:62
+msgid "Username or email address"
+msgstr ""
+
+#: templates/login-form.php:91
 msgid "Lost your password?"
 msgstr ""
 
-#: templates/login-form.php:86
+#: templates/login-form.php:94
+#: templates/reserved-registration-form.php:61
 msgid "Register"
 msgstr ""
 
-#: templates/login-form.php:93
+#: templates/login-form.php:101
 msgid "Log out and use another account"
+msgstr ""
+
+#. translators: %s: user type name.
+#: templates/reserved-account.php:40
+#, php-format
+msgid "Account type: %s"
+msgstr ""
+
+#: templates/reserved-account.php:47
+#: src/js/blocks/my-account/edit.js:19
+msgid "Profile"
+msgstr ""
+
+#: templates/reserved-account.php:58
+msgid "Save profile"
+msgstr ""
+
+#: templates/reserved-account.php:77
+#: src/js/blocks/my-account/edit.js:20
+msgid "Change password"
+msgstr ""
+
+#: templates/reserved-account.php:85
+#: src/js/blocks/my-account/edit.js:23
+msgid "Delete account"
+msgstr ""
+
+#: templates/reserved-account.php:86
+msgid "Your account and your personal data will be deleted. This cannot be undone."
+msgstr ""
+
+#: templates/reserved-account.php:97
+msgid "Delete my account"
+msgstr ""
+
+#: templates/reserved-card.php:69
+#: templates/reserved-item.php:43
+msgid "Download all (ZIP)"
+msgstr ""
+
+#: templates/reserved-field.php:43
+msgid "Read the privacy policy"
+msgstr ""
+
+#: templates/reserved-field.php:65
+#: src/js/admin/reserved-area/components/UserTypesTab.js:104
+#: src/js/blocks/area-dashboard/edit.js:105
+#: src/js/blocks/registration-form/edit.js:46
+#: src/js/blocks/reserved-grid/edit.js:64
+msgid "— Choose —"
+msgstr ""
+
+#: templates/reserved-grid.php:29
+msgid "Filter by category"
+msgstr ""
+
+#: templates/reserved-grid.php:49
+msgid "Pages"
+msgstr ""
+
+#: templates/reserved-item.php:32
+msgid "Downloads"
+msgstr ""
+
+#: templates/reserved-registration-form.php:67
+msgid "Already have an account?"
 msgstr ""
 
 #: wp-simple-access-control.php:42
 msgid "WP Simple Access Control: dependencies are missing. Run \"composer install --no-dev\" in the plugin folder."
 msgstr ""
 
+#: src/js/admin/reserved-area/App.js:33
+msgid "Unknown error."
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:114
+msgid "Configuration saved."
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:141
+msgid "User types"
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:145
+msgid "Content types"
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:149
+msgid "Emails"
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:153
+msgid "General"
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:157
+msgid "Import / Export"
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:243
+msgid "Save configuration"
+msgstr ""
+
+#: src/js/admin/reserved-area/App.js:247
+msgid "You have unsaved changes."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:27
+msgid "Single file"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:28
+msgid "One protected file to download (PDF, ZIP, DWG…)."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:34
+msgid "Multiple files"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:35
+msgid "A list of protected files, with a \"Download all\" ZIP button."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:41
+#: src/js/blocks/reserved-grid/edit.js:171
+#: src/js/editor/components/ReservedFieldsPanel.js:171
+msgid "Video"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:42
+msgid "A YouTube or Vimeo link, or an uploaded video."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:48
+#: src/js/blocks/reserved-grid/edit.js:153
+msgid "Description"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:49
+msgid "Text written in the block editor."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:56
+msgid "Categories to group the items and filter the grid."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:102
+msgid "Each content type gets its own menu entry under \"Reserved area\". Title and featured image are always available."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:125
+msgid "New content type"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:138
+msgid "Plural name"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:160
+msgid "Singular name"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:170
+#: src/js/admin/reserved-area/components/UserTypesTab.js:177
+msgid "Slug"
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:181
+#: src/js/admin/reserved-area/components/UserTypesTab.js:188
+#, js-format
+msgid "Up to %d characters. It cannot be changed later."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:187
+msgid "The slug cannot be changed: it identifies the stored items."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:199
+msgid "URL slug"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:204
+msgid "Used in the address of each item. Leave empty to use the slug."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:215
+msgid "Menu icon"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:220
+msgid "A Dashicons class, for example dashicons-media-document."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:229
+msgid "Fields"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:255
+msgid "Visible by default to"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:261
+msgid "Nothing selected: every user type. A single item can override this from its editor sidebar."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:268
+msgid "Add a user type first."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:304
+msgid "Remove content type"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:310
+msgid "Removing a content type hides its items but does not delete them."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ContentTypesTab.js:321
+msgid "Add content type"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/EmailsTab.js:50
+msgid "Leave subject or text empty to use the default one, translated in the language of the site. Placeholders:"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/EmailsTab.js:62
+msgid "More administrators to notify"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/EmailsTab.js:66
+msgid "Email addresses separated by commas. The site administration email is always notified."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/EmailsTab.js:92
+msgid "Send this email"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/EmailsTab.js:106
+msgid "Subject"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/EmailsTab.js:118
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:25
+msgid "Text"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:26
+msgid "Paragraph"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:27
+msgid "Email"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:28
+msgid "Phone"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:29
+msgid "Website"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:30
+msgid "Number"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:31
+msgid "Drop-down"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:32
+msgid "Radio buttons"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:33
+msgid "Checkbox"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:67
+msgid "Extra registration fields"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:73
+msgid "First name, last name, email, password and privacy consent are always asked."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:88
+msgid "Label"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:101
+msgid "Key"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:111
+msgid "Type"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:123
+msgid "Options (one per line)"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:136
+msgid "Required"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:145
+msgid "Column in the users list"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:159
+msgid "Move up"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:171
+msgid "Move down"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:184
+msgid "Remove field"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ExtraFieldsEditor.js:198
+msgid "Add field"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:31
+msgid "Privacy policy page"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:35
+msgid "Linked from the consent checkbox of the registration forms. Empty: the privacy policy page set in Settings > Privacy."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:43
+#: src/js/blocks/registration-form/edit.js:70
+msgid "Login page"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:44
+msgid "The page with the \"Login form\" block. Used in the emails and in the \"Already have an account?\" link. Empty: wp-login.php."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:54
+msgid "Download address"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:58
+msgid "First part of the address of protected downloads, for example /reserved-files/123/456/."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:71
+msgid "Maximum size of \"Download all\" (MB)"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:77
+msgid "Items whose files exceed this size do not show the button."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:81
+msgid "The PHP Zip extension is not available on this server: the \"Download all\" button is hidden."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:94
+msgid "File delivery"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:102
+msgid "PHP (works everywhere)"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:109
+msgid "X-Sendfile (Apache with mod_xsendfile)"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:116
+msgid "X-Accel-Redirect (nginx)"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:122
+msgid "The web server sends large files faster than PHP. Choose it only if the server is configured for it."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:134
+msgid "nginx internal location"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:138
+msgid "The \"internal\" location that points to the protected files folder."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:71
+msgid "The file is not valid JSON."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:87
+msgid "Export"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:90
+msgid "Download user types, content types and general settings as a JSON file, to copy them to another site."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:97
+msgid "The export contains your unsaved changes too."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:104
+msgid "Download configuration"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:112
+msgid "Import"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:115
+msgid "Replace the whole configuration with the content of a file. Contents and users are not touched."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/ImportExportTab.js:134
+msgid "Import configuration…"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:55
+msgid "Each user type has its own registration form and becomes a WordPress role. The role is assigned when the registration is approved."
+msgstr ""
+
+#. translators: 1: user type name, 2: number of users.
+#: src/js/admin/reserved-area/components/UserTypesTab.js:82
+#, js-format
+msgid "\"%1$s\" will be removed when you save. Move its %2$d user to:"
+msgid_plural "\"%1$s\" will be removed when you save. Move its %2$d users to:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:95
+msgid "Destination user type"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:127
+msgid "Undo"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:142
+msgid "New user type"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:155
+msgid "Name"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:194
+msgid "The slug cannot be changed: it identifies the role of the registered users."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:214
+msgid "Manual: an administrator approves each registration"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:221
+msgid "Automatic: the account is active right away"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:230
+msgid "Thank-you page"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:234
+msgid "Shown after the registration form is sent."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:238
+msgid "— Stay on the form page —"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:248
+msgid "Page after login"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:252
+msgid "Used by the login block when it redirects by user type."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:256
+msgid "— Page where the user logged in —"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:267
+msgid "Keep these users out of the dashboard"
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:271
+msgid "They are redirected from wp-admin to the site and do not see the admin bar."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:297
+msgid "Remove user type"
+msgstr ""
+
+#. translators: %d: number of users.
+#: src/js/admin/reserved-area/components/UserTypesTab.js:306
+#, js-format
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/js/admin/reserved-area/components/UserTypesTab.js:322
+msgid "Add user type"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:52
+msgid "Layout"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:57
+msgid "Cards"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:64
+msgid "List"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:73
+msgid "Show the number of items"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:84
+#: src/js/blocks/my-account/edit.js:35
+msgid "Sections"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:87
+msgid "No section: every content type is listed, without links. Each user sees only the sections with contents they can access."
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:97
+#: src/js/blocks/reserved-grid/edit.js:56
+msgid "Content type"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:122
+msgid "Page of the section"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:134
+msgid "Label (optional)"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:155
+msgid "Remove section"
+msgstr ""
+
+#: src/js/blocks/area-dashboard/edit.js:173
+msgid "Add section"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:43
+msgid "After login"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:51
+msgid "Stay on this page"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:58
+msgid "Go to the page of the user type"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:65
+msgid "Go to a page"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:77
+msgid "Page"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:86
+msgid "Message above the form"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:97
+msgid "Show a \"Register\" link"
+msgstr ""
+
+#: src/js/blocks/login-form/edit.js:108
+msgid "Registration page"
+msgstr ""
+
+#: src/js/blocks/my-account/edit.js:24
+msgid "Not shown to administrators and editors, who manage their account from the dashboard."
+msgstr ""
+
+#: src/js/blocks/registration-form/edit.js:38
+msgid "The users who register with this form get this user type."
+msgstr ""
+
+#: src/js/blocks/registration-form/edit.js:59
+msgid "Show the \"Already have an account?\" link"
+msgstr ""
+
+#: src/js/blocks/registration-form/edit.js:74
+msgid "— The one in the configuration —"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:81
+msgid "Columns"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:92
+msgid "Items per page"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:106
+msgid "Order by"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:111
+msgid "Newest first"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:118
+msgid "Oldest first"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:125
+msgid "Title A-Z"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:132
+msgid "Manual order"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:144
+msgid "Card"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:148
+msgid "Category filter"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:158
+msgid "Download links"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:163
+msgid "\"Download all\" button"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:175
+msgid "Messages"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:181
+msgid "When there is nothing to show"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:193
+msgid "Visitors not logged in see"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:201
+msgid "The login form"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:208
+msgid "A message"
+msgstr ""
+
+#: src/js/blocks/reserved-grid/edit.js:215
+msgid "Nothing"
+msgstr ""
+
 #: src/js/editor/blocks/BlockAccessControls.js:38
-#: src/js/editor/components/AccessPanel.js:48
+#: src/js/editor/components/AccessPanel.js:54
 msgid "Access control"
 msgstr ""
 
@@ -448,15 +1828,29 @@ msgstr ""
 msgid "Logged-in only"
 msgstr ""
 
-#: src/js/editor/components/AccessPanel.js:53
+#: src/js/editor/components/AccessPanel.js:49
+msgid "administrators only"
+msgstr ""
+
+#. translators: %s: user types that see the content by default.
+#: src/js/editor/components/AccessPanel.js:61
+#, js-format
+msgid "Reserved content. Visible by default to: %s."
+msgstr ""
+
+#: src/js/editor/components/AccessPanel.js:74
+msgid "Override the default visibility"
+msgstr ""
+
+#: src/js/editor/components/AccessPanel.js:78
 msgid "Restrict access"
 msgstr ""
 
-#: src/js/editor/components/AccessPanel.js:67
+#: src/js/editor/components/AccessPanel.js:93
 msgid "No role selected: any logged-in user can view this content. Administrators always can."
 msgstr ""
 
-#: src/js/editor/components/AccessPanel.js:89
+#: src/js/editor/components/AccessPanel.js:115
 msgid "View access log for this content"
 msgstr ""
 
@@ -468,10 +1862,161 @@ msgstr ""
 msgid "Optional. Overrides the default message."
 msgstr ""
 
+#: src/js/editor/components/ReservedFieldsPanel.js:56
+msgid "Remove"
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:88
+#: src/js/editor/components/ReservedFieldsPanel.js:133
+msgid "Files"
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:92
+msgid "The chosen files are moved to a protected folder when you save: they can be downloaded only by the users who can see this item."
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:116
+msgid "Replace file"
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:120
+msgid "Choose file"
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:156
+msgid "Add files"
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:178
+msgid "Uploaded video"
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:220
+msgid "Choose video"
+msgstr ""
+
+#: src/js/editor/components/ReservedFieldsPanel.js:233
+msgid "Video address"
+msgstr ""
+
 #: src/js/editor/components/RolesSelector.js:36
 msgid "No roles available."
 msgstr ""
 
 #: src/js/editor/components/RolesSelector.js:50
 msgid "Allowed roles"
+msgstr ""
+
+#: blocks/area-dashboard/block.json
+msgctxt "block title"
+msgid "Reserved area dashboard"
+msgstr ""
+
+#: blocks/area-dashboard/block.json
+msgctxt "block description"
+msgid "Greets the user and lists the sections of the reserved area they can access."
+msgstr ""
+
+#: blocks/area-dashboard/block.json
+#: blocks/login-form/block.json
+#: blocks/my-account/block.json
+#: blocks/registration-form/block.json
+#: blocks/reserved-grid/block.json
+msgctxt "block keyword"
+msgid "reserved area"
+msgstr ""
+
+#: blocks/area-dashboard/block.json
+msgctxt "block keyword"
+msgid "dashboard"
+msgstr ""
+
+#: blocks/area-dashboard/block.json
+msgctxt "block keyword"
+msgid "sections"
+msgstr ""
+
+#: blocks/login-form/block.json
+msgctxt "block title"
+msgid "Login form"
+msgstr ""
+
+#: blocks/login-form/block.json
+msgctxt "block description"
+msgid "Login form of the reserved area. Logged-in users see their name and a log out link."
+msgstr ""
+
+#: blocks/login-form/block.json
+msgctxt "block keyword"
+msgid "login"
+msgstr ""
+
+#: blocks/login-form/block.json
+msgctxt "block keyword"
+msgid "sign in"
+msgstr ""
+
+#: blocks/my-account/block.json
+msgctxt "block title"
+msgid "My account"
+msgstr ""
+
+#: blocks/my-account/block.json
+msgctxt "block description"
+msgid "Lets the user edit their profile, change the password and delete the account."
+msgstr ""
+
+#: blocks/my-account/block.json
+msgctxt "block keyword"
+msgid "account"
+msgstr ""
+
+#: blocks/my-account/block.json
+msgctxt "block keyword"
+msgid "profile"
+msgstr ""
+
+#: blocks/my-account/block.json
+msgctxt "block keyword"
+msgid "password"
+msgstr ""
+
+#: blocks/registration-form/block.json
+msgctxt "block title"
+msgid "Registration form"
+msgstr ""
+
+#: blocks/registration-form/block.json
+msgctxt "block description"
+msgid "Registration form of a reserved area user type."
+msgstr ""
+
+#: blocks/registration-form/block.json
+msgctxt "block keyword"
+msgid "register"
+msgstr ""
+
+#: blocks/registration-form/block.json
+msgctxt "block keyword"
+msgid "sign up"
+msgstr ""
+
+#: blocks/reserved-grid/block.json
+msgctxt "block title"
+msgid "Reserved content grid"
+msgstr ""
+
+#: blocks/reserved-grid/block.json
+msgctxt "block description"
+msgid "Cards of a reserved content type, filtered by what the current user can see."
+msgstr ""
+
+#: blocks/reserved-grid/block.json
+msgctxt "block keyword"
+msgid "downloads"
+msgstr ""
+
+#: blocks/reserved-grid/block.json
+msgctxt "block keyword"
+msgid "catalogue"
 msgstr ""

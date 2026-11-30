@@ -1,0 +1,11 @@
+<wpml-config>
+	<!-- Meta di WP Simple Access Control sulle traduzioni: protezione e file restano uguali, il messaggio si traduce. -->
+	<custom-fields>
+		<custom-field action="copy">_wpsac_enabled</custom-field>
+		<custom-field action="copy">_wpsac_roles</custom-field>
+		<custom-field action="translate">_wpsac_login_message</custom-field>
+		<custom-field action="copy">_wpsac_file</custom-field>
+		<custom-field action="copy">_wpsac_files</custom-field>
+		<custom-field action="copy">_wpsac_video</custom-field>
+	</custom-fields>
+</wpml-config>

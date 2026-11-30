@@ -112,7 +112,7 @@ class ConfigRepository {
 			$this->user_types = array();
 
 			foreach ( $this->read_list( self::OPTION_USER_TYPES ) as $data ) {
-				$type = UserType::from_array( $data );
+				$type = UserType::from_array( $this->translate_user_type( $data ) );
 
 				if ( '' !== $type->slug ) {
 					$this->user_types[ $type->slug ] = $type;
@@ -166,7 +166,7 @@ class ConfigRepository {
 			$this->content_types = array();
 
 			foreach ( $this->read_list( self::OPTION_CONTENT_TYPES ) as $data ) {
-				$type = ContentType::from_array( $data );
+				$type = ContentType::from_array( $this->translate_content_type( $data ) );
 
 				if ( '' !== $type->slug ) {
 					$this->content_types[ $type->slug ] = $type;
@@ -220,8 +220,9 @@ class ConfigRepository {
 			'format'        => self::EXPORT_FORMAT,
 			'version'       => self::EXPORT_VERSION,
 			'general'       => $this->general(),
-			'user_types'    => array_values( array_map( static fn( UserType $type ): array => $type->to_array(), $this->user_types() ) ),
-			'content_types' => array_values( array_map( static fn( ContentType $type ): array => $type->to_array(), $this->content_types() ) ),
+			// Dati originali, mai tradotti: sono quelli che l'amministratore modifica ed esporta.
+			'user_types'    => array_values( array_map( static fn( array $data ): array => UserType::from_array( $data )->to_array(), $this->read_list( self::OPTION_USER_TYPES ) ) ),
+			'content_types' => array_values( array_map( static fn( array $data ): array => ContentType::from_array( $data )->to_array(), $this->read_list( self::OPTION_CONTENT_TYPES ) ) ),
 			'emails'        => $this->emails(),
 		);
 	}
@@ -253,6 +254,81 @@ class ConfigRepository {
 		 * @param array<string,mixed> $previous Configurazione precedente (formato di export).
 		 */
 		do_action( 'wpsac_reserved_area_config_saved', $this->to_array(), $previous );
+	}
+
+	/**
+	 * Indica se le etichette vanno tradotte: solo sul frontend.
+	 *
+	 * In amministrazione e nella REST servono i testi originali (sono quelli che si modificano,
+	 * e i ruoli prendono il nome dalla tipologia).
+	 *
+	 * @return bool
+	 */
+	private function should_translate(): bool {
+		return ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! wp_doing_cron();
+	}
+
+	/**
+	 * Traduce un'etichetta della configurazione (filtro `wpsac_config_string`).
+	 *
+	 * @param string $value Testo originale.
+	 * @param string $name  Nome univoco della stringa (es. `user_type_press_label`).
+	 * @return string
+	 */
+	private function translate( string $value, string $name ): string {
+		/**
+		 * Filtra un'etichetta della configurazione dell'area riservata mostrata sul frontend.
+		 *
+		 * Lo usa l'integrazione WPML. Le opzioni dei campi select e radio non passano da qui:
+		 * sono anche i valori salvati, e tradurle romperebbe la validazione.
+		 *
+		 * @param string $value Testo originale.
+		 * @param string $name  Nome univoco della stringa.
+		 */
+		return (string) apply_filters( 'wpsac_config_string', $value, $name );
+	}
+
+	/**
+	 * Etichette tradotte di una tipologia (dati grezzi).
+	 *
+	 * @param array<string,mixed> $data Dati della tipologia.
+	 * @return array<string,mixed>
+	 */
+	private function translate_user_type( array $data ): array {
+		if ( ! $this->should_translate() ) {
+			return $data;
+		}
+
+		$slug          = (string) ( $data['slug'] ?? '' );
+		$data['label'] = $this->translate( (string) ( $data['label'] ?? '' ), 'user_type_' . $slug . '_label' );
+
+		foreach ( is_array( $data['fields'] ?? null ) ? $data['fields'] : array() as $index => $field ) {
+			if ( is_array( $field ) ) {
+				$data['fields'][ $index ]['label'] = $this->translate( (string) ( $field['label'] ?? '' ), 'user_type_' . $slug . '_field_' . ( $field['key'] ?? '' ) . '_label' );
+			}
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Etichette tradotte di un tipo di contenuto (dati grezzi).
+	 *
+	 * @param array<string,mixed> $data Dati del tipo.
+	 * @return array<string,mixed>
+	 */
+	private function translate_content_type( array $data ): array {
+		if ( ! $this->should_translate() ) {
+			return $data;
+		}
+
+		$slug = (string) ( $data['slug'] ?? '' );
+
+		foreach ( array( 'singular', 'plural' ) as $key ) {
+			$data[ $key ] = $this->translate( (string) ( $data[ $key ] ?? '' ), 'content_type_' . $slug . '_' . $key );
+		}
+
+		return $data;
 	}
 
 	/**

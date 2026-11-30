@@ -110,9 +110,37 @@ class Notifier {
 	 */
 	public function send( string $key, array $recipients, \WP_User $user, ?UserType $type ): bool {
 		$settings = $this->config->emails()['templates'][ $key ] ?? null;
-		$default  = EmailTemplates::defaults()[ $key ] ?? null;
 
-		if ( null === $settings || null === $default || ! $settings['enabled'] || array() === $recipients ) {
+		if ( null === $settings || ! $settings['enabled'] || array() === $recipients ) {
+			return false;
+		}
+
+		// Le email all'utente sono nella sua lingua (quella della pagina in cui si è registrato).
+		$switched = EmailTemplates::ADMIN_NEW_REGISTRATION !== $key && switch_to_user_locale( $user->ID );
+
+		try {
+			return $this->compose_and_send( $key, $settings, $recipients, $user, $type );
+		} finally {
+			if ( $switched ) {
+				restore_previous_locale();
+			}
+		}
+	}
+
+	/**
+	 * Compone e invia un'email nella lingua corrente.
+	 *
+	 * @param string                                              $key        Chiave dell'email.
+	 * @param array{enabled: bool, subject: string, body: string} $settings   Configurazione dell'email.
+	 * @param array<int,string>                                   $recipients Destinatari.
+	 * @param \WP_User                                            $user       Utente a cui si riferisce l'email.
+	 * @param UserType|null                                       $type       Tipologia dell'utente.
+	 * @return bool
+	 */
+	private function compose_and_send( string $key, array $settings, array $recipients, \WP_User $user, ?UserType $type ): bool {
+		$default = EmailTemplates::defaults()[ $key ] ?? null;
+
+		if ( null === $default ) {
 			return false;
 		}
 
@@ -124,8 +152,10 @@ class Notifier {
 		 *
 		 * Lo usa l'integrazione WPML per tradurre i testi personalizzati.
 		 *
-		 * @param array{subject: string, body: string} $texts Oggetto e testo con i segnaposto.
-		 * @param string                              $key   Chiave dell'email.
+		 * @param array{subject: string, body: string} $texts  Oggetto e testo con i segnaposto.
+		 * @param string                              $key    Chiave dell'email.
+		 * @param bool                                $custom True se i testi sono quelli personalizzati (non i predefiniti).
+		 * @param \WP_User                            $user   Utente a cui si riferisce l'email.
 		 */
 		$texts = (array) apply_filters(
 			'wpsac_email_texts',
@@ -133,7 +163,9 @@ class Notifier {
 				'subject' => $subject,
 				'body'    => $body,
 			),
-			$key
+			$key,
+			'' !== $settings['subject'] || '' !== $settings['body'],
+			$user
 		);
 
 		$values  = $this->placeholders( $user, $type );

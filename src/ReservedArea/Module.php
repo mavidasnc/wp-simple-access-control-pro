@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace WPSimpleAccessControl\ReservedArea;
 
+use WPSimpleAccessControl\Admin\BlockEditor\RuleSynchronizer;
 use WPSimpleAccessControl\Domain\AccessPolicy;
 use WPSimpleAccessControl\Frontend\CacheHeaders;
 use WPSimpleAccessControl\Frontend\ContentAccess;
@@ -36,6 +37,7 @@ use WPSimpleAccessControl\ReservedArea\Download\DownloadEndpoint;
 use WPSimpleAccessControl\ReservedArea\Download\FileStreamer;
 use WPSimpleAccessControl\ReservedArea\Download\ProtectedStorage;
 use WPSimpleAccessControl\ReservedArea\Download\ZipBuilder;
+use WPSimpleAccessControl\ReservedArea\I18n\WpmlIntegration;
 use WPSimpleAccessControl\ReservedArea\Mail\Notifier;
 use WPSimpleAccessControl\ReservedArea\Registration\RegistrationHandler;
 use WPSimpleAccessControl\ReservedArea\Registration\RegistrationRateLimiter;
@@ -188,6 +190,12 @@ final class Module {
 		$container->get( IndexingGuard::class )->register();
 		$container->get( RoleManager::class )->register();
 		$container->get( AdminLockout::class )->register();
+
+		// Multilingua: solo con WPML attivo.
+		if ( WpmlIntegration::is_active() ) {
+			$container->set( WpmlIntegration::class, static fn( Container $c ): WpmlIntegration => new WpmlIntegration( $c->get( ConfigRepository::class ), $c->get( RuleSynchronizer::class ) ) );
+			$container->get( WpmlIntegration::class )->register();
+		}
 
 		if ( is_admin() ) {
 			$container->get( ReservedAreaMenu::class )->register();

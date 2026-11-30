@@ -112,6 +112,7 @@ class RegistrationFormBlock {
 				'honeypot'       => SpamGuard::HONEYPOT,
 				'token_name'     => SpamGuard::TOKEN,
 				'token'          => $this->spam->token(),
+				'locale'         => determine_locale(),
 				'login_url'      => ! empty( $attributes['showLoginLink'] ) ? $login_url : '',
 			)
 		);

@@ -234,6 +234,8 @@ class RegistrationHandler {
 				'display_name' => trim( $first . ' ' . $last ),
 				// Nessun ruolo finché la registrazione non è approvata.
 				'role'         => $type->requires_approval() ? '' : $type->role(),
+				// Lingua della pagina del form: le email all'utente useranno questa.
+				'locale'       => $this->requested_locale(),
 			)
 		);
 
@@ -258,6 +260,21 @@ class RegistrationHandler {
 		}
 
 		return $user_id;
+	}
+
+	/**
+	 * Lingua della pagina del form, se installata sul sito ('' = lingua del sito).
+	 *
+	 * @return string
+	 */
+	private function requested_locale(): string {
+		$locale = isset( $_POST['wpsac_locale'] ) ? sanitize_text_field( wp_unslash( $_POST['wpsac_locale'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verificato in handle().
+
+		if ( '' === $locale || get_locale() === $locale ) {
+			return '';
+		}
+
+		return in_array( $locale, array_merge( array( 'en_US' ), get_available_languages() ), true ) ? $locale : '';
 	}
 
 	/**

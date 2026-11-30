@@ -16,8 +16,8 @@ Plugin che limita l'accesso a singoli contenuti e a singoli blocchi in base al r
 | Prefissi | `wpsac_` (hook, opzioni, tabelle, meta), `WPSAC_` (costanti), `wpsac-` (handle e text domain `wp-simple-access-control`) |
 | Costanti | `WPSAC_VERSION`, `WPSAC_PLUGIN_FILE`, `WPSAC_PLUGIN_DIR`, `WPSAC_PLUGIN_URL` (definite in `wp-simple-access-control.php`, dichiarate per PHPStan in `phpstan-bootstrap.php`) |
 | Tabelle | `{prefix}wpsac_access_rules`, `{prefix}wpsac_access_logs` (per sito; date in UTC) |
-| Opzioni | `wpsac_settings` (array, default in `Support\Settings::defaults()`), `wpsac_db_version`, `wpsac_drop_data_on_uninstall` |
-| Meta | `_wpsac_enabled`, `_wpsac_roles`, `_wpsac_login_message` (ponte con l'editor), `_wpsac_protected` (bandiera "shadow") |
+| Opzioni | `wpsac_settings` (array, default in `Support\Settings::defaults()`), `wpsac_db_version`, `wpsac_drop_data_on_uninstall`; area riservata: `wpsac_user_types`, `wpsac_content_types`, `wpsac_ra_general`, `wpsac_ra_emails`, `wpsac_ra_rewrite_hash` |
+| Meta | `_wpsac_enabled`, `_wpsac_roles`, `_wpsac_login_message` (ponte con l'editor), `_wpsac_protected` (bandiera "shadow"); area riservata: post `_wpsac_file`, `_wpsac_files`, `_wpsac_video`, allegati `_wpsac_protected_file`, `_wpsac_protected_item`, utenti `_wpsac_status`, `_wpsac_user_type`, `_wpsac_status_changed`, `_wpsac_status_by`, `_wpsac_privacy_consent`, `wpsac_field_{chiave}` |
 | Attributi blocco | `wpsacVisibility`, `wpsacRoles`, `wpsacShowTeaser`, `wpsacTeaserMessage` (stessi nomi in PHP e JS) |
 | Hook pubblici | filtri e azioni `wpsac_*`, elencati nel README |
 | Stringhe | Inglese, con `__()`/`esc_html__()` e text domain; mai testo italiano nel sorgente |
@@ -41,6 +41,8 @@ src/Admin           BlockEditor/{PanelRegistrar,RuleSynchronizer,RestController}
 src/Security        IpResolver, LoginRateLimiter, TwoFactorIntegration
 src/Logging         AccessLogger, LogRetention
 src/Support         Settings, Template, PostTypes
+src/ReservedArea    modulo opzionale: Config, Content, Visibility, Users, Registration, Mail, Download, Account, Blocks, I18n, Admin
+blocks/<nome>       block.json dei blocchi dell'area riservata (registrati da Blocks\BlockRegistrar)
 src/js/editor       index.js, store/, components/, blocks/
 src/scss            frontend/, editor/, admin/  (un blocco BEM = un file)
 templates           login-form.php, login-page.php (override dal tema)
@@ -49,6 +51,25 @@ templates           login-form.php, login-page.php (override dal tema)
 ### BEM
 
 Un blocco per file SCSS, con commento iniziale (nome del blocco, elementi, modificatori, dipendenze). Blocchi esistenti: `.wpsac-login`, `.wpsac-login-page`, `.wpsac-teaser`, `.wpsac-panel`, `.wpsac-block-indicator`, `.wpsac-logs-filters`, `.wpsac-logs-table`, `.wpsac-badge`. Elementi `__x`, modificatori `--y`; niente selettori annidati che escano dal blocco. I valori personalizzabili sono custom property `--wpsac-*`.
+
+## Area riservata (modulo opzionale)
+
+- Si accende con `reserved_area_enabled`; `Plugin::boot()` chiama `ReservedArea\Module::register()`, l'unico punto che registra i servizi del modulo. Da spento non registra nulla, **tranne `Users\StatusGuard`** (registrato sempre in `Plugin::boot()`): blocca al login gli utenti `pending` / `rejected`.
+- **Configurazione**: `Config\ConfigRepository` (lettura, oggetti `UserType` / `ContentType` / `ExtraField`) e `Config\ConfigSanitizer` (unica validazione, per l'app React e per l'import JSON). Si salva solo da `wpsac/v1/reserved-area/config`; dopo il salvataggio scatta `wpsac_reserved_area_config_saved` (ruoli, stringhe WPML). `to_array()` legge i dati grezzi e **non traduce**: le etichette tradotte (`wpsac_config_string`) valgono solo sul frontend.
+- **Visibilità**: nessuna riga nella tabella delle regole per gli elementi dei CPT. `Visibility\TypeDefaultRules` risponde a `wpsac_effective_rule` (regola esplicita attiva = override, altrimenti la regola del tipo) e a `wpsac_hidden_ids`. Un elemento riservato non è mai pubblico (`TypeDefaultRules::NOBODY_ROLE` quando non ci sono tipologie).
+- **Utenti**: il ruolo `wpsac_{slug}` si assegna solo all'approvazione; i cambi di stato passano solo da `Users\RoleManager::approve()` / `reject()` (log, sessioni, email).
+- **Download**: `Download\DownloadEndpoint` riusa `ContentAccess::can_view()`; accetta solo allegati presenti nei meta dell'elemento (`ItemMeta::attachment_ids()`).
+- **Blocchi**: dinamici, `block.json` in `blocks/`, render in `Blocks\*Block::render()`, editor in `src/js/blocks/<nome>/edit.js` con `ServerSideRender`. I template sono `templates/reserved-*.php`; i campi dei form passano dal parziale `reserved-field.php`.
+
+### Aggiungere un blocco all'area riservata
+
+1. `blocks/<nome>/block.json` (`editorScript: wpsac-blocks`, `style: wpsac-frontend`, attributi senza HTML).
+2. Classe `ReservedArea\Blocks\<Nome>Block` con `render( $attributes ): string` (template + `Assets::enqueue()`), registrata in `Module` e aggiunta all'array dei renderer di `BlockRegistrar`.
+3. `src/js/blocks/<nome>/edit.js` e registrazione in `src/js/blocks/index.js`; il file va in `tools/i18n-map.json` (`build/blocks.js`).
+
+### Aggiungere un campo a un tipo di contenuto
+
+`ContentType::FIELDS` (chiave e default), etichetta in `ContentTypesTab.js`, meta in `Content\ItemMeta::register_meta()`, pannello in `src/js/editor/components/ReservedFieldsPanel.js`, presentazione in `Content\ItemPresenter` e nei template `reserved-card.php` / `reserved-item.php`.
 
 ## Pattern ricorrenti
 
@@ -114,6 +135,12 @@ Aggiorna il sorgente in inglese, poi `npm run i18n:pot && npm run i18n:po`, trad
 - **Callback degli hook tolleranti.** Molti temi e plugin chiamano `get_the_excerpt` con un solo argomento e `the_content` con `null`: i callback su questi filtri non devono avere tipi scalari o `\WP_Post` obbligatori (TypeError/ArgumentCountError = fatal su una pagina protetta). Parametri `mixed`, cast a `string`, `get_post()` come ripiego.
 - **2FA.** Two Factor interrompe `wp_signon()` (hook `wp_login`, priorità `PHP_INT_MAX`) e riprende dopo il secondo fattore: `login_success` si registra su `two_factor_user_authenticated`.
 - **JS.** I file con JSX si chiamano `.js` (non `.jsx`): `wp i18n make-json` ignora i `.jsx`.
+- **Area riservata: ruoli e profilo.** `edit_user()` gira *dopo* `edit_user_profile_update` e riassegna il ruolo del menu "Ruolo": il salvataggio di stato e tipologia dal profilo avviene su `profile_update` (`Users\ProfileFields::save()`).
+- **Area riservata: rewrite.** Le regole si rigenerano solo se cambia l'impronta (`PostTypeRegistrar::rewrite_hash()`). Aggiungendo o cambiando una regola di rewrite del modulo incrementa `PostTypeRegistrar::RULES_VERSION`, altrimenti i nuovi URL rispondono 404 finché qualcuno non salva i permalink.
+- **Area riservata: menu.** I CPT hanno `show_in_menu` = `wpsac-reserved-area`; WordPress aggiunge in testa al sottomenu una copia della voce principale, che `ReservedAreaMenu::add_config_submenu()` toglie. Le tassonomie vanno aggiunte a mano al menu.
+- **Area riservata: time-trap in wp-env.** Una richiesta impiega diversi secondi: via HTTP il minimo di 3 s è sempre superato. Si verifica in PHP (`SpamGuard::passes()` con `token( time() )`).
+- **Area riservata: lingua delle email.** `switch_to_user_locale()` funziona solo con lingue installate nel core (`wp language core install it_IT` in wp-env).
+- **Area riservata: email in wp-env.** Non c'è un server di posta: per leggerle installa un mu-plugin temporaneo con `pre_wp_mail` che le salva in un'opzione, e cancellalo dopo.
 - **PHPCS/PHPStan.** Le costanti `WPSAC_*` per PHPStan stanno in `phpstan-bootstrap.php`; in `Template::render()` la variabile `$args` è usata dal file incluso (ignore motivato).
 
 ## Comandi utili

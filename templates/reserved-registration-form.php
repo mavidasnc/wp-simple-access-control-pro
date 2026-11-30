@@ -19,6 +19,7 @@
  * - honeypot       string Nome del campo trappola anti-spam.
  * - token_name     string Nome del campo con il token temporale.
  * - token          string Valore del token temporale.
+ * - locale         string Lingua della pagina (per le email all'utente).
  * - login_url      string Link "Hai già un account?", vuoto se nascosto.
  *
  * @package WPSimpleAccessControl
@@ -41,6 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<input type="hidden" name="action" value="<?php echo esc_attr( $args['action'] ); ?>" />
 		<input type="hidden" name="user_type" value="<?php echo esc_attr( $args['user_type'] ); ?>" />
 		<input type="hidden" name="page_id" value="<?php echo (int) $args['page_id']; ?>" />
+		<input type="hidden" name="wpsac_locale" value="<?php echo esc_attr( $args['locale'] ); ?>" />
 		<input type="hidden" name="redirect_to" value="<?php echo esc_url( $args['redirect_to'] ); ?>" />
 		<input type="hidden" name="<?php echo esc_attr( $args['token_name'] ); ?>" value="<?php echo esc_attr( $args['token'] ); ?>" />
 		<?php wp_nonce_field( $args['nonce_action'], 'wpsac_nonce' ); ?>

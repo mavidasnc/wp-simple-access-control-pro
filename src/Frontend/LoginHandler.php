@@ -11,6 +11,7 @@ namespace WPSimpleAccessControl\Frontend;
 
 use WPSimpleAccessControl\Domain\AccessOutcome;
 use WPSimpleAccessControl\Logging\AccessLogger;
+use WPSimpleAccessControl\Security\Authenticator;
 use WPSimpleAccessControl\Security\LoginRateLimiter;
 use WPSimpleAccessControl\Support\Settings;
 
@@ -55,16 +56,25 @@ class LoginHandler {
 	private LoginRateLimiter $limiter;
 
 	/**
+	 * Autenticazione.
+	 *
+	 * @var Authenticator
+	 */
+	private Authenticator $authenticator;
+
+	/**
 	 * Costruttore.
 	 *
-	 * @param Settings         $settings Impostazioni globali.
-	 * @param AccessLogger     $logger   Registro accessi.
-	 * @param LoginRateLimiter $limiter  Limitazione dei tentativi di login.
+	 * @param Settings         $settings      Impostazioni globali.
+	 * @param AccessLogger     $logger        Registro accessi.
+	 * @param LoginRateLimiter $limiter       Limitazione dei tentativi di login.
+	 * @param Authenticator    $authenticator Autenticazione.
 	 */
-	public function __construct( Settings $settings, AccessLogger $logger, LoginRateLimiter $limiter ) {
-		$this->settings = $settings;
-		$this->logger   = $logger;
-		$this->limiter  = $limiter;
+	public function __construct( Settings $settings, AccessLogger $logger, LoginRateLimiter $limiter, Authenticator $authenticator ) {
+		$this->settings      = $settings;
+		$this->logger        = $logger;
+		$this->limiter       = $limiter;
+		$this->authenticator = $authenticator;
 	}
 
 	/**
@@ -109,20 +119,20 @@ class LoginHandler {
 			$this->back_with_error( $redirect_to, 'rate_limited' );
 		}
 
-		// 4. Autenticazione: wp_signon imposta i cookie e fa scattare `wp_login` (e quindi il 2FA, se attivo).
-		$user = wp_signon(
-			array(
-				'user_login'    => $login,
-				'user_password' => $password,
-				'remember'      => ! empty( $_POST['rememberme'] ) && (bool) $this->settings->get( 'enable_remember_me' ),
-			)
+		// 4. Autenticazione: imposta i cookie e fa scattare `wp_login` (e quindi il 2FA, se attivo).
+		$result = $this->authenticator->sign_on(
+			$login,
+			$password,
+			! empty( $_POST['rememberme'] ) && (bool) $this->settings->get( 'enable_remember_me' )
 		);
 
-		if ( is_wp_error( $user ) ) {
+		if ( null === $result->user ) {
 			$this->limiter->record_failure();
 			$this->logger->log( $post_id, AccessOutcome::LOGIN_FAILED, 0 );
 			$this->back_with_error( $redirect_to, 'failed' );
 		}
+
+		$user = $result->user;
 
 		$this->limiter->clear();
 		$this->logger->log( $post_id, AccessOutcome::LOGIN_SUCCESS, $user->ID );

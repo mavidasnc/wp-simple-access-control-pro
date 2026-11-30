@@ -1,0 +1,126 @@
+// Blocchi BEM della pagina "Reserved area > Configuration":
+// .wpsac-ra-config (app), .wpsac-ra-fields (editor dei campi extra).
+// Elementi .wpsac-ra-config: __notice, __errors, __tabs, __section, __intro,
+// __card, __grid, __card-actions, __subtitle, __help, __icon, __actions,
+// __unsaved.
+// Elementi .wpsac-ra-fields: __title, __help, __row, __options, __flags,
+// __actions.
+// Dipendenze: stili di @wordpress/components (wp-components).
+
+.wpsac-ra-config {
+	max-width: 960px;
+
+	&__notice {
+		margin: 16px 0;
+	}
+
+	&__errors {
+		margin: 0;
+		padding-left: 18px;
+		list-style: disc;
+	}
+
+	&__tabs .components-tab-panel__tabs {
+		margin-bottom: 16px;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__section {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	&__intro {
+		margin: 0;
+		color: #50575e;
+	}
+
+	&__card {
+		width: 100%;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 16px 24px;
+	}
+
+	&__card-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	&__subtitle {
+		margin: 0 0 8px;
+		font-size: 14px;
+	}
+
+	&__help {
+		margin: 0 0 8px;
+		color: #50575e;
+	}
+
+	&__icon {
+		margin-right: 6px;
+		vertical-align: text-bottom;
+	}
+
+	&__actions {
+		position: sticky;
+		bottom: 0;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 24px;
+		padding: 12px 0;
+		background: #f0f0f1;
+	}
+
+	&__unsaved {
+		color: #996800;
+	}
+}
+
+.wpsac-ra-fields {
+
+	&__title {
+		margin: 0 0 4px;
+		font-size: 14px;
+	}
+
+	&__help {
+		margin: 0 0 12px;
+		color: #50575e;
+	}
+
+	&__row {
+		display: grid;
+		grid-template-columns: 2fr 1.5fr 1.5fr auto auto;
+		align-items: end;
+		gap: 12px;
+		margin-bottom: 12px;
+		padding: 12px;
+		border: 1px solid #dcdcde;
+		border-radius: 2px;
+	}
+
+	&__options {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+
+	&__flags {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	&__actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 4px;
+	}
+}

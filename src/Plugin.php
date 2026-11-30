@@ -33,6 +33,8 @@ use WPSimpleAccessControl\Infrastructure\Repository\AccessLogRepository;
 use WPSimpleAccessControl\Infrastructure\Repository\AccessRuleRepository;
 use WPSimpleAccessControl\Logging\AccessLogger;
 use WPSimpleAccessControl\Logging\LogRetention;
+use WPSimpleAccessControl\ReservedArea\Module;
+use WPSimpleAccessControl\Security\Authenticator;
 use WPSimpleAccessControl\Security\IpResolver;
 use WPSimpleAccessControl\Security\LoginRateLimiter;
 use WPSimpleAccessControl\Security\TwoFactorIntegration;
@@ -152,12 +154,14 @@ final class Plugin {
 			AccessLogger::class,
 			static fn( Container $c ): AccessLogger => new AccessLogger( $c->get( AccessLogRepository::class ), $c->get( IpResolver::class ) )
 		);
+		$this->container->set( Authenticator::class, static fn(): Authenticator => new Authenticator() );
 		$this->container->set(
 			LoginHandler::class,
 			static fn( Container $c ): LoginHandler => new LoginHandler(
 				$c->get( Settings::class ),
 				$c->get( AccessLogger::class ),
-				$c->get( LoginRateLimiter::class )
+				$c->get( LoginRateLimiter::class ),
+				$c->get( Authenticator::class )
 			)
 		);
 		$this->container->set(
@@ -247,6 +251,11 @@ final class Plugin {
 		if ( is_admin() ) {
 			$this->container->get( LogsPage::class )->register();
 			$this->container->get( SettingsPage::class )->register();
+		}
+
+		// Area riservata (modulo opzionale): registra CPT, tipologie utente, blocchi e download solo se attiva.
+		if ( (bool) $this->container->get( Settings::class )->get( 'reserved_area_enabled' ) ) {
+			Module::register( $this->container );
 		}
 
 		// Carica le traduzioni del plugin.

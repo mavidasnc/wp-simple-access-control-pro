@@ -1,0 +1,298 @@
+<?php
+/**
+ * Validazione della configurazione dell'area riservata.
+ *
+ * @package WPSimpleAccessControl
+ */
+
+declare(strict_types=1);
+
+namespace WPSimpleAccessControl\ReservedArea\Config;
+
+/**
+ * Valida e normalizza la configurazione ricevuta dall'app di amministrazione o da un import JSON.
+ *
+ * Un unico percorso per entrambe le fonti: i valori correggibili vengono normalizzati
+ * (cast, default), quelli che renderebbero la configurazione incoerente (slug duplicati
+ * o troppo lunghi, etichette vuote) producono un errore e niente viene salvato.
+ */
+class ConfigSanitizer {
+
+	/**
+	 * Chiavi riservate ai campi base del form: un campo extra non può usarle.
+	 */
+	private const RESERVED_FIELD_KEYS = array( 'first_name', 'last_name', 'email', 'user_email', 'password', 'pass', 'privacy', 'user_type', 'nonce' );
+
+	/**
+	 * Modalità di invio dei file ammesse.
+	 */
+	public const DELIVERIES = array( 'php', 'xsendfile', 'xaccel' );
+
+	/**
+	 * Valori di default delle impostazioni generali.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function general_defaults(): array {
+		return array(
+			'privacy_page_id'   => 0,
+			'download_base'     => 'reserved-files',
+			'zip_max_mb'        => 200,
+			'download_delivery' => 'php',
+			'accel_prefix'      => '/wpsac-protected/',
+		);
+	}
+
+	/**
+	 * Valida l'intera configurazione.
+	 *
+	 * @param mixed $input Configurazione grezza (array decodificato dal JSON).
+	 * @return array{general: array<string,mixed>, user_types: array<int,array<string,mixed>>, content_types: array<int,array<string,mixed>>}|\WP_Error
+	 */
+	public function sanitize( mixed $input ): array|\WP_Error {
+		$errors = new \WP_Error();
+
+		if ( ! is_array( $input ) ) {
+			$errors->add( 'wpsac_invalid_config', __( 'The configuration is not valid JSON.', 'wp-simple-access-control' ), array( 'status' => 400 ) );
+			return $errors;
+		}
+
+		$user_types    = $this->sanitize_user_types( $input['user_types'] ?? array(), $errors );
+		$content_types = $this->sanitize_content_types( $input['content_types'] ?? array(), array_column( $user_types, 'slug' ), $errors );
+		$general       = $this->sanitize_general( $input['general'] ?? array() );
+
+		if ( $errors->has_errors() ) {
+			$errors->add_data( array( 'status' => 400 ), $errors->get_error_code() );
+			return $errors;
+		}
+
+		return array(
+			'general'       => $general,
+			'user_types'    => $user_types,
+			'content_types' => $content_types,
+		);
+	}
+
+	/**
+	 * Valida le impostazioni generali (valori non validi = default).
+	 *
+	 * @param mixed $input Impostazioni grezze.
+	 * @return array<string,mixed>
+	 */
+	public function sanitize_general( mixed $input ): array {
+		$input    = is_array( $input ) ? $input : array();
+		$defaults = self::general_defaults();
+
+		$base   = sanitize_title( (string) ( $input['download_base'] ?? '' ) );
+		$prefix = '/' . trim( sanitize_text_field( (string) ( $input['accel_prefix'] ?? '' ) ), '/' ) . '/';
+
+		return array(
+			'privacy_page_id'   => absint( $input['privacy_page_id'] ?? 0 ),
+			'download_base'     => '' !== $base ? $base : $defaults['download_base'],
+			'zip_max_mb'        => min( 2048, max( 1, absint( $input['zip_max_mb'] ?? $defaults['zip_max_mb'] ) ) ),
+			'download_delivery' => in_array( $input['download_delivery'] ?? '', self::DELIVERIES, true ) ? (string) $input['download_delivery'] : $defaults['download_delivery'],
+			'accel_prefix'      => '//' !== $prefix ? $prefix : $defaults['accel_prefix'],
+		);
+	}
+
+	/**
+	 * Valida l'elenco delle tipologie utente.
+	 *
+	 * @param mixed     $input  Elenco grezzo.
+	 * @param \WP_Error $errors Errori raccolti.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function sanitize_user_types( mixed $input, \WP_Error $errors ): array {
+		$output = array();
+		$seen   = array();
+
+		foreach ( is_array( $input ) ? $input : array() as $index => $raw ) {
+			if ( ! is_array( $raw ) ) {
+				continue;
+			}
+
+			$slug  = sanitize_key( (string) ( $raw['slug'] ?? '' ) );
+			$label = sanitize_text_field( (string) ( $raw['label'] ?? '' ) );
+			/* translators: %d: position of the user type in the list. */
+			$name = '' !== $label ? $label : sprintf( __( 'User type #%d', 'wp-simple-access-control' ), (int) $index + 1 );
+
+			if ( '' === $slug || strlen( $slug ) > UserType::MAX_SLUG_LENGTH ) {
+				/* translators: 1: user type name, 2: maximum number of characters. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( '%1$s: the slug is required and can be at most %2$d characters (lowercase letters, numbers, dashes, underscores).', 'wp-simple-access-control' ), $name, UserType::MAX_SLUG_LENGTH ) );
+				continue;
+			}
+
+			if ( isset( $seen[ $slug ] ) ) {
+				/* translators: %s: slug. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( 'Two user types use the slug "%s".', 'wp-simple-access-control' ), $slug ) );
+				continue;
+			}
+
+			if ( '' === $label ) {
+				/* translators: %s: slug. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( 'The user type "%s" needs a name.', 'wp-simple-access-control' ), $slug ) );
+				continue;
+			}
+
+			$seen[ $slug ] = true;
+
+			$output[] = array(
+				'slug'                   => $slug,
+				'label'                  => $label,
+				'approval'               => in_array( $raw['approval'] ?? '', UserType::APPROVALS, true ) ? (string) $raw['approval'] : 'manual',
+				'thank_you_page_id'      => absint( $raw['thank_you_page_id'] ?? 0 ),
+				'login_redirect_page_id' => absint( $raw['login_redirect_page_id'] ?? 0 ),
+				'block_admin'            => ! array_key_exists( 'block_admin', $raw ) || ! empty( $raw['block_admin'] ),
+				'fields'                 => $this->sanitize_fields( $raw['fields'] ?? array(), $label, $errors ),
+			);
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Valida i campi extra di una tipologia.
+	 *
+	 * @param mixed     $input  Elenco grezzo.
+	 * @param string    $owner  Nome della tipologia (per i messaggi d'errore).
+	 * @param \WP_Error $errors Errori raccolti.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function sanitize_fields( mixed $input, string $owner, \WP_Error $errors ): array {
+		$output = array();
+		$seen   = array();
+
+		foreach ( is_array( $input ) ? $input : array() as $raw ) {
+			if ( ! is_array( $raw ) ) {
+				continue;
+			}
+
+			$key   = sanitize_key( (string) ( $raw['key'] ?? '' ) );
+			$label = sanitize_text_field( (string) ( $raw['label'] ?? '' ) );
+			$type  = in_array( $raw['type'] ?? '', ExtraField::TYPES, true ) ? (string) $raw['type'] : 'text';
+
+			// Le opzioni arrivano come array oppure come testo con una voce per riga.
+			$options = $raw['options'] ?? array();
+			$options = is_string( $options ) ? preg_split( '/\r\n|\r|\n/', $options ) : $options;
+			$options = array_values( array_unique( array_filter( array_map( static fn( $option ): string => sanitize_text_field( (string) $option ), is_array( $options ) ? $options : array() ), static fn( string $option ): bool => '' !== $option ) ) );
+
+			if ( '' === $key || strlen( $key ) > 32 || in_array( $key, self::RESERVED_FIELD_KEYS, true ) ) {
+				/* translators: 1: user type name, 2: field label. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( '%1$s: the field "%2$s" needs a key of at most 32 characters that is not used by the base fields.', 'wp-simple-access-control' ), $owner, $label ) );
+				continue;
+			}
+
+			if ( isset( $seen[ $key ] ) ) {
+				/* translators: 1: user type name, 2: field key. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( '%1$s: two fields use the key "%2$s".', 'wp-simple-access-control' ), $owner, $key ) );
+				continue;
+			}
+
+			if ( '' === $label ) {
+				/* translators: 1: user type name, 2: field key. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( '%1$s: the field "%2$s" needs a label.', 'wp-simple-access-control' ), $owner, $key ) );
+				continue;
+			}
+
+			if ( in_array( $type, ExtraField::TYPES_WITH_OPTIONS, true ) && array() === $options ) {
+				/* translators: 1: user type name, 2: field label. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( '%1$s: the field "%2$s" needs at least one option.', 'wp-simple-access-control' ), $owner, $label ) );
+				continue;
+			}
+
+			$seen[ $key ] = true;
+
+			$output[] = array(
+				'key'          => $key,
+				'label'        => $label,
+				'type'         => $type,
+				'options'      => in_array( $type, ExtraField::TYPES_WITH_OPTIONS, true ) ? $options : array(),
+				'required'     => ! empty( $raw['required'] ),
+				'show_in_list' => ! empty( $raw['show_in_list'] ),
+			);
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Valida l'elenco dei tipi di contenuto.
+	 *
+	 * @param mixed             $input      Elenco grezzo.
+	 * @param array<int,string> $user_types Slug delle tipologie valide.
+	 * @param \WP_Error         $errors     Errori raccolti.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function sanitize_content_types( mixed $input, array $user_types, \WP_Error $errors ): array {
+		$output   = array();
+		$seen     = array();
+		$rewrites = array();
+
+		foreach ( is_array( $input ) ? $input : array() as $index => $raw ) {
+			if ( ! is_array( $raw ) ) {
+				continue;
+			}
+
+			$slug     = sanitize_key( (string) ( $raw['slug'] ?? '' ) );
+			$singular = sanitize_text_field( (string) ( $raw['singular'] ?? '' ) );
+			$plural   = sanitize_text_field( (string) ( $raw['plural'] ?? '' ) );
+			/* translators: %d: position of the content type in the list. */
+			$name = '' !== $plural ? $plural : sprintf( __( 'Content type #%d', 'wp-simple-access-control' ), (int) $index + 1 );
+
+			if ( '' === $slug || strlen( $slug ) > ContentType::MAX_SLUG_LENGTH ) {
+				/* translators: 1: content type name, 2: maximum number of characters. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( '%1$s: the slug is required and can be at most %2$d characters (lowercase letters, numbers, dashes, underscores).', 'wp-simple-access-control' ), $name, ContentType::MAX_SLUG_LENGTH ) );
+				continue;
+			}
+
+			if ( isset( $seen[ $slug ] ) ) {
+				/* translators: %s: slug. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( 'Two content types use the slug "%s".', 'wp-simple-access-control' ), $slug ) );
+				continue;
+			}
+
+			if ( '' === $singular || '' === $plural ) {
+				/* translators: %s: slug. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( 'The content type "%s" needs a singular and a plural name.', 'wp-simple-access-control' ), $slug ) );
+				continue;
+			}
+
+			$rewrite = sanitize_title( (string) ( $raw['rewrite_slug'] ?? '' ) );
+			$rewrite = '' !== $rewrite ? $rewrite : str_replace( '_', '-', $slug );
+
+			if ( isset( $rewrites[ $rewrite ] ) ) {
+				/* translators: %s: URL slug. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( 'Two content types use the URL slug "%s".', 'wp-simple-access-control' ), $rewrite ) );
+				continue;
+			}
+
+			$icon = sanitize_html_class( (string) ( $raw['icon'] ?? '' ) );
+			$icon = str_starts_with( $icon, 'dashicons-' ) ? $icon : ContentType::DEFAULT_ICON;
+
+			$raw_fields = is_array( $raw['fields'] ?? null ) ? $raw['fields'] : array();
+			$fields     = array();
+
+			foreach ( ContentType::FIELDS as $key => $default ) {
+				$fields[ $key ] = array_key_exists( $key, $raw_fields ) ? (bool) $raw_fields[ $key ] : $default;
+			}
+
+			$defaults = is_array( $raw['default_user_types'] ?? null ) ? $raw['default_user_types'] : array();
+			$defaults = array_values( array_intersect( array_unique( array_map( static fn( $value ): string => sanitize_key( (string) $value ), $defaults ) ), $user_types ) );
+
+			$seen[ $slug ]        = true;
+			$rewrites[ $rewrite ] = true;
+
+			$output[] = array(
+				'slug'               => $slug,
+				'singular'           => $singular,
+				'plural'             => $plural,
+				'rewrite_slug'       => $rewrite,
+				'icon'               => $icon,
+				'fields'             => $fields,
+				'default_user_types' => $defaults,
+			);
+		}
+
+		return $output;
+	}
+}

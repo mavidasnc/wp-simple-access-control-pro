@@ -42,6 +42,7 @@ class Settings {
 			'feed_show_excerpt'     => true,
 			'log_retention_days'    => 0, // 0 = nessuna retention.
 			'twofa_integration'     => 'auto', // Valori ammessi: auto, off.
+			'reserved_area_enabled' => false,
 		);
 	}
 

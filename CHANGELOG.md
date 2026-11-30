@@ -6,6 +6,15 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 
 ## [Unreleased]
 
+### Added
+
+- **Area riservata (modulo opzionale, fase 1 — fondamenta)**: impostazione `reserved_area_enabled` (spenta per default); menu di primo livello "Reserved area" con la pagina di configurazione (app React: tipologie utente con campi extra del form, tipi di contenuto, impostazioni generali, import/export JSON); endpoint `wpsac/v1/reserved-area/config` (GET/PUT, solo `manage_options`) con validazione unica in `ConfigSanitizer`; opzioni `wpsac_user_types`, `wpsac_content_types`, `wpsac_ra_general`; azione `wpsac_reserved_area_config_saved` e filtro `wpsac_reserved_area_validate_config`.
+
+### Changed
+
+- Il rate limiter è stato generalizzato in `Security\RequestRateLimiter` (ambiti separati per uso); `LoginRateLimiter` ne è un caso particolare con le stesse chiavi di transient.
+- Il form di login autentica tramite `Security\Authenticator`, unico punto che chiama `wp_signon()` (predisposizione per la 2FA nativa). Comportamento invariato.
+
 ## [0.1.0] - 2026-10-28
 
 Prima versione (MVP).

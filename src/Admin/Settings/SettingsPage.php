@@ -156,6 +156,7 @@ class SettingsPage {
 			'login'    => __( 'Login form', 'wp-simple-access-control' ),
 			'security' => __( 'Security', 'wp-simple-access-control' ),
 			'feed'     => __( 'Feeds', 'wp-simple-access-control' ),
+			'reserved' => __( 'Reserved area', 'wp-simple-access-control' ),
 			'advanced' => __( 'Advanced', 'wp-simple-access-control' ),
 		);
 	}
@@ -251,6 +252,12 @@ class SettingsPage {
 				'label'       => __( 'Protected contents in feeds', 'wp-simple-access-control' ),
 				'type'        => 'checkbox',
 				'description' => __( 'Show the excerpt with a "Read more" link. When off, the feed shows only title and link. The automatic excerpt reveals the first words of the content: write a manual excerpt for protected contents.', 'wp-simple-access-control' ),
+			),
+			'reserved_area_enabled' => array(
+				'section'     => 'reserved',
+				'label'       => __( 'Reserved area', 'wp-simple-access-control' ),
+				'type'        => 'checkbox',
+				'description' => __( 'Enable user registration with approval, reserved content types, protected downloads and the related blocks. Configure it from the "Reserved area" menu.', 'wp-simple-access-control' ),
 			),
 			'log_retention_days'    => array(
 				'section'     => 'advanced',

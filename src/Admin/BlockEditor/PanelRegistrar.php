@@ -168,6 +168,13 @@ final class PanelRegistrar {
 			'logsUrl'   => current_user_can( 'manage_options' ) ? admin_url( 'tools.php?page=wpsac-logs' ) : '',
 		);
 
+		/**
+		 * Filtra i dati passati allo script dell'editor (`window.wpsacEditor`).
+		 *
+		 * @param array<string,mixed> $data Dati dello script.
+		 */
+		$data = (array) apply_filters( 'wpsac_editor_data', $data );
+
 		wp_add_inline_script( self::HANDLE, 'window.wpsacEditor = ' . wp_json_encode( $data ) . ';', 'before' );
 	}
 }

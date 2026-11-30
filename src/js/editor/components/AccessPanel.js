@@ -12,7 +12,7 @@ import * as editPost from '@wordpress/edit-post';
 import { useSelect } from '@wordpress/data';
 import { useEntityProp } from '@wordpress/core-data';
 import { Button, ToggleControl } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import RolesSelector from './RolesSelector';
 import LoginMessageField from './LoginMessageField';
@@ -42,15 +42,41 @@ function AccessPanelContent( { postType, postId } ) {
 
 	const logsUrl = window.wpsacEditor?.logsUrl;
 
+	// Tipi dell'area riservata: senza regola esplicita vale la visibilità predefinita del tipo.
+	const reserved = window.wpsacEditor?.reservedTypes?.[ postType ];
+	const defaultAudience = reserved?.userTypes?.length
+		? reserved.userTypes.join( ', ' )
+		: __( 'administrators only', 'wp-simple-access-control' );
+
 	return (
 		<PluginDocumentSettingPanel
 			name="wpsac-access-panel"
 			title={ __( 'Access control', 'wp-simple-access-control' ) }
 			className="wpsac-panel"
 		>
+			{ reserved && (
+				<p className="wpsac-panel__help">
+					{ sprintf(
+						/* translators: %s: user types that see the content by default. */
+						__(
+							'Reserved content. Visible by default to: %s.',
+							'wp-simple-access-control'
+						),
+						defaultAudience
+					) }
+				</p>
+			) }
+
 			<ToggleControl
 				__nextHasNoMarginBottom
-				label={ __( 'Restrict access', 'wp-simple-access-control' ) }
+				label={
+					reserved
+						? __(
+								'Override the default visibility',
+								'wp-simple-access-control'
+							)
+						: __( 'Restrict access', 'wp-simple-access-control' )
+				}
 				checked={ enabled }
 				onChange={ ( value ) => updateMeta( '_wpsac_enabled', value ) }
 			/>

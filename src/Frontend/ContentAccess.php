@@ -88,7 +88,19 @@ class ContentAccess {
 			}
 		}
 
-		return $hidden;
+		/**
+		 * Filtra gli ID dei contenuti che l'utente non può vedere.
+		 *
+		 * Lo usa l'area riservata per aggiungere gli elementi dei tipi di contenuto che
+		 * l'utente non vede per default. Si possono solo aggiungere ID: toglierne uno
+		 * lo mostrerebbe negli elenchi pur restando bloccato sulla sua pagina.
+		 *
+		 * @param array<int,int> $hidden ID nascosti.
+		 * @param \WP_User       $user   Utente.
+		 */
+		$filtered = (array) apply_filters( 'wpsac_hidden_ids', $hidden, $user );
+
+		return array_values( array_map( 'intval', $filtered ) );
 	}
 
 	/**
@@ -137,6 +149,30 @@ class ContentAccess {
 	 * @return AccessRule|null
 	 */
 	private function rule_for( int $post_id ): ?AccessRule {
-		return $this->rules->find_enabled()[ $post_id ] ?? null;
+		return self::effective_rule( $this->rules->find_enabled()[ $post_id ] ?? null, $post_id );
+	}
+
+	/**
+	 * Regola effettiva di un contenuto, dopo il filtro `wpsac_effective_rule`.
+	 *
+	 * Usata anche dal Gate, così pagina singola, REST, feed e archivi decidono allo stesso modo.
+	 *
+	 * @param AccessRule|null $rule    Regola esplicita attiva, null se non c'è.
+	 * @param int             $post_id ID del contenuto.
+	 * @return AccessRule|null Regola da applicare; null = contenuto pubblico.
+	 */
+	public static function effective_rule( ?AccessRule $rule, int $post_id ): ?AccessRule {
+		/**
+		 * Filtra la regola di accesso da applicare a un contenuto.
+		 *
+		 * Riceve la regola esplicita attiva (o null) e può sostituirla, per esempio con
+		 * la visibilità predefinita del tipo di contenuto (area riservata).
+		 *
+		 * @param AccessRule|null $rule    Regola esplicita attiva, null se non c'è.
+		 * @param int             $post_id ID del contenuto.
+		 */
+		$filtered = apply_filters( 'wpsac_effective_rule', $rule, $post_id );
+
+		return $filtered instanceof AccessRule ? $filtered : null;
 	}
 }

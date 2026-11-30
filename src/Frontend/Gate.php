@@ -99,9 +99,10 @@ class Gate {
 		}
 
 		$rule = $this->rules->find_by_post_id( $post->ID );
+		$rule = ContentAccess::effective_rule( null !== $rule && $rule->enabled ? $rule : null, $post->ID );
 
-		// Nessuna regola o protezione disattivata: il contenuto è pubblico.
-		if ( null === $rule || ! $rule->enabled ) {
+		// Nessuna regola (né esplicita né predefinita del tipo): il contenuto è pubblico.
+		if ( null === $rule ) {
 			return;
 		}
 

@@ -9,6 +9,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 ### Added
 
 - **Area riservata (modulo opzionale, fase 1 — fondamenta)**: impostazione `reserved_area_enabled` (spenta per default); menu di primo livello "Reserved area" con la pagina di configurazione (app React: tipologie utente con campi extra del form, tipi di contenuto, impostazioni generali, import/export JSON); endpoint `wpsac/v1/reserved-area/config` (GET/PUT, solo `manage_options`) con validazione unica in `ConfigSanitizer`; opzioni `wpsac_user_types`, `wpsac_content_types`, `wpsac_ra_general`; azione `wpsac_reserved_area_config_saved` e filtro `wpsac_reserved_area_validate_config`.
+- **Area riservata, fase 2 — tipi di contenuto e visibilità**: un CPT `wpsac_{slug}` per ogni tipo di contenuto (sotto il menu "Reserved area", escluso dalla ricerca, senza archivio, con tassonomia opzionale non pubblica); visibilità predefinita per tipologia utente con override per singolo elemento dal pannello "Access control" (un elemento riservato non diventa mai pubblico); esclusione dalle sitemap (core, Yoast SEO, Rank Math), dai feed anche con `?post_type=` e `noindex` sulle pagine degli elementi; rigenerazione delle regole di rewrite solo quando cambiano gli slug.
+- Filtri `wpsac_effective_rule` (regola da applicare a un contenuto, usata da Gate, REST, feed e archivi), `wpsac_hidden_ids`, `wpsac_editor_data` e `wpsac_reserved_post_type_args`.
 
 ### Changed
 

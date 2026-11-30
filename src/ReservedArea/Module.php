@@ -12,11 +12,16 @@ namespace WPSimpleAccessControl\ReservedArea;
 use WPSimpleAccessControl\Domain\AccessPolicy;
 use WPSimpleAccessControl\Infrastructure\Container;
 use WPSimpleAccessControl\Infrastructure\Repository\AccessRuleRepository;
+use WPSimpleAccessControl\Logging\AccessLogger;
 use WPSimpleAccessControl\ReservedArea\Admin\ConfigRestController;
 use WPSimpleAccessControl\ReservedArea\Admin\ReservedAreaMenu;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigSanitizer;
 use WPSimpleAccessControl\ReservedArea\Content\PostTypeRegistrar;
+use WPSimpleAccessControl\ReservedArea\Users\AdminLockout;
+use WPSimpleAccessControl\ReservedArea\Users\ProfileFields;
+use WPSimpleAccessControl\ReservedArea\Users\RoleManager;
+use WPSimpleAccessControl\ReservedArea\Users\UsersListScreen;
 use WPSimpleAccessControl\ReservedArea\Visibility\IndexingGuard;
 use WPSimpleAccessControl\ReservedArea\Visibility\TypeDefaultRules;
 
@@ -36,11 +41,16 @@ final class Module {
 	 * @return void
 	 */
 	public static function register( Container $container ): void {
+		// Configurazione.
 		$container->set( ConfigRepository::class, static fn(): ConfigRepository => new ConfigRepository() );
 		$container->set( ConfigSanitizer::class, static fn(): ConfigSanitizer => new ConfigSanitizer() );
 		$container->set(
 			ConfigRestController::class,
-			static fn( Container $c ): ConfigRestController => new ConfigRestController( $c->get( ConfigRepository::class ), $c->get( ConfigSanitizer::class ) )
+			static fn( Container $c ): ConfigRestController => new ConfigRestController(
+				$c->get( ConfigRepository::class ),
+				$c->get( ConfigSanitizer::class ),
+				$c->get( RoleManager::class )
+			)
 		);
 		$container->set( ReservedAreaMenu::class, static fn(): ReservedAreaMenu => new ReservedAreaMenu() );
 
@@ -56,13 +66,23 @@ final class Module {
 		);
 		$container->set( IndexingGuard::class, static fn( Container $c ): IndexingGuard => new IndexingGuard( $c->get( ConfigRepository::class ) ) );
 
+		// Tipologie utente: ruoli, approvazione, elenco utenti, profilo, blocco di wp-admin.
+		$container->set( RoleManager::class, static fn( Container $c ): RoleManager => new RoleManager( $c->get( ConfigRepository::class ), $c->get( AccessLogger::class ) ) );
+		$container->set( UsersListScreen::class, static fn( Container $c ): UsersListScreen => new UsersListScreen( $c->get( ConfigRepository::class ), $c->get( RoleManager::class ) ) );
+		$container->set( ProfileFields::class, static fn( Container $c ): ProfileFields => new ProfileFields( $c->get( ConfigRepository::class ), $c->get( RoleManager::class ) ) );
+		$container->set( AdminLockout::class, static fn( Container $c ): AdminLockout => new AdminLockout( $c->get( RoleManager::class ) ) );
+
 		$container->get( ConfigRestController::class )->register();
 		$container->get( PostTypeRegistrar::class )->register();
 		$container->get( TypeDefaultRules::class )->register();
 		$container->get( IndexingGuard::class )->register();
+		$container->get( RoleManager::class )->register();
+		$container->get( AdminLockout::class )->register();
 
 		if ( is_admin() ) {
 			$container->get( ReservedAreaMenu::class )->register();
+			$container->get( UsersListScreen::class )->register();
+			$container->get( ProfileFields::class )->register();
 		}
 	}
 }

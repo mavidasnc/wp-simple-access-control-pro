@@ -15,6 +15,7 @@ import GeneralTab from './components/GeneralTab';
 import UserTypesTab from './components/UserTypesTab';
 import ContentTypesTab from './components/ContentTypesTab';
 import ImportExportTab from './components/ImportExportTab';
+import { toPayload } from './utils';
 
 export const CONFIG_PATH = '/wpsac/v1/reserved-area/config';
 
@@ -101,7 +102,7 @@ export default function App() {
 			const saved = await apiFetch( {
 				path: CONFIG_PATH,
 				method: 'PUT',
-				data,
+				data: toPayload( data ),
 			} );
 
 			setConfig( saved );
@@ -179,6 +180,9 @@ export default function App() {
 							return (
 								<UserTypesTab
 									value={ config.user_types }
+									userCounts={
+										config.meta?.user_counts ?? {}
+									}
 									onChange={ ( value ) =>
 										update( 'user_types', value )
 									}

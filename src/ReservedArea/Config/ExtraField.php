@@ -60,6 +60,57 @@ final class ExtraField {
 	}
 
 	/**
+	 * Sanitizza il valore inviato per questo campo.
+	 *
+	 * @param mixed $raw Valore ricevuto (già senza slash).
+	 * @return string Valore pulito; stringa vuota se assente o non valido.
+	 */
+	public function sanitize_value( mixed $raw ): string {
+		if ( 'checkbox' === $this->type ) {
+			return empty( $raw ) ? '' : '1';
+		}
+
+		if ( ! is_scalar( $raw ) ) {
+			return '';
+		}
+
+		$raw = (string) $raw;
+
+		return match ( $this->type ) {
+			'textarea' => sanitize_textarea_field( $raw ),
+			'email'    => (string) sanitize_email( $raw ),
+			'url'      => esc_url_raw( $raw, array( 'http', 'https' ) ),
+			'number'   => is_numeric( $raw ) ? (string) ( 0 + $raw ) : '',
+			'tel'      => (string) preg_replace( '/[^0-9+()\s.\-]/', '', $raw ),
+			'select', 'radio' => in_array( $raw, $this->options, true ) ? $raw : '',
+			default    => sanitize_text_field( $raw ),
+		};
+	}
+
+	/**
+	 * Errore di validazione del valore (già sanitizzato), null se è valido.
+	 *
+	 * @param string $value Valore sanitizzato.
+	 * @param mixed  $raw   Valore ricevuto, per distinguere "vuoto" da "non valido".
+	 * @return string|null Messaggio d'errore.
+	 */
+	public function validation_error( string $value, mixed $raw ): ?string {
+		$sent = is_scalar( $raw ) && '' !== trim( (string) $raw );
+
+		if ( '' === $value && $this->required ) {
+			/* translators: %s: field label. */
+			return sprintf( __( '"%s" is required.', 'wp-simple-access-control' ), $this->label );
+		}
+
+		if ( '' === $value && $sent && 'checkbox' !== $this->type ) {
+			/* translators: %s: field label. */
+			return sprintf( __( '"%s" is not valid.', 'wp-simple-access-control' ), $this->label );
+		}
+
+		return null;
+	}
+
+	/**
 	 * Crea il campo da un array già sanitizzato (vedi ConfigSanitizer).
 	 *
 	 * @param array<string,mixed> $data Dati del campo.

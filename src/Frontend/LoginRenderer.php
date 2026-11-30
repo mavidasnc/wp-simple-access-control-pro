@@ -182,6 +182,8 @@ class LoginRenderer {
 			'empty'        => __( 'Please enter your username and password.', 'wp-simple-access-control' ),
 			'nonce'        => __( 'The form has expired. Please try again.', 'wp-simple-access-control' ),
 			'rate_limited' => __( 'Too many failed attempts. Please try again later.', 'wp-simple-access-control' ),
+			'pending'      => __( 'Your account is waiting for approval. You will receive an email when it is activated.', 'wp-simple-access-control' ),
+			'rejected'     => __( 'Your registration was not approved.', 'wp-simple-access-control' ),
 		);
 
 		return $messages[ $code ] ?? '';

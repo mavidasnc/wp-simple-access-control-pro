@@ -73,3 +73,31 @@ export function move( list, index, direction ) {
 export function settings() {
 	return window.wpsacReservedArea ?? {};
 }
+
+/**
+ * Prepara la configurazione per il salvataggio o l'export.
+ *
+ * Toglie i dati di servizio (`meta`) e le tipologie marcate come rimosse, e raccoglie
+ * in `reassign` dove spostarne gli utenti.
+ *
+ * @param {Object} config Configurazione in memoria.
+ * @return {Object} Dati da inviare.
+ */
+export function toPayload( config ) {
+	const { meta, reassign: previous, ...rest } = config;
+	const reassign = {};
+
+	( rest.user_types ?? [] ).forEach( ( type ) => {
+		if ( type.removed ) {
+			reassign[ type.slug ] = type.reassignTo ?? '';
+		}
+	} );
+
+	return {
+		...rest,
+		user_types: ( rest.user_types ?? [] ).filter(
+			( type ) => ! type.removed
+		),
+		reassign,
+	};
+}

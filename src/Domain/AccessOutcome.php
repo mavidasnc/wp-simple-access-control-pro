@@ -24,6 +24,16 @@ enum AccessOutcome: string {
 	case LOGIN_FAILED       = 'login_failed';
 	case LOGIN_RATE_LIMITED = 'login_rate_limited';
 
+	// Area riservata.
+	case LOGIN_PENDING        = 'login_pending';
+	case LOGIN_REJECTED       = 'login_rejected';
+	case DOWNLOAD_GRANTED     = 'download_granted';
+	case DOWNLOAD_DENIED      = 'download_denied';
+	case REGISTRATION_CREATED = 'registration_created';
+	case REGISTRATION_BLOCKED = 'registration_blocked';
+	case USER_APPROVED        = 'user_approved';
+	case USER_REJECTED        = 'user_rejected';
+
 	/**
 	 * Etichetta leggibile dell'esito (usata nella tabella dei log).
 	 *
@@ -38,6 +48,14 @@ enum AccessOutcome: string {
 			self::LOGIN_SUCCESS      => __( 'Login successful', 'wp-simple-access-control' ),
 			self::LOGIN_FAILED       => __( 'Login failed', 'wp-simple-access-control' ),
 			self::LOGIN_RATE_LIMITED => __( 'Login rate limited', 'wp-simple-access-control' ),
+			self::LOGIN_PENDING        => __( 'Login refused (pending approval)', 'wp-simple-access-control' ),
+			self::LOGIN_REJECTED       => __( 'Login refused (registration rejected)', 'wp-simple-access-control' ),
+			self::DOWNLOAD_GRANTED     => __( 'Download', 'wp-simple-access-control' ),
+			self::DOWNLOAD_DENIED      => __( 'Download denied', 'wp-simple-access-control' ),
+			self::REGISTRATION_CREATED => __( 'Registration', 'wp-simple-access-control' ),
+			self::REGISTRATION_BLOCKED => __( 'Registration blocked', 'wp-simple-access-control' ),
+			self::USER_APPROVED        => __( 'User approved', 'wp-simple-access-control' ),
+			self::USER_REJECTED        => __( 'User rejected', 'wp-simple-access-control' ),
 		};
 	}
 }

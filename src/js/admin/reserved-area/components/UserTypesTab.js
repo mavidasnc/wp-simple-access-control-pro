@@ -13,7 +13,7 @@ import {
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 
 import PageSelect from './PageSelect';
 import ExtraFieldsEditor from './ExtraFieldsEditor';
@@ -22,12 +22,16 @@ import { removeAt, settings, slugify, updateAt } from '../utils';
 /**
  * Scheda delle tipologie.
  *
- * @param {Object}   props          Props del componente.
- * @param {Array}    props.value    Tipologie.
- * @param {Function} props.onChange Riceve il nuovo elenco.
+ * Una tipologia salvata che ha utenti non si elimina subito: viene marcata `removed`
+ * e l'amministratore sceglie dove spostarne gli utenti (`reassignTo`).
+ *
+ * @param {Object}   props            Props del componente.
+ * @param {Array}    props.value      Tipologie.
+ * @param {Object}   props.userCounts Numero di utenti per slug.
+ * @param {Function} props.onChange   Riceve il nuovo elenco.
  * @return {Element} La scheda.
  */
-export default function UserTypesTab( { value, onChange } ) {
+export default function UserTypesTab( { value, userCounts, onChange } ) {
 	const maxSlug = settings().maxUserTypeSlug ?? 26;
 
 	const add = () =>
@@ -57,6 +61,75 @@ export default function UserTypesTab( { value, onChange } ) {
 			{ value.map( ( type, index ) => {
 				const set = ( changes ) =>
 					onChange( updateAt( value, index, changes ) );
+				const users = userCounts?.[ type.slug ] ?? 0;
+
+				// Tipologia con utenti: resta in elenco come "da rimuovere" finché non si sceglie dove spostarli.
+				if ( type.removed ) {
+					const targets = value.filter(
+						( other ) =>
+							! other.removed && ! other.isNew && other.slug
+					);
+
+					return (
+						<Card
+							key={ type.slug }
+							className="wpsac-ra-config__card"
+						>
+							<CardBody className="wpsac-ra-config__removed">
+								<p>
+									{ sprintf(
+										/* translators: 1: user type name, 2: number of users. */
+										_n(
+											'"%1$s" will be removed when you save. Move its %2$d user to:',
+											'"%1$s" will be removed when you save. Move its %2$d users to:',
+											users,
+											'wp-simple-access-control'
+										),
+										type.label,
+										users
+									) }
+								</p>
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __(
+										'Destination user type',
+										'wp-simple-access-control'
+									) }
+									hideLabelFromVision
+									value={ type.reassignTo ?? '' }
+									options={ [
+										{
+											value: '',
+											label: __(
+												'— Choose —',
+												'wp-simple-access-control'
+											),
+										},
+										...targets.map( ( other ) => ( {
+											value: other.slug,
+											label: other.label,
+										} ) ),
+									] }
+									onChange={ ( reassignTo ) =>
+										set( { reassignTo } )
+									}
+								/>
+								<Button
+									variant="link"
+									onClick={ () =>
+										set( {
+											removed: false,
+											reassignTo: undefined,
+										} )
+									}
+								>
+									{ __( 'Undo', 'wp-simple-access-control' ) }
+								</Button>
+							</CardBody>
+						</Card>
+					);
+				}
 
 				return (
 					<Card
@@ -216,7 +289,9 @@ export default function UserTypesTab( { value, onChange } ) {
 								variant="secondary"
 								isDestructive
 								onClick={ () =>
-									onChange( removeAt( value, index ) )
+									users > 0 && ! type.isNew
+										? set( { removed: true } )
+										: onChange( removeAt( value, index ) )
 								}
 							>
 								{ __(
@@ -224,6 +299,20 @@ export default function UserTypesTab( { value, onChange } ) {
 									'wp-simple-access-control'
 								) }
 							</Button>
+							{ users > 0 && (
+								<span className="wpsac-ra-config__help">
+									{ sprintf(
+										/* translators: %d: number of users. */
+										_n(
+											'%d user',
+											'%d users',
+											users,
+											'wp-simple-access-control'
+										),
+										users
+									) }
+								</span>
+							) }
 						</CardBody>
 					</Card>
 				);

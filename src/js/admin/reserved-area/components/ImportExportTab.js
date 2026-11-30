@@ -14,6 +14,8 @@ import {
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import { toPayload } from '../utils';
+
 /**
  * Scarica un oggetto come file JSON.
  *
@@ -49,7 +51,9 @@ export default function ImportExportTab( { config, dirty, onImport } ) {
 
 	const exportConfig = () => {
 		const date = new Date().toISOString().slice( 0, 10 );
-		downloadJson( config, `reserved-area-config-${ date }.json` );
+		// Nel file vanno solo i dati della configurazione, senza spostamenti di utenti.
+		const { reassign, ...data } = toPayload( config );
+		downloadJson( data, `reserved-area-config-${ date }.json` );
 	};
 
 	const importFile = ( event ) => {

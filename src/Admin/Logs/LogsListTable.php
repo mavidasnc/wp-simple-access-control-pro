@@ -221,9 +221,12 @@ final class LogsListTable extends \WP_List_Table {
 	 */
 	protected function column_outcome( AccessLogEntry $item ): string {
 		$kind = match ( $item->outcome ) {
-			AccessOutcome::GRANTED, AccessOutcome::LOGIN_SUCCESS => 'success',
-			AccessOutcome::DENIED_NOT_LOGGED, AccessOutcome::DENIED_ROLE, AccessOutcome::DENIED_DISABLED => 'warning',
-			AccessOutcome::LOGIN_FAILED, AccessOutcome::LOGIN_RATE_LIMITED => 'danger',
+			AccessOutcome::GRANTED, AccessOutcome::LOGIN_SUCCESS, AccessOutcome::DOWNLOAD_GRANTED,
+			AccessOutcome::REGISTRATION_CREATED, AccessOutcome::USER_APPROVED => 'success',
+			AccessOutcome::DENIED_NOT_LOGGED, AccessOutcome::DENIED_ROLE, AccessOutcome::DENIED_DISABLED,
+			AccessOutcome::LOGIN_PENDING, AccessOutcome::DOWNLOAD_DENIED, AccessOutcome::USER_REJECTED => 'warning',
+			AccessOutcome::LOGIN_FAILED, AccessOutcome::LOGIN_RATE_LIMITED, AccessOutcome::LOGIN_REJECTED,
+			AccessOutcome::REGISTRATION_BLOCKED => 'danger',
 		};
 
 		return sprintf( '<span class="wpsac-badge wpsac-badge--%s">%s</span>', esc_attr( $kind ), esc_html( $item->outcome->label() ) );

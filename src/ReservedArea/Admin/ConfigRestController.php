@@ -12,6 +12,7 @@ namespace WPSimpleAccessControl\ReservedArea\Admin;
 use WPSimpleAccessControl\Admin\BlockEditor\RestController;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigSanitizer;
+use WPSimpleAccessControl\ReservedArea\Users\RoleManager;
 
 /**
  * Espone `wpsac/v1/reserved-area/config`:
@@ -42,14 +43,23 @@ class ConfigRestController {
 	private ConfigSanitizer $sanitizer;
 
 	/**
+	 * Ruoli delle tipologie (per il numero di utenti).
+	 *
+	 * @var RoleManager
+	 */
+	private RoleManager $roles;
+
+	/**
 	 * Costruttore.
 	 *
 	 * @param ConfigRepository $config    Configurazione dell'area riservata.
 	 * @param ConfigSanitizer  $sanitizer Validazione della configurazione.
+	 * @param RoleManager      $roles     Ruoli delle tipologie.
 	 */
-	public function __construct( ConfigRepository $config, ConfigSanitizer $sanitizer ) {
+	public function __construct( ConfigRepository $config, ConfigSanitizer $sanitizer, RoleManager $roles ) {
 		$this->config    = $config;
 		$this->sanitizer = $sanitizer;
+		$this->roles     = $roles;
 	}
 
 	/**
@@ -100,7 +110,19 @@ class ConfigRestController {
 	 * @return \WP_REST_Response
 	 */
 	public function get_config(): \WP_REST_Response {
-		return rest_ensure_response( $this->config->to_array() );
+		return rest_ensure_response( $this->response_data() );
+	}
+
+	/**
+	 * Configurazione più i dati di servizio per l'app (chiave `meta`, ignorata dall'import).
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function response_data(): array {
+		$data         = $this->config->to_array();
+		$data['meta'] = array( 'user_counts' => $this->roles->user_counts() );
+
+		return $data;
 	}
 
 	/**
@@ -150,6 +172,6 @@ class ConfigRestController {
 
 		$this->config->save( $config );
 
-		return rest_ensure_response( $this->config->to_array() );
+		return rest_ensure_response( $this->response_data() );
 	}
 }

@@ -34,6 +34,7 @@ use WPSimpleAccessControl\Infrastructure\Repository\AccessRuleRepository;
 use WPSimpleAccessControl\Logging\AccessLogger;
 use WPSimpleAccessControl\Logging\LogRetention;
 use WPSimpleAccessControl\ReservedArea\Module;
+use WPSimpleAccessControl\ReservedArea\Users\StatusGuard;
 use WPSimpleAccessControl\Security\Authenticator;
 use WPSimpleAccessControl\Security\IpResolver;
 use WPSimpleAccessControl\Security\LoginRateLimiter;
@@ -252,6 +253,10 @@ final class Plugin {
 			$this->container->get( LogsPage::class )->register();
 			$this->container->get( SettingsPage::class )->register();
 		}
+
+		// Utenti in attesa o rifiutati: il login resta bloccato anche con l'area riservata spenta.
+		$this->container->set( StatusGuard::class, static fn( Container $c ): StatusGuard => new StatusGuard( $c->get( AccessLogger::class ) ) );
+		$this->container->get( StatusGuard::class )->register();
 
 		// Area riservata (modulo opzionale): registra CPT, tipologie utente, blocchi e download solo se attiva.
 		if ( (bool) $this->container->get( Settings::class )->get( 'reserved_area_enabled' ) ) {

@@ -11,6 +11,7 @@ namespace WPSimpleAccessControl\Frontend;
 
 use WPSimpleAccessControl\Domain\AccessOutcome;
 use WPSimpleAccessControl\Logging\AccessLogger;
+use WPSimpleAccessControl\ReservedArea\Users\StatusGuard;
 use WPSimpleAccessControl\Security\Authenticator;
 use WPSimpleAccessControl\Security\LoginRateLimiter;
 use WPSimpleAccessControl\Support\Settings;
@@ -125,6 +126,15 @@ class LoginHandler {
 			$password,
 			! empty( $_POST['rememberme'] ) && (bool) $this->settings->get( 'enable_remember_me' )
 		);
+
+		// Credenziali giuste ma account in attesa o rifiutato: non è un tentativo fallito (StatusGuard lo registra già).
+		if ( StatusGuard::ERROR_PENDING === $result->error_code ) {
+			$this->back_with_error( $redirect_to, 'pending' );
+		}
+
+		if ( StatusGuard::ERROR_REJECTED === $result->error_code ) {
+			$this->back_with_error( $redirect_to, 'rejected' );
+		}
 
 		if ( null === $result->user ) {
 			$this->limiter->record_failure();

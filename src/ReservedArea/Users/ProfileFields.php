@@ -210,7 +210,7 @@ class ProfileFields {
 		} elseif ( UserStatus::REJECTED === $status ) {
 			$this->roles->reject( $user_id );
 		} elseif ( UserStatus::PENDING === $status ) {
-			UserStatus::set( $user_id, UserStatus::PENDING );
+			$this->roles->set_pending( $user_id );
 		}
 	}
 

@@ -93,7 +93,7 @@ final class Module {
 		$container->set( IndexingGuard::class, static fn( Container $c ): IndexingGuard => new IndexingGuard( $c->get( ConfigRepository::class ) ) );
 
 		// Tipologie utente: ruoli, approvazione, elenco utenti, profilo, blocco di wp-admin.
-		$container->set( RoleManager::class, static fn( Container $c ): RoleManager => new RoleManager( $c->get( ConfigRepository::class ), $c->get( AccessLogger::class ) ) );
+		$container->set( RoleManager::class, static fn( Container $c ): RoleManager => new RoleManager( $c->get( ConfigRepository::class ), $c->get( AccessLogger::class ), $c->get( RuleSynchronizer::class ) ) );
 		$container->set( UsersListScreen::class, static fn( Container $c ): UsersListScreen => new UsersListScreen( $c->get( ConfigRepository::class ), $c->get( RoleManager::class ) ) );
 		$container->set( ProfileFields::class, static fn( Container $c ): ProfileFields => new ProfileFields( $c->get( ConfigRepository::class ), $c->get( RoleManager::class ) ) );
 		$container->set( AdminLockout::class, static fn( Container $c ): AdminLockout => new AdminLockout( $c->get( RoleManager::class ) ) );

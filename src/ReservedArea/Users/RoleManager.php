@@ -9,10 +9,13 @@ declare(strict_types=1);
 
 namespace WPSimpleAccessControl\ReservedArea\Users;
 
+use WPSimpleAccessControl\Admin\BlockEditor\PanelRegistrar;
+use WPSimpleAccessControl\Admin\BlockEditor\RuleSynchronizer;
 use WPSimpleAccessControl\Domain\AccessOutcome;
 use WPSimpleAccessControl\Logging\AccessLogger;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
 use WPSimpleAccessControl\ReservedArea\Config\UserType;
+use WPSimpleAccessControl\Support\PostTypes;
 
 /**
  * Gestisce il ciclo di vita dei ruoli `wpsac_{slug}` e i cambi di stato degli utenti.
@@ -20,7 +23,7 @@ use WPSimpleAccessControl\ReservedArea\Config\UserType;
  * - Al salvataggio della configurazione crea i ruoli nuovi, aggiorna i nomi e rimuove
  *   quelli delle tipologie eliminate (dopo aver spostato gli utenti, se richiesto).
  * - Una tipologia con utenti non si può eliminare senza indicare dove spostarli.
- * - approve() / reject() sono l'unico punto in cui cambia lo stato di un utente.
+ * - approve() / reject() / set_pending() sono l'unico punto in cui cambia lo stato di un utente.
  */
 class RoleManager {
 
@@ -39,6 +42,13 @@ class RoleManager {
 	private AccessLogger $logger;
 
 	/**
+	 * Sincronizzazione delle regole esplicite.
+	 *
+	 * @var RuleSynchronizer
+	 */
+	private RuleSynchronizer $rules;
+
+	/**
 	 * Spostamenti di utenti chiesti nel salvataggio in corso (slug vecchio => slug nuovo).
 	 *
 	 * @var array<string,string>
@@ -50,10 +60,12 @@ class RoleManager {
 	 *
 	 * @param ConfigRepository $config Configurazione dell'area riservata.
 	 * @param AccessLogger     $logger Registro accessi.
+	 * @param RuleSynchronizer $rules  Sincronizzazione delle regole esplicite.
 	 */
-	public function __construct( ConfigRepository $config, AccessLogger $logger ) {
+	public function __construct( ConfigRepository $config, AccessLogger $logger, RuleSynchronizer $rules ) {
 		$this->config = $config;
 		$this->logger = $logger;
+		$this->rules  = $rules;
 	}
 
 	/**
@@ -164,6 +176,7 @@ class RoleManager {
 
 			if ( null !== $target ) {
 				$this->move_users( $old_type, $target );
+				$this->move_rules( $old_type, $target );
 			}
 
 			remove_role( $old_type->role() );
@@ -253,11 +266,7 @@ class RoleManager {
 
 		UserStatus::set( $user_id, UserStatus::REJECTED );
 
-		foreach ( $this->config->reserved_roles() as $role ) {
-			$user->remove_role( $role );
-		}
-
-		\WP_Session_Tokens::get_instance( $user_id )->destroy_all();
+		$this->revoke_access( $user );
 
 		if ( UserStatus::REJECTED !== $previous ) {
 			$this->logger->log( 0, AccessOutcome::USER_REJECTED, $user_id );
@@ -272,6 +281,42 @@ class RoleManager {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Riporta un utente in attesa: nessun ruolo dell'area riservata, sessioni chiuse.
+	 *
+	 * @param int $user_id ID utente.
+	 * @return bool False se l'utente non esiste o è un amministratore.
+	 */
+	public function set_pending( int $user_id ): bool {
+		$user = get_userdata( $user_id );
+
+		// Come per reject(): un amministratore non si può chiudere fuori dal sito.
+		if ( ! $user instanceof \WP_User || user_can( $user, 'manage_options' ) ) {
+			return false;
+		}
+
+		UserStatus::set( $user_id, UserStatus::PENDING );
+		$this->revoke_access( $user );
+
+		return true;
+	}
+
+	/**
+	 * Toglie i ruoli dell'area riservata e chiude le sessioni aperte.
+	 *
+	 * Bloccare solo il login non basta: chi è già entrato terrebbe l'accesso fino alla scadenza del cookie.
+	 *
+	 * @param \WP_User $user Utente.
+	 * @return void
+	 */
+	private function revoke_access( \WP_User $user ): void {
+		foreach ( $this->config->reserved_roles() as $role ) {
+			$user->remove_role( $role );
+		}
+
+		\WP_Session_Tokens::get_instance( $user->ID )->destroy_all();
 	}
 
 	/**
@@ -352,6 +397,41 @@ class RoleManager {
 			}
 
 			update_user_meta( $user_id, UserStatus::META_USER_TYPE, $to->slug );
+		}
+	}
+
+	/**
+	 * Sostituisce il ruolo di una tipologia eliminata nelle regole dei singoli contenuti.
+	 *
+	 * Altrimenti gli utenti spostati perderebbero i contenuti riservati alla vecchia tipologia.
+	 *
+	 * @param UserType $from Tipologia eliminata.
+	 * @param UserType $to   Tipologia di destinazione.
+	 * @return void
+	 */
+	private function move_rules( UserType $from, UserType $to ): void {
+		// Stati e tipi espliciti: "any" salterebbe il cestino e i CPT riservati (esclusi dalla ricerca).
+		$posts = get_posts(
+			array(
+				'post_type'      => PostTypes::supported(),
+				'post_status'    => array_keys( get_post_stati() ),
+				'posts_per_page' => -1,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- solo quando si elimina una tipologia.
+					array(
+						'key'     => PanelRegistrar::META_ROLES,
+						'value'   => '"' . $from->role() . '"',
+						'compare' => 'LIKE',
+					),
+				),
+			)
+		);
+
+		foreach ( $posts as $post ) {
+			$roles = (array) get_post_meta( $post->ID, PanelRegistrar::META_ROLES, true );
+			$roles = array_map( static fn( $role ): string => $from->role() === $role ? $to->role() : (string) $role, $roles );
+
+			update_post_meta( $post->ID, PanelRegistrar::META_ROLES, array_values( array_unique( $roles ) ) );
+			$this->rules->sync( $post->ID, $post );
 		}
 	}
 

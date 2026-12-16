@@ -22,8 +22,8 @@ use WPSimpleAccessControl\ReservedArea\Config\ContentType;
  * - Una regola esplicita attiva (pannello "Access control" dell'elemento) vince sempre.
  * - Altrimenti l'elemento è visibile ai ruoli delle tipologie predefinite del tipo;
  *   se il tipo non ne indica, a tutte le tipologie dell'area riservata.
- * - Un elemento riservato non diventa mai pubblico: senza tipologie configurate lo
- *   vedono solo gli amministratori.
+ * - Un elemento riservato non diventa mai pubblico: senza tipologie configurate, o se
+ *   quelle indicate non esistono più, lo vedono solo gli amministratori.
  *
  * Non usa la tabella delle regole: la regola predefinita si calcola al momento, quindi
  * cambiare la configurazione di un tipo vale subito per tutti i suoi elementi.
@@ -167,8 +167,8 @@ class TypeDefaultRules {
 			}
 		}
 
-		// Nessuna tipologia indicata (o rimossa): tutte le tipologie dell'area riservata.
-		if ( array() === $roles ) {
+		// Nessuna tipologia indicata: tutte. Non vale se erano indicate e sono state rimosse.
+		if ( array() === $type->default_user_types ) {
 			$roles = $this->config->reserved_roles();
 		}
 

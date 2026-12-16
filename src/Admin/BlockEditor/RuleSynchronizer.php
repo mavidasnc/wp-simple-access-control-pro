@@ -74,8 +74,15 @@ final class RuleSynchronizer {
 		$enabled = (bool) get_post_meta( $post_id, PanelRegistrar::META_ENABLED, true );
 
 		// Tiene solo i ruoli che esistono davvero sul sito.
-		$roles = get_post_meta( $post_id, PanelRegistrar::META_ROLES, true );
-		$roles = is_array( $roles ) ? array_values( array_intersect( $roles, array_keys( wp_roles()->get_names() ) ) ) : array();
+		$chosen = get_post_meta( $post_id, PanelRegistrar::META_ROLES, true );
+		$chosen = is_array( $chosen ) ? array_values( $chosen ) : array();
+		$roles  = array_values( array_intersect( $chosen, array_keys( wp_roles()->get_names() ) ) );
+
+		// Se non ne esiste più nessuno si tengono i vecchi slug, che nessuno ha: un elenco vuoto
+		// significherebbe "qualsiasi utente loggato" e aprirebbe il contenuto.
+		if ( array() === $roles ) {
+			$roles = $chosen;
+		}
 
 		$message = (string) get_post_meta( $post_id, PanelRegistrar::META_LOGIN_MESSAGE, true );
 

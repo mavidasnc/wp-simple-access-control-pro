@@ -61,7 +61,8 @@ class ConfigSanitizer {
 		}
 
 		$user_types    = $this->sanitize_user_types( $input['user_types'] ?? array(), $errors );
-		$content_types = $this->sanitize_content_types( $input['content_types'] ?? array(), array_column( $user_types, 'slug' ), $errors );
+		$reassign      = is_array( $input['reassign'] ?? null ) ? $input['reassign'] : array();
+		$content_types = $this->sanitize_content_types( $input['content_types'] ?? array(), array_column( $user_types, 'slug' ), $reassign, $errors );
 		$general       = $this->sanitize_general( $input['general'] ?? array() );
 		$emails        = $this->sanitize_emails( $input['emails'] ?? array() );
 
@@ -282,10 +283,11 @@ class ConfigSanitizer {
 	 *
 	 * @param mixed             $input      Elenco grezzo.
 	 * @param array<int,string> $user_types Slug delle tipologie valide.
+	 * @param array<mixed>      $reassign   Tipologie eliminate (slug => slug di destinazione).
 	 * @param \WP_Error         $errors     Errori raccolti.
 	 * @return array<int,array<string,mixed>>
 	 */
-	private function sanitize_content_types( mixed $input, array $user_types, \WP_Error $errors ): array {
+	private function sanitize_content_types( mixed $input, array $user_types, array $reassign, \WP_Error $errors ): array {
 		$output   = array();
 		$seen     = array();
 		$rewrites = array();
@@ -338,8 +340,18 @@ class ConfigSanitizer {
 				$fields[ $key ] = array_key_exists( $key, $raw_fields ) ? (bool) $raw_fields[ $key ] : $default;
 			}
 
-			$defaults = is_array( $raw['default_user_types'] ?? null ) ? $raw['default_user_types'] : array();
-			$defaults = array_values( array_intersect( array_unique( array_map( static fn( $value ): string => sanitize_key( (string) $value ), $defaults ) ), $user_types ) );
+			// Chi vedeva il tipo con una tipologia eliminata passa a quella in cui si spostano i suoi utenti.
+			$chosen   = is_array( $raw['default_user_types'] ?? null ) ? $raw['default_user_types'] : array();
+			$chosen   = array_map( static fn( $value ): string => sanitize_key( (string) $value ), $chosen );
+			$chosen   = array_map( static fn( string $value ): string => in_array( $value, $user_types, true ) ? $value : sanitize_key( (string) ( $reassign[ $value ] ?? $value ) ), $chosen );
+			$defaults = array_values( array_intersect( array_unique( $chosen ), $user_types ) );
+
+			// Un elenco vuoto significa "tutte le tipologie": non ci si deve arrivare eliminandone una.
+			if ( array() !== $chosen && array() === $defaults ) {
+				/* translators: %s: plural name of the content type. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( '%s: the user types that could see this content type no longer exist. Choose who can see it.', 'wp-simple-access-control' ), $name ) );
+				continue;
+			}
 
 			$seen[ $slug ]        = true;
 			$rewrites[ $rewrite ] = true;

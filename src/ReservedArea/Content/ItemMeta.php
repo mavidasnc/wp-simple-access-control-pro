@@ -66,6 +66,11 @@ class ItemMeta {
 	public function register(): void {
 		// Priorità 20: dopo la registrazione dei CPT (5).
 		add_action( 'init', array( $this, 'register_meta' ), 20 );
+
+		// Chi può essere agganciato a un elemento: vale per ogni via di scrittura (REST, XML-RPC, plugin).
+		add_filter( 'add_post_metadata', array( $this, 'guard_write' ), 10, 4 );
+		add_filter( 'update_post_metadata', array( $this, 'guard_write' ), 10, 4 );
+		add_filter( 'update_post_metadata_by_mid', array( $this, 'guard_write_by_mid' ), 10, 3 );
 	}
 
 	/**
@@ -77,6 +82,8 @@ class ItemMeta {
 		$auth = static fn( bool $allowed, string $meta_key, int $post_id ): bool => current_user_can( 'edit_post', $post_id );
 
 		foreach ( $this->config->content_types() as $type ) {
+			add_filter( 'rest_pre_insert_' . $type->post_type(), array( $this, 'guard_rest' ), 10, 2 );
+
 			if ( $type->has_field( 'file' ) ) {
 				register_post_meta(
 					$type->post_type(),
@@ -144,6 +151,103 @@ class ItemMeta {
 				);
 			}
 		}
+	}
+
+	/**
+	 * Impedisce di agganciare a un elemento un allegato che l'utente non può modificare.
+	 *
+	 * Un elemento dà accesso ai suoi file e li sposta nella cartella protetta: senza questo
+	 * controllo chi può creare una bozza leggerebbe i file degli altri elementi, o
+	 * toglierebbe dal sito un media pubblico, indicandone l'ID.
+	 *
+	 * @param mixed $check    Esito deciso da altri filtri (null = si procede).
+	 * @param mixed $post_id  ID dell'elemento.
+	 * @param mixed $meta_key Chiave del meta.
+	 * @param mixed $value    Valore da salvare.
+	 * @return mixed False per rifiutare la scrittura.
+	 */
+	public function guard_write( $check, $post_id, $meta_key, $value ) {
+		return self::can_attach( (int) $post_id, array( (string) $meta_key => $value ) ) ? $check : false;
+	}
+
+	/**
+	 * Stesso controllo per le scritture che indicano l'ID del meta (es. XML-RPC).
+	 *
+	 * @param mixed $check   Esito deciso da altri filtri (null = si procede).
+	 * @param mixed $meta_id ID del meta.
+	 * @param mixed $value   Valore da salvare.
+	 * @return mixed False per rifiutare la scrittura.
+	 */
+	public function guard_write_by_mid( $check, $meta_id, $value ) {
+		$meta = get_metadata_by_mid( 'post', (int) $meta_id );
+
+		return is_object( $meta ) ? $this->guard_write( $check, $meta->post_id, $meta->meta_key, $value ) : $check;
+	}
+
+	/**
+	 * Rifiuta con un messaggio chiaro, prima di salvare l'elemento, gli allegati non ammessi.
+	 *
+	 * @param mixed            $prepared Elemento pronto per il salvataggio (o WP_Error).
+	 * @param \WP_REST_Request $request  Richiesta REST.
+	 * @return mixed
+	 */
+	public function guard_rest( $prepared, \WP_REST_Request $request ) {
+		$meta = $request->get_param( 'meta' );
+
+		if ( is_wp_error( $prepared ) || ! is_array( $meta ) || self::can_attach( (int) $request->get_param( 'id' ), $meta ) ) {
+			return $prepared;
+		}
+
+		return new \WP_Error( 'wpsac_forbidden_file', __( 'You can only add files that you are allowed to edit.', 'wp-simple-access-control' ), array( 'status' => 403 ) );
+	}
+
+	/**
+	 * Indica se l'utente corrente può salvare questi meta: i file nuovi devono essere allegati
+	 * che può modificare, quelli già presenti nell'elemento restano ammessi.
+	 *
+	 * Senza un utente (WP-CLI, cron) non c'è niente da limitare.
+	 *
+	 * @param int                 $post_id ID dell'elemento (0 = nuovo).
+	 * @param array<string,mixed> $meta    Meta da salvare, per chiave.
+	 * @return bool
+	 */
+	private static function can_attach( int $post_id, array $meta ): bool {
+		$meta = array_intersect_key( $meta, array_flip( array( self::FILE, self::FILES, self::VIDEO ) ) );
+
+		if ( array() === $meta || ! is_user_logged_in() ) {
+			return true;
+		}
+
+		$current = array();
+
+		foreach ( $post_id > 0 ? array( self::FILE, self::FILES, self::VIDEO ) : array() as $key ) {
+			$current = array_merge( $current, self::ids_in( $key, get_post_meta( $post_id, $key, true ) ) );
+		}
+
+		foreach ( $meta as $key => $value ) {
+			foreach ( array_diff( self::ids_in( $key, $value ), $current ) as $attachment_id ) {
+				if ( ! current_user_can( 'edit_post', $attachment_id ) ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * ID degli allegati contenuti nel valore di un meta.
+	 *
+	 * @param string $key   Una delle costanti FILE, FILES, VIDEO.
+	 * @param mixed  $value Valore del meta.
+	 * @return array<int,int>
+	 */
+	private static function ids_in( string $key, mixed $value ): array {
+		return match ( $key ) {
+			self::FILE  => self::sanitize_ids( array( $value ) ),
+			self::VIDEO => self::sanitize_ids( array( self::sanitize_video( $value )['attachment_id'] ) ),
+			default     => self::sanitize_ids( $value ),
+		};
 	}
 
 	/**

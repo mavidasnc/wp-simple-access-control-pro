@@ -36,6 +36,7 @@ use WPSimpleAccessControl\ReservedArea\Download\AttachmentGuard;
 use WPSimpleAccessControl\ReservedArea\Download\DownloadEndpoint;
 use WPSimpleAccessControl\ReservedArea\Download\FileStreamer;
 use WPSimpleAccessControl\ReservedArea\Download\ProtectedStorage;
+use WPSimpleAccessControl\ReservedArea\Download\UploadTypes;
 use WPSimpleAccessControl\ReservedArea\Download\ZipBuilder;
 use WPSimpleAccessControl\ReservedArea\I18n\WpmlIntegration;
 use WPSimpleAccessControl\ReservedArea\Mail\Notifier;
@@ -101,6 +102,7 @@ final class Module {
 		// File e download protetti.
 		$container->set( ItemMeta::class, static fn( Container $c ): ItemMeta => new ItemMeta( $c->get( ConfigRepository::class ) ) );
 		$container->set( ProtectedStorage::class, static fn( Container $c ): ProtectedStorage => new ProtectedStorage( $c->get( ConfigRepository::class ) ) );
+		$container->set( UploadTypes::class, static fn( Container $c ): UploadTypes => new UploadTypes( $c->get( ConfigRepository::class ) ) );
 		$container->set( FileStreamer::class, static fn(): FileStreamer => new FileStreamer() );
 		$container->set( ZipBuilder::class, static fn(): ZipBuilder => new ZipBuilder() );
 		$container->set(
@@ -184,6 +186,7 @@ final class Module {
 		$container->get( PostTypeRegistrar::class )->register();
 		$container->get( ItemMeta::class )->register();
 		$container->get( ProtectedStorage::class )->register();
+		$container->get( UploadTypes::class )->register();
 		$container->get( DownloadEndpoint::class )->register();
 		$container->get( AttachmentGuard::class )->register();
 		$container->get( TypeDefaultRules::class )->register();

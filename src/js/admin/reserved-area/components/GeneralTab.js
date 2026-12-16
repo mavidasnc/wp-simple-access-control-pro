@@ -4,6 +4,7 @@
 import {
 	Card,
 	CardBody,
+	FormTokenField,
 	SelectControl,
 	TextControl,
 } from '@wordpress/components';
@@ -127,6 +128,32 @@ export default function GeneralTab( { value, onChange } ) {
 							set( { download_delivery: delivery } )
 						}
 					/>
+					<div>
+						<FormTokenField
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __(
+								'Additional file types',
+								'wp-simple-access-control'
+							) }
+							value={ value.upload_extensions ?? [] }
+							tokenizeOnSpace
+							tokenizeOnBlur
+							__experimentalShowHowTo={ false }
+							saveTransform={ ( token ) =>
+								token.trim().replace( /^\.+/, '' ).toLowerCase()
+							}
+							onChange={ ( extensions ) =>
+								set( { upload_extensions: extensions } )
+							}
+						/>
+						<p className="wpsac-ra-config__help">
+							{ __(
+								'Extensions that WordPress does not accept, for example exe, msi or cab. Press Enter after each one. Only editors and administrators can upload them. File types that the server or the browser could run (php, html, js, svg…) are refused.',
+								'wp-simple-access-control'
+							) }
+						</p>
+					</div>
 					{ value.download_delivery === 'xaccel' && (
 						<TextControl
 							__nextHasNoMarginBottom

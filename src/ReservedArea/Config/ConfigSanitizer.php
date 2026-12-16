@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace WPSimpleAccessControl\ReservedArea\Config;
 
+use WPSimpleAccessControl\ReservedArea\Download\UploadTypes;
 use WPSimpleAccessControl\ReservedArea\Mail\EmailTemplates;
 
 /**
@@ -43,6 +44,7 @@ class ConfigSanitizer {
 			'zip_max_mb'        => 200,
 			'download_delivery' => 'php',
 			'accel_prefix'      => '/wpsac-protected/',
+			'upload_extensions' => array(),
 		);
 	}
 
@@ -63,7 +65,7 @@ class ConfigSanitizer {
 		$user_types    = $this->sanitize_user_types( $input['user_types'] ?? array(), $errors );
 		$reassign      = is_array( $input['reassign'] ?? null ) ? $input['reassign'] : array();
 		$content_types = $this->sanitize_content_types( $input['content_types'] ?? array(), array_column( $user_types, 'slug' ), $reassign, $errors );
-		$general       = $this->sanitize_general( $input['general'] ?? array() );
+		$general       = $this->sanitize_general( $input['general'] ?? array(), $errors );
 		$emails        = $this->sanitize_emails( $input['emails'] ?? array() );
 
 		if ( $errors->has_errors() ) {
@@ -136,12 +138,13 @@ class ConfigSanitizer {
 	}
 
 	/**
-	 * Valida le impostazioni generali (valori non validi = default).
+	 * Valida le impostazioni generali (valori non validi = default, formati di file non ammessi = errore).
 	 *
-	 * @param mixed $input Impostazioni grezze.
+	 * @param mixed     $input  Impostazioni grezze.
+	 * @param \WP_Error $errors Errori raccolti.
 	 * @return array<string,mixed>
 	 */
-	public function sanitize_general( mixed $input ): array {
+	public function sanitize_general( mixed $input, \WP_Error $errors ): array {
 		$input    = is_array( $input ) ? $input : array();
 		$defaults = self::general_defaults();
 
@@ -155,7 +158,37 @@ class ConfigSanitizer {
 			'zip_max_mb'        => min( 2048, max( 1, absint( $input['zip_max_mb'] ?? $defaults['zip_max_mb'] ) ) ),
 			'download_delivery' => in_array( $input['download_delivery'] ?? '', self::DELIVERIES, true ) ? (string) $input['download_delivery'] : $defaults['download_delivery'],
 			'accel_prefix'      => '//' !== $prefix ? $prefix : $defaults['accel_prefix'],
+			'upload_extensions' => $this->sanitize_extensions( $input['upload_extensions'] ?? array(), $errors ),
 		);
+	}
+
+	/**
+	 * Valida i formati di file aggiuntivi: estensioni minuscole, senza punto.
+	 *
+	 * @param mixed     $input  Elenco grezzo.
+	 * @param \WP_Error $errors Errori raccolti.
+	 * @return array<int,string>
+	 */
+	private function sanitize_extensions( mixed $input, \WP_Error $errors ): array {
+		$output = array();
+
+		foreach ( is_array( $input ) ? $input : array() as $raw ) {
+			$extension = strtolower( ltrim( trim( is_string( $raw ) ? $raw : '' ), '.' ) );
+
+			if ( '' === $extension ) {
+				continue;
+			}
+
+			if ( ! UploadTypes::is_safe( $extension ) ) {
+				/* translators: %s: file extension. */
+				$errors->add( 'wpsac_invalid_config', sprintf( __( 'The file type "%s" cannot be allowed: it is not valid, or the server or the browser could run it.', 'wp-simple-access-control' ), sanitize_text_field( $extension ) ) );
+				continue;
+			}
+
+			$output[] = $extension;
+		}
+
+		return array_values( array_unique( $output ) );
 	}
 
 	/**

@@ -548,7 +548,7 @@ msgid "Your registration was not approved."
 msgstr "La tua registrazione non è stata approvata."
 
 #: src/ReservedArea/Admin/ConfigRestController.php:139
-#: src/ReservedArea/Config/ConfigSanitizer.php:59
+#: src/ReservedArea/Config/ConfigSanitizer.php:61
 msgid "The configuration is not valid JSON."
 msgstr "La configurazione non è un JSON valido."
 
@@ -680,6 +680,7 @@ msgstr "Il tuo profilo è stato aggiornato."
 msgid "Your password has been changed. Your other sessions have been closed."
 msgstr "La password è stata cambiata. Le altre sessioni aperte sono state chiuse."
 
+#: src/ReservedArea/Blocks/MyAccountBlock.php:73
 #: src/ReservedArea/Blocks/MyAccountBlock.php:171
 msgid "Your session has expired. Please log in again."
 msgstr "La sessione è scaduta. Accedi di nuovo."
@@ -764,75 +765,75 @@ msgid "Please correct the highlighted fields."
 msgstr "Correggi i campi evidenziati."
 
 #. translators: %d: position of the user type in the list.
-#: src/ReservedArea/Config/ConfigSanitizer.php:180
+#: src/ReservedArea/Config/ConfigSanitizer.php:213
 #, php-format
 msgid "User type #%d"
 msgstr "Tipologia utente n. %d"
 
 #. translators: 1: user type name, 2: maximum number of characters.
 #. translators: 1: content type name, 2: maximum number of characters.
-#: src/ReservedArea/Config/ConfigSanitizer.php:184
-#: src/ReservedArea/Config/ConfigSanitizer.php:308
+#: src/ReservedArea/Config/ConfigSanitizer.php:217
+#: src/ReservedArea/Config/ConfigSanitizer.php:341
 #, php-format
 msgid "%1$s: the slug is required and can be at most %2$d characters (lowercase letters, numbers, dashes, underscores)."
 msgstr "%1$s: lo slug è obbligatorio e può avere al massimo %2$d caratteri (lettere minuscole, numeri, trattini, trattini bassi)."
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:190
+#: src/ReservedArea/Config/ConfigSanitizer.php:223
 #, php-format
 msgid "Two user types use the slug \"%s\"."
 msgstr "Due tipologie utente usano lo slug \"%s\"."
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:196
+#: src/ReservedArea/Config/ConfigSanitizer.php:229
 #, php-format
 msgid "The user type \"%s\" needs a name."
 msgstr "La tipologia utente \"%s\" deve avere un nome."
 
 #. translators: 1: user type name, 2: field label.
-#: src/ReservedArea/Config/ConfigSanitizer.php:244
+#: src/ReservedArea/Config/ConfigSanitizer.php:277
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs a key of at most 32 characters that is not used by the base fields."
 msgstr "%1$s: il campo \"%2$s\" deve avere una chiave di al massimo 32 caratteri, non usata dai campi base."
 
 #. translators: 1: user type name, 2: field key.
-#: src/ReservedArea/Config/ConfigSanitizer.php:250
+#: src/ReservedArea/Config/ConfigSanitizer.php:283
 #, php-format
 msgid "%1$s: two fields use the key \"%2$s\"."
 msgstr "%1$s: due campi usano la chiave \"%2$s\"."
 
 #. translators: 1: user type name, 2: field key.
-#: src/ReservedArea/Config/ConfigSanitizer.php:256
+#: src/ReservedArea/Config/ConfigSanitizer.php:289
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs a label."
 msgstr "%1$s: il campo \"%2$s\" deve avere un'etichetta."
 
 #. translators: 1: user type name, 2: field label.
-#: src/ReservedArea/Config/ConfigSanitizer.php:262
+#: src/ReservedArea/Config/ConfigSanitizer.php:295
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs at least one option."
 msgstr "%1$s: il campo \"%2$s\" deve avere almeno un'opzione."
 
 #. translators: %d: position of the content type in the list.
-#: src/ReservedArea/Config/ConfigSanitizer.php:304
+#: src/ReservedArea/Config/ConfigSanitizer.php:337
 #, php-format
 msgid "Content type #%d"
 msgstr "Tipo di contenuto n. %d"
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:314
+#: src/ReservedArea/Config/ConfigSanitizer.php:347
 #, php-format
 msgid "Two content types use the slug \"%s\"."
 msgstr "Due tipi di contenuto usano lo slug \"%s\"."
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:320
+#: src/ReservedArea/Config/ConfigSanitizer.php:353
 #, php-format
 msgid "The content type \"%s\" needs a singular and a plural name."
 msgstr "Il tipo di contenuto \"%s\" deve avere un nome singolare e uno plurale."
 
 #. translators: %s: URL slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:329
+#: src/ReservedArea/Config/ConfigSanitizer.php:362
 #, php-format
 msgid "Two content types use the URL slug \"%s\"."
 msgstr "Due tipi di contenuto usano lo slug URL \"%s\"."
@@ -852,100 +853,100 @@ msgstr "\"%s\" non è valido."
 #. translators: %s: plural name of the content type.
 #: src/ReservedArea/Content/PostTypeRegistrar.php:82
 #: src/ReservedArea/Content/PostTypeRegistrar.php:84
-#: src/ReservedArea/Content/PostTypeRegistrar.php:196
+#: src/ReservedArea/Content/PostTypeRegistrar.php:208
 #, php-format
 msgid "%s categories"
 msgstr "Categorie di %s"
 
-#: src/ReservedArea/Content/PostTypeRegistrar.php:197
+#: src/ReservedArea/Content/PostTypeRegistrar.php:209
 msgid "Category"
 msgstr "Categoria"
 
-#: src/ReservedArea/Content/PostTypeRegistrar.php:198
+#: src/ReservedArea/Content/PostTypeRegistrar.php:210
 #: src/js/admin/reserved-area/components/ContentTypesTab.js:55
 msgid "Categories"
 msgstr "Categorie"
 
-#: src/ReservedArea/Content/PostTypeRegistrar.php:199
+#: src/ReservedArea/Content/PostTypeRegistrar.php:211
 msgid "All categories"
 msgstr "Tutte le categorie"
 
-#: src/ReservedArea/Content/PostTypeRegistrar.php:200
+#: src/ReservedArea/Content/PostTypeRegistrar.php:212
 msgid "Add category"
 msgstr "Aggiungi categoria"
 
-#: src/ReservedArea/Content/PostTypeRegistrar.php:201
+#: src/ReservedArea/Content/PostTypeRegistrar.php:213
 msgid "Edit category"
 msgstr "Modifica categoria"
 
 #. translators: %s: singular name of the content type.
-#: src/ReservedArea/Content/PostTypeRegistrar.php:228
+#: src/ReservedArea/Content/PostTypeRegistrar.php:240
 #, php-format
 msgid "Add %s"
 msgstr "Aggiungi %s"
 
 #. translators: %s: singular name of the content type.
-#: src/ReservedArea/Content/PostTypeRegistrar.php:230
+#: src/ReservedArea/Content/PostTypeRegistrar.php:242
 #, php-format
 msgid "Edit %s"
 msgstr "Modifica %s"
 
 #. translators: %s: singular name of the content type.
-#: src/ReservedArea/Content/PostTypeRegistrar.php:232
+#: src/ReservedArea/Content/PostTypeRegistrar.php:244
 #, php-format
 msgid "New %s"
 msgstr "Nuovo %s"
 
 #. translators: %s: singular name of the content type.
-#: src/ReservedArea/Content/PostTypeRegistrar.php:234
+#: src/ReservedArea/Content/PostTypeRegistrar.php:246
 #, php-format
 msgid "View %s"
 msgstr "Visualizza %s"
 
 #. translators: %s: plural name of the content type.
-#: src/ReservedArea/Content/PostTypeRegistrar.php:236
+#: src/ReservedArea/Content/PostTypeRegistrar.php:248
 #, php-format
 msgid "Search %s"
 msgstr "Cerca %s"
 
 #. translators: %s: plural name of the content type.
-#: src/ReservedArea/Content/PostTypeRegistrar.php:238
+#: src/ReservedArea/Content/PostTypeRegistrar.php:250
 #, php-format
 msgid "No %s found."
 msgstr "Nessun elemento (%s) trovato."
 
 #. translators: %s: plural name of the content type.
-#: src/ReservedArea/Content/PostTypeRegistrar.php:240
+#: src/ReservedArea/Content/PostTypeRegistrar.php:252
 #, php-format
 msgid "No %s found in Trash."
 msgstr "Nessun elemento (%s) nel cestino."
 
-#: src/ReservedArea/Download/AttachmentGuard.php:110
+#: src/ReservedArea/Download/AttachmentGuard.php:112
 msgid "Sorry, you are not allowed to view this file."
 msgstr "Non hai i permessi per vedere questo file."
 
-#: src/ReservedArea/Download/DownloadEndpoint.php:205
+#: src/ReservedArea/Download/DownloadEndpoint.php:215
 msgid "Your account is not allowed to download this file."
 msgstr "Il tuo account non può scaricare questo file."
 
-#: src/ReservedArea/Download/DownloadEndpoint.php:205
+#: src/ReservedArea/Download/DownloadEndpoint.php:215
 msgid "Access denied"
 msgstr "Accesso negato"
 
-#: src/ReservedArea/Download/DownloadEndpoint.php:301
+#: src/ReservedArea/Download/DownloadEndpoint.php:362
 msgid "File not found."
 msgstr "File non trovato."
 
-#: src/ReservedArea/Download/DownloadEndpoint.php:301
+#: src/ReservedArea/Download/DownloadEndpoint.php:362
 msgid "Not found"
 msgstr "Non trovato"
 
-#: src/ReservedArea/Download/ProtectedStorage.php:266
+#: src/ReservedArea/Download/ProtectedStorage.php:290
 msgid "Reserved area: protected files are reachable without logging in."
 msgstr "Area riservata: i file protetti sono raggiungibili senza login."
 
 #. translators: %s: folder name.
-#: src/ReservedArea/Download/ProtectedStorage.php:270
+#: src/ReservedArea/Download/ProtectedStorage.php:294
 #, php-format
 msgid "The web server ignores the .htaccess file of the \"%s\" folder (for example on nginx). Deny the access to that folder in the server configuration: see the plugin README."
 msgstr "Il web server ignora il file .htaccess della cartella \"%s\" (per esempio su nginx). Nega l'accesso a quella cartella nella configurazione del server: vedi il README del plugin."
@@ -1540,68 +1541,68 @@ msgstr "Rimuovi campo"
 msgid "Add field"
 msgstr "Aggiungi campo"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:31
+#: src/js/admin/reserved-area/components/GeneralTab.js:32
 msgid "Privacy policy page"
 msgstr "Pagina dell'informativa privacy"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:35
+#: src/js/admin/reserved-area/components/GeneralTab.js:36
 msgid "Linked from the consent checkbox of the registration forms. Empty: the privacy policy page set in Settings > Privacy."
 msgstr "Collegata alla casella di consenso dei form di registrazione. Vuota: la pagina impostata in Impostazioni > Privacy."
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:43
+#: src/js/admin/reserved-area/components/GeneralTab.js:44
 #: src/js/blocks/registration-form/edit.js:70
 msgid "Login page"
 msgstr "Pagina di login"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:44
+#: src/js/admin/reserved-area/components/GeneralTab.js:45
 msgid "The page with the \"Login form\" block. Used in the emails and in the \"Already have an account?\" link. Empty: wp-login.php."
 msgstr "La pagina con il blocco \"Login form\". Usata nelle email e nel link \"Hai già un account?\". Vuota: wp-login.php."
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:54
+#: src/js/admin/reserved-area/components/GeneralTab.js:55
 msgid "Download address"
 msgstr "Indirizzo dei download"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:58
+#: src/js/admin/reserved-area/components/GeneralTab.js:59
 msgid "First part of the address of protected downloads, for example /reserved-files/123/456/."
 msgstr "Prima parte dell'indirizzo dei download protetti, per esempio /reserved-files/123/456/."
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:71
+#: src/js/admin/reserved-area/components/GeneralTab.js:72
 msgid "Maximum size of \"Download all\" (MB)"
 msgstr "Dimensione massima di \"Scarica tutto\" (MB)"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:77
+#: src/js/admin/reserved-area/components/GeneralTab.js:78
 msgid "Items whose files exceed this size do not show the button."
 msgstr "Gli elementi con file più grandi non mostrano il pulsante."
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:81
+#: src/js/admin/reserved-area/components/GeneralTab.js:82
 msgid "The PHP Zip extension is not available on this server: the \"Download all\" button is hidden."
 msgstr "L'estensione PHP Zip non è disponibile su questo server: il pulsante \"Scarica tutto\" è nascosto."
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:94
+#: src/js/admin/reserved-area/components/GeneralTab.js:95
 msgid "File delivery"
 msgstr "Invio dei file"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:102
+#: src/js/admin/reserved-area/components/GeneralTab.js:103
 msgid "PHP (works everywhere)"
 msgstr "PHP (funziona ovunque)"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:109
+#: src/js/admin/reserved-area/components/GeneralTab.js:110
 msgid "X-Sendfile (Apache with mod_xsendfile)"
 msgstr "X-Sendfile (Apache con mod_xsendfile)"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:116
+#: src/js/admin/reserved-area/components/GeneralTab.js:117
 msgid "X-Accel-Redirect (nginx)"
 msgstr "X-Accel-Redirect (nginx)"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:122
+#: src/js/admin/reserved-area/components/GeneralTab.js:123
 msgid "The web server sends large files faster than PHP. Choose it only if the server is configured for it."
 msgstr "Il web server invia i file grandi più velocemente di PHP. Sceglilo solo se il server è configurato per farlo."
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:134
+#: src/js/admin/reserved-area/components/GeneralTab.js:161
 msgid "nginx internal location"
 msgstr "Location interna di nginx"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:138
+#: src/js/admin/reserved-area/components/GeneralTab.js:165
 msgid "The \"internal\" location that points to the protected files folder."
 msgstr "La location \"internal\" che punta alla cartella dei file protetti."
 
@@ -2053,7 +2054,7 @@ msgid "catalogue"
 msgstr "catalogo"
 
 #. translators: %s: plural name of the content type.
-#: src/ReservedArea/Config/ConfigSanitizer.php:352
+#: src/ReservedArea/Config/ConfigSanitizer.php:385
 #, php-format
 msgid "%s: the user types that could see this content type no longer exist. Choose who can see it."
 msgstr "%s: le tipologie utente che potevano vedere questo tipo di contenuto non esistono più. Scegli chi può vederlo."
@@ -2061,3 +2062,17 @@ msgstr "%s: le tipologie utente che potevano vedere questo tipo di contenuto non
 #: src/ReservedArea/Content/ItemMeta.php:201
 msgid "You can only add files that you are allowed to edit."
 msgstr "Puoi aggiungere solo file che hai il permesso di modificare."
+
+#. translators: %s: file extension.
+#: src/ReservedArea/Config/ConfigSanitizer.php:184
+#, php-format
+msgid "The file type \"%s\" cannot be allowed: it is not valid, or the server or the browser could run it."
+msgstr "Il formato \"%s\" non si può ammettere: non è valido, oppure il server o il browser potrebbero eseguirlo."
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:135
+msgid "Additional file types"
+msgstr "Formati di file aggiuntivi"
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:151
+msgid "Extensions that WordPress does not accept, for example exe, msi or cab. Press Enter after each one. Only editors and administrators can upload them. File types that the server or the browser could run (php, html, js, svg…) are refused."
+msgstr "Estensioni che WordPress non accetta, per esempio exe, msi o cab. Premi Invio dopo ognuna. Possono caricarle solo editor e amministratori. I formati che il server o il browser potrebbero eseguire (php, html, js, svg…) vengono rifiutati."

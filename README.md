@@ -140,7 +140,7 @@ Reserved items are kept out of the search, of the lists requested with `?post_ty
 
 | Block | What it shows |
 |---|---|
-| **Registration form** | The form of one user type: first and last name, email, password, privacy consent and the extra fields. Protected by a honeypot, a time trap and a limit of 5 registrations per IP per hour |
+| **Registration form** | The form of one user type: first and last name, email, password, privacy consent and the extra fields. Protected by a honeypot, a time trap and a limit of 5 attempts per IP per hour (registrations, spam and already registered emails) |
 | **Login form** | The login form anywhere. After login: the same page, the page of the user type, or a chosen page. Logged-in users see their name and a log out link |
 | **Reserved content grid** | Cards of one content type, only with the items the user can see: image, description, categories, download links, "Download all", video. Optional category filter and pagination. Visitors who are not logged in see the login form, a message or nothing |
 | **Reserved area dashboard** | A greeting and the sections the user can access, with the number of items and a link to the page of each section |
@@ -166,6 +166,8 @@ location ^~ /wp-content/uploads/wpsac-protected/ {
     deny all;
 }
 ```
+
+WordPress refuses formats such as `exe`, `msi` or `cab`. Add the extensions you need in **Reserved area > Configuration > General > Additional file types**: editors and administrators can then upload them (authors cannot, because a file is public until it is chosen in an item). Formats that the server or the browser could run (`php`, `html`, `js`, `svg`…) are always refused. On multisite the list of the network settings still applies.
 
 For large files you can let the web server send them (**General > File delivery**):
 

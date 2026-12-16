@@ -19,14 +19,26 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 - **Blocco del login** per utenti in attesa o rifiutati (wp-login.php, form del plugin, XML-RPC, application password), attivo anche con l'area riservata spenta; il rifiuto chiude le sessioni aperte. Nuovi esiti del registro: `login_pending`, `login_rejected`, `user_approved`, `user_rejected` (più quelli di download e registrazione usati nelle fasi successive). Azioni `wpsac_user_approved` e `wpsac_user_rejected`.
 - Filtri `wpsac_effective_rule` (regola da applicare a un contenuto, usata da Gate, REST, feed e archivi), `wpsac_hidden_ids`, `wpsac_editor_data` e `wpsac_reserved_post_type_args`.
 
+- **Formati di file aggiuntivi** per l'area riservata: in "Configurazione > Generali" si scelgono le estensioni che WordPress non accetta (es. exe, msi, cab). Possono caricarle solo editor e amministratori; i formati eseguibili dal server o dal browser (php, html, js, svg e simili) sono sempre rifiutati.
+
 ### Changed
 
+- L'import della configurazione accetta solo file con `format: wpsac-reserved-area`: un JSON qualsiasi azzerava la configurazione.
 - Il rate limiter è stato generalizzato in `Security\RequestRateLimiter` (ambiti separati per uso); `LoginRateLimiter` ne è un caso particolare con le stesse chiavi di transient.
 - **Disinstallazione** (con cancellazione dei dati attiva): rimuove anche ruoli, configurazione, meta utente e transient dell'area riservata; gli elementi riservati e i file della cartella protetta restano.
 - Il form di login autentica tramite `Security\Authenticator`, unico punto che chiama `wp_signon()` (predisposizione per la 2FA nativa). Comportamento invariato.
 
+### Fixed
+
+- URL dell'area riservata in 404 dopo aver spento e riacceso il modulo o il plugin, se nel frattempo WordPress aveva rigenerato le regole di rewrite.
+- `wp_get_attachment_url()` di un file protetto puntava al primo elemento che lo aveva usato, anche se non lo usava più: ora a un elemento che lo contiene.
+- Anteprime delle immagini protette con indirizzo errato: ora passano dall'endpoint di download (`?wpsac_size=`), senza contare come download.
+- Form "My account" inviato a sessione scaduta: si torna alla pagina con un avviso, invece di un errore 400.
+
 ### Security
 
+- **Registrazione**: gli invii con un'email già registrata contano per il limite per IP (rivelavano senza limiti quali email hanno un account).
+- **Registro dei download**: una richiesta Range che salta il primo byte non evita più la registrazione.
 - **File degli elementi riservati**: a un elemento si possono agganciare solo allegati che l'utente può modificare (403 dalla REST, scrittura dei meta rifiutata dalle altre vie). Prima chi poteva creare una bozza leggeva i file degli altri elementi, o toglieva dal sito un media pubblico, indicandone l'ID. I file già presenti nell'elemento restano ammessi.
 - **Utenti riportati "In attesa" dal profilo**: perdono il ruolo dell'area riservata e le sessioni aperte (`RoleManager::set_pending()`), come per il rifiuto.
 - **Eliminazione di una tipologia utente**: la visibilità predefinita dei tipi di contenuto e le regole dei singoli elementi passano alla tipologia in cui si spostano gli utenti. Un tipo di contenuto visibile solo a tipologie eliminate non diventa più visibile a tutte (il salvataggio chiede di scegliere), e una regola con soli ruoli inesistenti non apre più il contenuto a qualsiasi utente loggato.

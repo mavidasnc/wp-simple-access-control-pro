@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace WPSimpleAccessControl\ReservedArea\Visibility;
 
+use WPSimpleAccessControl\Frontend\ContentAccess;
 use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
 
 /**
@@ -17,7 +18,8 @@ use WPSimpleAccessControl\ReservedArea\Config\ConfigRepository;
  * - feed RSS (anche se richiesti con `?post_type=`);
  * - indicizzazione dei motori di ricerca (`noindex` sulle pagine degli elementi).
  *
- * La ricerca interna è già esclusa dal CPT (`exclude_from_search`).
+ * La ricerca interna è già esclusa dal CPT (`exclude_from_search`), ma un elenco chiesto
+ * con `?post_type=` no: lì si tolgono gli elementi che l'utente non può vedere.
  */
 class IndexingGuard {
 
@@ -29,12 +31,21 @@ class IndexingGuard {
 	private ConfigRepository $config;
 
 	/**
+	 * Verifica di accesso ai contenuti.
+	 *
+	 * @var ContentAccess
+	 */
+	private ContentAccess $access;
+
+	/**
 	 * Costruttore.
 	 *
 	 * @param ConfigRepository $config Configurazione dell'area riservata.
+	 * @param ContentAccess    $access Verifica di accesso ai contenuti.
 	 */
-	public function __construct( ConfigRepository $config ) {
+	public function __construct( ConfigRepository $config, ContentAccess $access ) {
 		$this->config = $config;
+		$this->access = $access;
 	}
 
 	/**
@@ -49,6 +60,7 @@ class IndexingGuard {
 		add_filter( 'rank_math/sitemap/exclude_post_type', array( $this, 'exclude_post_type' ), 10, 2 );
 		add_filter( 'rank_math/sitemap/exclude_taxonomy', array( $this, 'exclude_taxonomy' ), 10, 2 );
 		add_action( 'pre_get_posts', array( $this, 'exclude_from_feeds' ) );
+		add_action( 'pre_get_posts', array( $this, 'exclude_from_lists' ) );
 		add_filter( 'wp_robots', array( $this, 'add_noindex' ) );
 	}
 
@@ -130,6 +142,23 @@ class IndexingGuard {
 
 		// Erano chiesti solo tipi riservati: il feed resta vuoto.
 		$query->set( 'post__in', array( 0 ) );
+	}
+
+	/**
+	 * Toglie dagli elenchi del sito (`?post_type=`, anche con `?s=`) gli elementi che l'utente non può vedere.
+	 *
+	 * @param \WP_Query $query Query in preparazione.
+	 * @return void
+	 */
+	public function exclude_from_lists( \WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() || $query->is_singular() || array() === array_intersect( (array) $query->get( 'post_type' ), $this->config->post_types() ) ) {
+			return;
+		}
+
+		$vars = $this->access->exclude_from_query( $query->query_vars, $this->access->hidden_ids() );
+
+		$query->set( 'post__in', $vars['post__in'] ?? array() );
+		$query->set( 'post__not_in', $vars['post__not_in'] ?? array() );
 	}
 
 	/**

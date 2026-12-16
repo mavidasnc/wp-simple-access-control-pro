@@ -141,6 +141,11 @@ class RegistrationHandler {
 		$result = $form->validate( $post );
 
 		if ( array() !== $result['errors'] ) {
+			// Conta solo l'errore che rivela un'email già registrata: chi sbaglia a compilare non si blocca.
+			if ( false !== email_exists( (string) $result['values']['email'] ) ) {
+				$this->limiter->record_failure();
+			}
+
 			$this->back_with_state( $back, $type, $result['values'], $result['errors'] );
 		}
 

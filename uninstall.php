@@ -73,14 +73,16 @@ $wpsac_cleanup_site = static function (): void {
 	 * nella cartella protetta.
 	 */
 
-	// Rate limiter, esiti dei form di registrazione e controllo della cartella protetta.
+	// Rate limiter, esiti dei form di registrazione, download registrati e controllo della cartella protetta.
 	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->prepare(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name IN (%s, %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- nome tabella di WordPress.
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name IN (%s, %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- nome tabella di WordPress.
 			$wpdb->esc_like( '_transient_wpsac_rl_' ) . '%',
 			$wpdb->esc_like( '_transient_timeout_wpsac_rl_' ) . '%',
 			$wpdb->esc_like( '_transient_wpsac_reg_' ) . '%',
 			$wpdb->esc_like( '_transient_timeout_wpsac_reg_' ) . '%',
+			$wpdb->esc_like( '_transient_wpsac_dl_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_wpsac_dl_' ) . '%',
 			'_transient_wpsac_protected_check',
 			'_transient_timeout_wpsac_protected_check'
 		)

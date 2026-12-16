@@ -46,6 +46,16 @@ class DownloadEndpoint {
 	public const ALL = 'all';
 
 	/**
+	 * Argomento dell'URL: nome di una dimensione generata (anteprima) del file.
+	 */
+	public const ARG_SIZE = 'wpsac_size';
+
+	/**
+	 * Prefisso dei transient che ricordano un download già registrato.
+	 */
+	private const LOGGED_PREFIX = 'wpsac_dl_';
+
+	/**
 	 * Configurazione dell'area riservata.
 	 *
 	 * @var ConfigRepository
@@ -217,14 +227,65 @@ class DownloadEndpoint {
 			$this->not_found();
 		}
 
-		if ( FileStreamer::is_first_request() ) {
-			$this->logger->log( $item_id, AccessOutcome::DOWNLOAD_GRANTED, null, $attachment_id );
+		$size = isset( $_GET[ self::ARG_SIZE ] ) ? sanitize_text_field( wp_unslash( $_GET[ self::ARG_SIZE ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- sceglie solo quale anteprima mostrare.
+
+		if ( '' !== $size ) {
+			$this->serve_size( $attachment_id, $path, $size );
 		}
+
+		$this->log_download( $item_id, $attachment_id );
 
 		$mime   = (string) get_post_mime_type( $attachment_id );
 		$inline = ! empty( $_GET['inline'] ) && str_starts_with( $mime, 'video/' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- sceglie solo come mostrare il file.
 
 		$this->streamer->send( $path, wp_basename( $path ), $mime, $inline, (string) $general['download_delivery'], (string) $general['accel_prefix'] );
+	}
+
+	/**
+	 * Invia una dimensione generata del file (non conta come download).
+	 *
+	 * @param int    $attachment_id ID dell'allegato.
+	 * @param string $path          Percorso del file principale.
+	 * @param string $size          Nome della dimensione.
+	 * @return never
+	 */
+	private function serve_size( int $attachment_id, string $path, string $size ): never {
+		$data = wp_get_attachment_metadata( $attachment_id )['sizes'][ $size ] ?? null;
+		$file = is_array( $data ) ? path_join( dirname( $path ), wp_basename( (string) $data['file'] ) ) : '';
+
+		if ( '' === $file || ! is_readable( $file ) ) {
+			$this->not_found();
+		}
+
+		$general = $this->config->general();
+
+		$this->streamer->send( $file, wp_basename( $file ), (string) $data['mime-type'], true, (string) $general['download_delivery'], (string) $general['accel_prefix'] );
+	}
+
+	/**
+	 * Registra un download, una volta sola anche se il browser chiede il file a pezzi.
+	 *
+	 * Un pezzo successivo al primo si registra solo se manca l'inizio: chi parte dal secondo
+	 * byte scarica comunque il file.
+	 *
+	 * @param int $item_id       ID dell'elemento.
+	 * @param int $attachment_id ID dell'allegato.
+	 * @return void
+	 */
+	private function log_download( int $item_id, int $attachment_id ): void {
+		// Una richiesta HEAD legge solo gli header: non è un download.
+		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'HEAD' === $_SERVER['REQUEST_METHOD'] ) {
+			return;
+		}
+
+		$key = self::LOGGED_PREFIX . get_current_user_id() . '_' . $item_id . '_' . $attachment_id;
+
+		if ( ! FileStreamer::is_first_request() && false !== get_transient( $key ) ) {
+			return;
+		}
+
+		set_transient( $key, 1, DAY_IN_SECONDS );
+		$this->logger->log( $item_id, AccessOutcome::DOWNLOAD_GRANTED, null, $attachment_id );
 	}
 
 	/**

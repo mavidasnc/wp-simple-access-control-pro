@@ -70,7 +70,7 @@ class MyAccountBlock {
 
 			return $this->login->standalone_form(
 				RegistrationFormBlock::current_url(),
-				array( 'message' => __( 'Log in to manage your account.', 'wp-simple-access-control' ) )
+				array( 'message' => 'error-session' === $code ? __( 'Your session has expired. Please log in again.', 'wp-simple-access-control' ) : __( 'Log in to manage your account.', 'wp-simple-access-control' ) )
 			);
 		}
 

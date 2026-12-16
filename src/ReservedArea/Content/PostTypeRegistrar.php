@@ -120,6 +120,18 @@ class PostTypeRegistrar {
 	}
 
 	/**
+	 * Dimentica l'impronta delle regole: alla prossima richiesta, col modulo acceso, si rigenerano.
+	 *
+	 * Serve quando il modulo o il plugin si riaccendono: nel frattempo WordPress può aver
+	 * rigenerato le regole senza quelle dell'area riservata, e l'impronta non lo direbbe.
+	 *
+	 * @return void
+	 */
+	public static function forget_rewrite_rules(): void {
+		delete_option( self::OPTION_REWRITE_HASH );
+	}
+
+	/**
 	 * Impronta di tutto ciò che genera regole di rewrite nel modulo.
 	 *
 	 * @return string

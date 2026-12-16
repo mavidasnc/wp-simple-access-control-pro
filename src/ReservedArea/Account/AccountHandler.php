@@ -53,13 +53,14 @@ class AccountHandler {
 	}
 
 	/**
-	 * Aggancia gli hook (solo utenti loggati).
+	 * Aggancia gli hook (anche per gli ospiti: a sessione scaduta handle() riporta alla pagina con un avviso).
 	 *
 	 * @return void
 	 */
 	public function register(): void {
 		foreach ( array_keys( self::ACTIONS ) as $action ) {
 			add_action( 'admin_post_' . $action, array( $this, 'handle' ) );
+			add_action( 'admin_post_nopriv_' . $action, array( $this, 'handle' ) );
 		}
 	}
 

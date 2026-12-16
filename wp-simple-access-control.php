@@ -54,6 +54,9 @@ register_activation_hook( WPSAC_PLUGIN_FILE, array( \WPSimpleAccessControl\Infra
 // Disattivazione: rimuove l'evento di pulizia periodica del registro.
 register_deactivation_hook( WPSAC_PLUGIN_FILE, array( \WPSimpleAccessControl\Logging\LogRetention::class, 'unschedule' ) );
 
+// Alla riattivazione le regole di rewrite dell'area riservata vanno rigenerate.
+register_deactivation_hook( WPSAC_PLUGIN_FILE, array( \WPSimpleAccessControl\ReservedArea\Content\PostTypeRegistrar::class, 'forget_rewrite_rules' ) );
+
 // Avvio del plugin dopo il caricamento di tutti i plugin.
 add_action(
 	'plugins_loaded',

@@ -28,17 +28,11 @@ class FileStreamer {
 	/**
 	 * Indica se la richiesta chiede il file dall'inizio (download nuovo e non un pezzo successivo).
 	 *
-	 * Serve a registrare un solo download quando un lettore video chiede molti intervalli
-	 * (e a non contare le richieste HEAD).
+	 * Serve a registrare un solo download quando un lettore video chiede molti intervalli.
 	 *
 	 * @return bool
 	 */
 	public static function is_first_request(): bool {
-		// Una richiesta HEAD legge solo gli header: non è un download.
-		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'HEAD' === $_SERVER['REQUEST_METHOD'] ) {
-			return false;
-		}
-
 		$range = isset( $_SERVER['HTTP_RANGE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_RANGE'] ) ) : '';
 
 		return '' === $range || 1 === preg_match( '/^bytes=0-/', $range );

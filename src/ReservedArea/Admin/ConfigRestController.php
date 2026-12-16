@@ -139,8 +139,8 @@ class ConfigRestController {
 			return new \WP_Error( 'wpsac_invalid_config', __( 'The configuration is not valid JSON.', 'wp-simple-access-control' ), array( 'status' => 400 ) );
 		}
 
-		// Un export di un altro plugin o di un formato futuro non va importato alla cieca.
-		if ( isset( $input['format'] ) && ConfigRepository::EXPORT_FORMAT !== $input['format'] ) {
+		// Un JSON qualsiasi, l'export di un altro plugin o di un formato futuro azzererebbe la configurazione.
+		if ( ConfigRepository::EXPORT_FORMAT !== ( $input['format'] ?? '' ) ) {
 			return new \WP_Error( 'wpsac_invalid_config', __( 'This file is not a reserved area configuration.', 'wp-simple-access-control' ), array( 'status' => 400 ) );
 		}
 

@@ -33,6 +33,7 @@ use WPSimpleAccessControl\Infrastructure\Repository\AccessLogRepository;
 use WPSimpleAccessControl\Infrastructure\Repository\AccessRuleRepository;
 use WPSimpleAccessControl\Logging\AccessLogger;
 use WPSimpleAccessControl\Logging\LogRetention;
+use WPSimpleAccessControl\ReservedArea\Content\PostTypeRegistrar;
 use WPSimpleAccessControl\ReservedArea\Module;
 use WPSimpleAccessControl\ReservedArea\Users\StatusGuard;
 use WPSimpleAccessControl\Security\Authenticator;
@@ -257,6 +258,9 @@ final class Plugin {
 		// Utenti in attesa o rifiutati: il login resta bloccato anche con l'area riservata spenta.
 		$this->container->set( StatusGuard::class, static fn( Container $c ): StatusGuard => new StatusGuard( $c->get( AccessLogger::class ) ) );
 		$this->container->get( StatusGuard::class )->register();
+
+		// Anche a modulo spento: accendendolo, gli URL dell'area riservata devono tornare validi.
+		add_action( 'update_option_' . Settings::OPTION, array( PostTypeRegistrar::class, 'forget_rewrite_rules' ) );
 
 		// Area riservata (modulo opzionale): registra CPT, tipologie utente, blocchi e download solo se attiva.
 		if ( (bool) $this->container->get( Settings::class )->get( 'reserved_area_enabled' ) ) {

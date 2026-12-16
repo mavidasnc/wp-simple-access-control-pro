@@ -34,7 +34,7 @@ class ProtectedStorage {
 	public const META_PROTECTED = '_wpsac_protected_file';
 
 	/**
-	 * Meta sull'allegato: elemento riservato da cui si scarica.
+	 * Meta sull'allegato: elemento riservato che lo usa (un valore per elemento).
 	 */
 	public const META_ITEM = '_wpsac_protected_item';
 
@@ -103,6 +103,30 @@ class ProtectedStorage {
 	}
 
 	/**
+	 * Elemento da cui si scarica un allegato: uno di quelli che lo usano ancora, meglio se pubblicato.
+	 *
+	 * @param int $attachment_id ID dell'allegato.
+	 * @return int 0 se nessun elemento lo usa più.
+	 */
+	public static function item_for( int $attachment_id ): int {
+		$found = 0;
+
+		foreach ( array_map( 'intval', get_post_meta( $attachment_id, self::META_ITEM, false ) ) as $item_id ) {
+			if ( ! in_array( $attachment_id, ItemMeta::attachment_ids( $item_id ), true ) ) {
+				continue;
+			}
+
+			if ( 'publish' === get_post_status( $item_id ) ) {
+				return $item_id;
+			}
+
+			$found = 0 === $found ? $item_id : $found;
+		}
+
+		return $found;
+	}
+
+	/**
 	 * Sposta un allegato (e le sue dimensioni generate) nella cartella protetta.
 	 *
 	 * @param int $attachment_id ID dell'allegato.
@@ -110,8 +134,8 @@ class ProtectedStorage {
 	 * @return bool True se il file è (o era già) protetto.
 	 */
 	public function protect( int $attachment_id, int $item_id ): bool {
-		if ( '' === (string) get_post_meta( $attachment_id, self::META_ITEM, true ) ) {
-			update_post_meta( $attachment_id, self::META_ITEM, $item_id );
+		if ( ! in_array( $item_id, array_map( 'intval', get_post_meta( $attachment_id, self::META_ITEM, false ) ), true ) ) {
+			add_post_meta( $attachment_id, self::META_ITEM, $item_id );
 		}
 
 		if ( self::is_protected( $attachment_id ) ) {

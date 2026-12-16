@@ -107,6 +107,8 @@ class ContentGridBlock {
 			}
 		}
 
+		$filters = ! empty( $a['showFilters'] ) ? $this->filters( $type, $term_arg, $term ) : array();
+
 		$empty = sanitize_text_field( (string) ( $a['emptyMessage'] ?? '' ) );
 
 		return Template::render(
@@ -115,7 +117,8 @@ class ContentGridBlock {
 				'content_type' => $type->slug,
 				'columns'      => min( 6, max( 1, (int) ( $a['columns'] ?? 3 ) ) ),
 				'cards'        => $cards,
-				'filters'      => ! empty( $a['showFilters'] ) ? $this->filters( $type, $term_arg, $term ) : array(),
+				'filters'      => $filters[0] ?? array(),
+				'subfilters'   => array_slice( $filters, 1 ),
 				'empty'        => '' !== $empty ? $empty : __( 'There are no contents available for your account.', 'wp-simple-access-control' ),
 				'pagination'   => (string) paginate_links(
 					array(
@@ -198,12 +201,15 @@ class ContentGridBlock {
 	}
 
 	/**
-	 * Link di filtro per categoria.
+	 * Link di filtro per categoria, una riga per livello.
+	 *
+	 * La prima riga ha le categorie principali; le sottocategorie compaiono in una riga
+	 * sotto solo per la categoria scelta.
 	 *
 	 * @param ContentType $type     Tipo di contenuto.
 	 * @param string      $term_arg Parametro di query del filtro.
 	 * @param string      $current  Categoria scelta.
-	 * @return array<int,array{label: string, url: string, current: bool}>
+	 * @return array<int,array<int,array{label: string, url: string, current: bool}>>
 	 */
 	private function filters( ContentType $type, string $term_arg, string $current ): array {
 		if ( ! $type->has_field( 'taxonomy' ) ) {
@@ -221,24 +227,36 @@ class ContentGridBlock {
 			return array();
 		}
 
-		$base  = remove_query_arg( array( $term_arg, 'wpsac_p_' . $type->slug ) );
-		$links = array(
-			array(
-				'label'   => __( 'All', 'wp-simple-access-control' ),
-				'url'     => $base,
-				'current' => '' === $current,
-			),
-		);
+		$base   = remove_query_arg( array( $term_arg, 'wpsac_p_' . $type->slug ) );
+		$terms  = array_column( $terms, null, 'term_id' );
+		$chosen = array_search( $current, array_column( $terms, 'slug', 'term_id' ), true );
+		$path   = false === $chosen ? array() : array_merge( array( $chosen ), get_ancestors( $chosen, $type->taxonomy(), 'taxonomy' ) );
+		$rows   = array();
 
-		foreach ( $terms as $term ) {
-			$links[] = array(
-				'label'   => $term->name,
-				'url'     => add_query_arg( $term_arg, $term->slug, $base ),
-				'current' => $term->slug === $current,
+		// Dalla radice alla categoria scelta: una riga con i figli di ogni livello.
+		foreach ( array_merge( array( 0 ), array_reverse( $path ) ) as $parent ) {
+			$row = 0 !== $parent ? array() : array(
+				array(
+					'label'   => __( 'All', 'wp-simple-access-control' ),
+					'url'     => $base,
+					'current' => '' === $current,
+				),
 			);
+
+			foreach ( wp_list_filter( $terms, array( 'parent' => $parent ) ) as $term ) {
+				$row[] = array(
+					'label'   => $term->name,
+					'url'     => add_query_arg( $term_arg, $term->slug, $base ),
+					'current' => in_array( $term->term_id, $path, true ),
+				);
+			}
+
+			if ( array() !== $row ) {
+				$rows[] = $row;
+			}
 		}
 
-		return $links;
+		return $rows;
 	}
 
 	/**

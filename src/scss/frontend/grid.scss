@@ -1,7 +1,8 @@
 // Blocco BEM: .wpsac-grid
 // Griglia di contenuti riservati (blocco "Reserved content grid").
 // Elementi: __filters, __filter, __items, __empty, __pagination.
-// Modificatori: __filter--current; --{slug del tipo} (per il tema).
+// Modificatori: __filters--sub, __filter--current;
+// --{slug del tipo} (per il tema).
 // Dipendenze: _variables.scss; le card usano .wpsac-card.
 
 @use "variables" as *;
@@ -19,6 +20,14 @@
 		flex-wrap: wrap;
 		gap: 0.5rem;
 		margin-bottom: 1.25rem;
+
+		// Sottocategorie della categoria scelta.
+		&--sub {
+			margin-top: -0.5rem;
+			padding-left: 0.75rem;
+			border-left: 2px solid var(--wpsac-accent);
+			font-size: 0.9em;
+		}
 	}
 
 	&__filter {

@@ -24,6 +24,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 
 ### Changed
 
+- Blocco "Reserved content grid": il filtro mostra le categorie principali e, sotto quella scelta, le sue sottocategorie (prima un unico elenco piatto). Nuovo argomento `subfilters` nel template `reserved-grid`.
 - L'import della configurazione accetta solo file con `format: wpsac-reserved-area`: un JSON qualsiasi azzerava la configurazione.
 - Il rate limiter è stato generalizzato in `Security\RequestRateLimiter` (ambiti separati per uso); `LoginRateLimiter` ne è un caso particolare con le stesse chiavi di transient.
 - **Disinstallazione** (con cancellazione dei dati attiva): rimuove anche ruoli, configurazione, meta utente e transient dell'area riservata; gli elementi riservati e i file della cartella protetta restano.

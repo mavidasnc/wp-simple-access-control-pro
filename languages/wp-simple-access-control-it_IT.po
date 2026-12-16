@@ -382,7 +382,7 @@ msgstr "Questo contenuto è riservato."
 msgid "Log in to read more"
 msgstr "Accedi per leggere tutto"
 
-#: src/Frontend/RestGate.php:88
+#: src/Frontend/RestGate.php:91
 msgid "You are not allowed to view this content."
 msgstr "Non sei autorizzato a vedere questo contenuto."
 
@@ -764,75 +764,75 @@ msgid "Please correct the highlighted fields."
 msgstr "Correggi i campi evidenziati."
 
 #. translators: %d: position of the user type in the list.
-#: src/ReservedArea/Config/ConfigSanitizer.php:179
+#: src/ReservedArea/Config/ConfigSanitizer.php:180
 #, php-format
 msgid "User type #%d"
 msgstr "Tipologia utente n. %d"
 
 #. translators: 1: user type name, 2: maximum number of characters.
 #. translators: 1: content type name, 2: maximum number of characters.
-#: src/ReservedArea/Config/ConfigSanitizer.php:183
-#: src/ReservedArea/Config/ConfigSanitizer.php:306
+#: src/ReservedArea/Config/ConfigSanitizer.php:184
+#: src/ReservedArea/Config/ConfigSanitizer.php:308
 #, php-format
 msgid "%1$s: the slug is required and can be at most %2$d characters (lowercase letters, numbers, dashes, underscores)."
 msgstr "%1$s: lo slug è obbligatorio e può avere al massimo %2$d caratteri (lettere minuscole, numeri, trattini, trattini bassi)."
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:189
+#: src/ReservedArea/Config/ConfigSanitizer.php:190
 #, php-format
 msgid "Two user types use the slug \"%s\"."
 msgstr "Due tipologie utente usano lo slug \"%s\"."
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:195
+#: src/ReservedArea/Config/ConfigSanitizer.php:196
 #, php-format
 msgid "The user type \"%s\" needs a name."
 msgstr "La tipologia utente \"%s\" deve avere un nome."
 
 #. translators: 1: user type name, 2: field label.
-#: src/ReservedArea/Config/ConfigSanitizer.php:243
+#: src/ReservedArea/Config/ConfigSanitizer.php:244
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs a key of at most 32 characters that is not used by the base fields."
 msgstr "%1$s: il campo \"%2$s\" deve avere una chiave di al massimo 32 caratteri, non usata dai campi base."
 
 #. translators: 1: user type name, 2: field key.
-#: src/ReservedArea/Config/ConfigSanitizer.php:249
+#: src/ReservedArea/Config/ConfigSanitizer.php:250
 #, php-format
 msgid "%1$s: two fields use the key \"%2$s\"."
 msgstr "%1$s: due campi usano la chiave \"%2$s\"."
 
 #. translators: 1: user type name, 2: field key.
-#: src/ReservedArea/Config/ConfigSanitizer.php:255
+#: src/ReservedArea/Config/ConfigSanitizer.php:256
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs a label."
 msgstr "%1$s: il campo \"%2$s\" deve avere un'etichetta."
 
 #. translators: 1: user type name, 2: field label.
-#: src/ReservedArea/Config/ConfigSanitizer.php:261
+#: src/ReservedArea/Config/ConfigSanitizer.php:262
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs at least one option."
 msgstr "%1$s: il campo \"%2$s\" deve avere almeno un'opzione."
 
 #. translators: %d: position of the content type in the list.
-#: src/ReservedArea/Config/ConfigSanitizer.php:302
+#: src/ReservedArea/Config/ConfigSanitizer.php:304
 #, php-format
 msgid "Content type #%d"
 msgstr "Tipo di contenuto n. %d"
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:312
+#: src/ReservedArea/Config/ConfigSanitizer.php:314
 #, php-format
 msgid "Two content types use the slug \"%s\"."
 msgstr "Due tipi di contenuto usano lo slug \"%s\"."
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:318
+#: src/ReservedArea/Config/ConfigSanitizer.php:320
 #, php-format
 msgid "The content type \"%s\" needs a singular and a plural name."
 msgstr "Il tipo di contenuto \"%s\" deve avere un nome singolare e uno plurale."
 
 #. translators: %s: URL slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:327
+#: src/ReservedArea/Config/ConfigSanitizer.php:329
 #, php-format
 msgid "Two content types use the URL slug \"%s\"."
 msgstr "Due tipi di contenuto usano lo slug URL \"%s\"."
@@ -980,7 +980,16 @@ msgid ""
 "\n"
 "Review the registrations waiting for approval:\n"
 "{pending_url}"
-msgstr "Un nuovo utente si è registrato all'area riservata.\n\nNome: {first_name} {last_name}\nEmail: {email}\nTipologia: {user_type}\n{fields}\n\nRegistrazioni in attesa di approvazione:\n{pending_url}"
+msgstr ""
+"Un nuovo utente si è registrato all'area riservata.\n"
+"\n"
+"Nome: {first_name} {last_name}\n"
+"Email: {email}\n"
+"Tipologia: {user_type}\n"
+"{fields}\n"
+"\n"
+"Registrazioni in attesa di approvazione:\n"
+"{pending_url}"
 
 #: src/ReservedArea/Mail/EmailTemplates.php:76
 msgid "To the user: registration received (manual approval)"
@@ -999,7 +1008,12 @@ msgid ""
 "thank you for registering as {user_type}. Our staff will review your request: you will receive an email as soon as your account is active.\n"
 "\n"
 "{site_name}"
-msgstr "Ciao {first_name},\n\ngrazie per esserti registrato come {user_type}. Il nostro staff verificherà la tua richiesta: riceverai un'email appena il tuo account sarà attivo.\n\n{site_name}"
+msgstr ""
+"Ciao {first_name},\n"
+"\n"
+"grazie per esserti registrato come {user_type}. Il nostro staff verificherà la tua richiesta: riceverai un'email appena il tuo account sarà attivo.\n"
+"\n"
+"{site_name}"
 
 #: src/ReservedArea/Mail/EmailTemplates.php:84
 msgid "To the user: account active (automatic approval)"
@@ -1019,7 +1033,13 @@ msgid ""
 "{login_url}\n"
 "\n"
 "{site_name}"
-msgstr "Ciao {first_name},\n\nil tuo account è attivo. Accedi qui:\n{login_url}\n\n{site_name}"
+msgstr ""
+"Ciao {first_name},\n"
+"\n"
+"il tuo account è attivo. Accedi qui:\n"
+"{login_url}\n"
+"\n"
+"{site_name}"
 
 #: src/ReservedArea/Mail/EmailTemplates.php:92
 msgid "To the user: registration approved"
@@ -1039,7 +1059,13 @@ msgid ""
 "{login_url}\n"
 "\n"
 "{site_name}"
-msgstr "Ciao {first_name},\n\nla tua registrazione è stata approvata. Accedi qui:\n{login_url}\n\n{site_name}"
+msgstr ""
+"Ciao {first_name},\n"
+"\n"
+"la tua registrazione è stata approvata. Accedi qui:\n"
+"{login_url}\n"
+"\n"
+"{site_name}"
 
 #: src/ReservedArea/Mail/EmailTemplates.php:100
 msgid "To the user: registration rejected"
@@ -1058,7 +1084,12 @@ msgid ""
 "we are sorry, but your registration could not be approved. You can reply to this email for more information.\n"
 "\n"
 "{site_name}"
-msgstr "Ciao {first_name},\n\nci dispiace, ma la tua registrazione non è stata approvata. Puoi rispondere a questa email per avere più informazioni.\n\n{site_name}"
+msgstr ""
+"Ciao {first_name},\n"
+"\n"
+"ci dispiace, ma la tua registrazione non è stata approvata. Puoi rispondere a questa email per avere più informazioni.\n"
+"\n"
+"{site_name}"
 
 #: src/ReservedArea/Mail/Notifier.php:214
 msgid "Yes"
@@ -1126,7 +1157,7 @@ msgid "Last change: %s"
 msgstr "Ultima modifica: %s"
 
 #. translators: 1: user type name, 2: number of users.
-#: src/ReservedArea/Users/RoleManager.php:126
+#: src/ReservedArea/Users/RoleManager.php:138
 #, php-format
 msgid "The user type \"%1$s\" still has %2$d user: choose the user type to move it to."
 msgid_plural "The user type \"%1$s\" still has %2$d users: choose the user type to move them to."
@@ -2020,3 +2051,13 @@ msgstr "download"
 msgctxt "block keyword"
 msgid "catalogue"
 msgstr "catalogo"
+
+#. translators: %s: plural name of the content type.
+#: src/ReservedArea/Config/ConfigSanitizer.php:352
+#, php-format
+msgid "%s: the user types that could see this content type no longer exist. Choose who can see it."
+msgstr "%s: le tipologie utente che potevano vedere questo tipo di contenuto non esistono più. Scegli chi può vederlo."
+
+#: src/ReservedArea/Content/ItemMeta.php:201
+msgid "You can only add files that you are allowed to edit."
+msgstr "Puoi aggiungere solo file che hai il permesso di modificare."

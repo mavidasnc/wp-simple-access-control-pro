@@ -95,7 +95,8 @@ To protect a whole section, put it inside a **Group** (or Columns/Column) and re
 |---|---|
 | The page itself | Login form, `403` |
 | REST API, single item | `403` |
-| REST API, collections | The item is left out of the results |
+| REST API, collections and search | The item is left out of the results |
+| oEmbed | `404` |
 | Feeds | Only the excerpt and a "Read more" link |
 | Archives and search (main loop) | Themes that print excerpts show the excerpt. Themes that print the full content show an excerpt plus a "reserved content" note |
 | Automatic excerpts of restricted blocks | The restricted blocks are removed before the excerpt is built |
@@ -121,19 +122,19 @@ The configuration can be exported and imported as JSON (**Import / Export** tab)
 
 | Status | Login | Role |
 |---|---|---|
-| Pending (manual approval) | Refused with "Your account is waiting for approval" | None |
+| Pending (manual approval) | Refused with "Your account is waiting for approval", open sessions closed | None |
 | Approved | Allowed | The role of the user type |
 | Rejected | Refused, open sessions closed | None |
 
 Users without a status (created before the module, or by hand) count as approved. Approve or reject users from **Users** (row and bulk actions, "Pending" and "Rejected" views, a counter in **Reserved area > Pending users**) or from the user profile. Users of a type with "Keep these users out of the dashboard" are sent back to the site from `wp-admin` and do not see the admin bar.
 
-A user type that still has users can be removed only by choosing the user type to move them to.
+A user type that still has users can be removed only by choosing the user type to move them to: the items and the content types reserved to the old type move to the new one too. If a content type was visible only to a removed type, the configuration is not saved until you choose who can see it.
 
 ### Visibility of the items
 
 Every item of a content type is visible by default to the user types chosen for the type (none chosen: every user type). From the **Access control** panel of a single item you can override it with the usual roles. A reserved item is never public: with no user types at all only administrators see it. The same decision applies to the item page, the REST API, the grid block, the dashboard counts and the downloads.
 
-Reserved items are kept out of the search, of feeds (also when requested with `?post_type=`) and of the sitemaps of WordPress, Yoast SEO and Rank Math, and their pages are `noindex`.
+Reserved items are kept out of the search, of the lists requested with `?post_type=` (for who cannot see them), of feeds and of the sitemaps of WordPress, Yoast SEO and Rank Math, and their pages are `noindex`.
 
 ### Blocks
 

@@ -25,6 +25,13 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 - **Disinstallazione** (con cancellazione dei dati attiva): rimuove anche ruoli, configurazione, meta utente e transient dell'area riservata; gli elementi riservati e i file della cartella protetta restano.
 - Il form di login autentica tramite `Security\Authenticator`, unico punto che chiama `wp_signon()` (predisposizione per la 2FA nativa). Comportamento invariato.
 
+### Security
+
+- **File degli elementi riservati**: a un elemento si possono agganciare solo allegati che l'utente può modificare (403 dalla REST, scrittura dei meta rifiutata dalle altre vie). Prima chi poteva creare una bozza leggeva i file degli altri elementi, o toglieva dal sito un media pubblico, indicandone l'ID. I file già presenti nell'elemento restano ammessi.
+- **Utenti riportati "In attesa" dal profilo**: perdono il ruolo dell'area riservata e le sessioni aperte (`RoleManager::set_pending()`), come per il rifiuto.
+- **Eliminazione di una tipologia utente**: la visibilità predefinita dei tipi di contenuto e le regole dei singoli elementi passano alla tipologia in cui si spostano gli utenti. Un tipo di contenuto visibile solo a tipologie eliminate non diventa più visibile a tutte (il salvataggio chiede di scegliere), e una regola con soli ruoli inesistenti non apre più il contenuto a qualsiasi utente loggato.
+- **Titoli e riassunti per chi non può vedere il contenuto**: gli elementi riservati non compaiono più in `?post_type=`; i contenuti protetti non compaiono più in `wp/v2/search` e nei dati oEmbed.
+
 ## [0.1.0] - 2026-10-28
 
 Prima versione (MVP).

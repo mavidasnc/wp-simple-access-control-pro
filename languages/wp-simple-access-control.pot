@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T14:44:13+00:00\n"
+"POT-Creation-Date: 2026-12-16T15:51:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-simple-access-control\n"
@@ -437,7 +437,7 @@ msgstr ""
 msgid "Log in to read more"
 msgstr ""
 
-#: src/Frontend/RestGate.php:88
+#: src/Frontend/RestGate.php:91
 msgid "You are not allowed to view this content."
 msgstr ""
 
@@ -664,77 +664,83 @@ msgid "Please correct the highlighted fields."
 msgstr ""
 
 #. translators: %d: position of the user type in the list.
-#: src/ReservedArea/Config/ConfigSanitizer.php:179
+#: src/ReservedArea/Config/ConfigSanitizer.php:180
 #, php-format
 msgid "User type #%d"
 msgstr ""
 
 #. translators: 1: user type name, 2: maximum number of characters.
 #. translators: 1: content type name, 2: maximum number of characters.
-#: src/ReservedArea/Config/ConfigSanitizer.php:183
-#: src/ReservedArea/Config/ConfigSanitizer.php:306
+#: src/ReservedArea/Config/ConfigSanitizer.php:184
+#: src/ReservedArea/Config/ConfigSanitizer.php:308
 #, php-format
 msgid "%1$s: the slug is required and can be at most %2$d characters (lowercase letters, numbers, dashes, underscores)."
 msgstr ""
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:189
+#: src/ReservedArea/Config/ConfigSanitizer.php:190
 #, php-format
 msgid "Two user types use the slug \"%s\"."
 msgstr ""
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:195
+#: src/ReservedArea/Config/ConfigSanitizer.php:196
 #, php-format
 msgid "The user type \"%s\" needs a name."
 msgstr ""
 
 #. translators: 1: user type name, 2: field label.
-#: src/ReservedArea/Config/ConfigSanitizer.php:243
+#: src/ReservedArea/Config/ConfigSanitizer.php:244
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs a key of at most 32 characters that is not used by the base fields."
 msgstr ""
 
 #. translators: 1: user type name, 2: field key.
-#: src/ReservedArea/Config/ConfigSanitizer.php:249
+#: src/ReservedArea/Config/ConfigSanitizer.php:250
 #, php-format
 msgid "%1$s: two fields use the key \"%2$s\"."
 msgstr ""
 
 #. translators: 1: user type name, 2: field key.
-#: src/ReservedArea/Config/ConfigSanitizer.php:255
+#: src/ReservedArea/Config/ConfigSanitizer.php:256
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs a label."
 msgstr ""
 
 #. translators: 1: user type name, 2: field label.
-#: src/ReservedArea/Config/ConfigSanitizer.php:261
+#: src/ReservedArea/Config/ConfigSanitizer.php:262
 #, php-format
 msgid "%1$s: the field \"%2$s\" needs at least one option."
 msgstr ""
 
 #. translators: %d: position of the content type in the list.
-#: src/ReservedArea/Config/ConfigSanitizer.php:302
+#: src/ReservedArea/Config/ConfigSanitizer.php:304
 #, php-format
 msgid "Content type #%d"
 msgstr ""
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:312
+#: src/ReservedArea/Config/ConfigSanitizer.php:314
 #, php-format
 msgid "Two content types use the slug \"%s\"."
 msgstr ""
 
 #. translators: %s: slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:318
+#: src/ReservedArea/Config/ConfigSanitizer.php:320
 #, php-format
 msgid "The content type \"%s\" needs a singular and a plural name."
 msgstr ""
 
 #. translators: %s: URL slug.
-#: src/ReservedArea/Config/ConfigSanitizer.php:327
+#: src/ReservedArea/Config/ConfigSanitizer.php:329
 #, php-format
 msgid "Two content types use the URL slug \"%s\"."
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: src/ReservedArea/Config/ConfigSanitizer.php:352
+#, php-format
+msgid "%s: the user types that could see this content type no longer exist. Choose who can see it."
 msgstr ""
 
 #. translators: %s: field label.
@@ -747,6 +753,10 @@ msgstr ""
 #: src/ReservedArea/Config/ExtraField.php:107
 #, php-format
 msgid "\"%s\" is not valid."
+msgstr ""
+
+#: src/ReservedArea/Content/ItemMeta.php:201
+msgid "You can only add files that you are allowed to edit."
 msgstr ""
 
 #. translators: %s: plural name of the content type.
@@ -1032,7 +1042,7 @@ msgid "Last change: %s"
 msgstr ""
 
 #. translators: 1: user type name, 2: number of users.
-#: src/ReservedArea/Users/RoleManager.php:126
+#: src/ReservedArea/Users/RoleManager.php:138
 #, php-format
 msgid "The user type \"%1$s\" still has %2$d user: choose the user type to move it to."
 msgid_plural "The user type \"%1$s\" still has %2$d users: choose the user type to move them to."

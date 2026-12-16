@@ -20,6 +20,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 - Filtri `wpsac_effective_rule` (regola da applicare a un contenuto, usata da Gate, REST, feed e archivi), `wpsac_hidden_ids`, `wpsac_editor_data` e `wpsac_reserved_post_type_args`.
 
 - **Formati di file aggiuntivi** per l'area riservata: in "Configurazione > Generali" si scelgono le estensioni che WordPress non accetta (es. exe, msi, cab). Possono caricarle solo editor e amministratori; i formati eseguibili dal server o dal browser (php, html, js, svg e simili) sono sempre rifiutati.
+- **Invio dei file con LiteSpeed** (`X-LiteSpeed-Location`) tra le modalità di "Invio dei file": LiteSpeed tronca a 2 GB le risposte generate da PHP.
 
 ### Changed
 
@@ -37,6 +38,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 
 ### Security
 
+- **Cartella dei file protetti raggiungibile**: se il `.htaccess` di una cartella superiore riammette alcune estensioni (`<Files> Allow from all` per zip, pdf, immagini), quei file si scaricavano senza login. Il divieto ora vale anche per i singoli file, il `.htaccess` si aggiorna sulle installazioni esistenti e il controllo in amministrazione prova più estensioni (prima solo `.txt`).
 - **Registrazione**: gli invii con un'email già registrata contano per il limite per IP (rivelavano senza limiti quali email hanno un account).
 - **Registro dei download**: una richiesta Range che salta il primo byte non evita più la registrazione.
 - **File degli elementi riservati**: a un elemento si possono agganciare solo allegati che l'utente può modificare (403 dalla REST, scrittura dei meta rifiutata dalle altre vie). Prima chi poteva creare una bozza leggeva i file degli altri elementi, o toglieva dal sito un media pubblico, indicandone l'ID. I file già presenti nell'elemento restano ammessi.

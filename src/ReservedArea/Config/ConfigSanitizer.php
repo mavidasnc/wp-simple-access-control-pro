@@ -29,7 +29,7 @@ class ConfigSanitizer {
 	/**
 	 * Modalità di invio dei file ammesse.
 	 */
-	public const DELIVERIES = array( 'php', 'xsendfile', 'xaccel' );
+	public const DELIVERIES = array( 'php', 'xsendfile', 'xaccel', 'litespeed' );
 
 	/**
 	 * Valori di default delle impostazioni generali.

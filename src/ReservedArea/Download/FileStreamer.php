@@ -10,11 +10,13 @@ declare(strict_types=1);
 namespace WPSimpleAccessControl\ReservedArea\Download;
 
 /**
- * Invia un file con gli header corretti, in tre modi:
+ * Invia un file con gli header corretti, in quattro modi:
  * - `php`: lettura a blocchi da PHP, con supporto a HEAD e a un singolo intervallo Range
  *   (serve ai lettori video per spostarsi nel file);
  * - `xsendfile`: header `X-Sendfile` per Apache con mod_xsendfile;
- * - `xaccel`: header `X-Accel-Redirect` verso una location `internal` di nginx.
+ * - `xaccel`: header `X-Accel-Redirect` verso una location `internal` di nginx;
+ * - `litespeed`: header `X-LiteSpeed-Location` con l'indirizzo del file (LiteSpeed tronca a
+ *   2 GB le risposte di PHP). La cartella lo accetta solo dall'endpoint: vedi ProtectedStorage.
  *
  * La risposta non va mai in una cache condivisa: il permesso dipende dall'utente.
  */
@@ -45,7 +47,7 @@ class FileStreamer {
 	 * @param string $filename Nome proposto al browser.
 	 * @param string $mime     Tipo MIME.
 	 * @param bool   $inline   True per mostrarlo nel browser (video), false per scaricarlo.
-	 * @param string $delivery `php`, `xsendfile` o `xaccel`.
+	 * @param string $delivery `php`, `xsendfile`, `xaccel` o `litespeed`.
 	 * @param string $accel    Prefisso della location interna di nginx (per `xaccel`).
 	 * @return never
 	 */
@@ -72,6 +74,11 @@ class FileStreamer {
 
 		if ( 'xaccel' === $delivery && '' !== $accel ) {
 			header( 'X-Accel-Redirect: ' . rtrim( $accel, '/' ) . '/' . ltrim( ProtectedStorage::relative_to_directory( $path ), '/' ) );
+			exit;
+		}
+
+		if ( 'litespeed' === $delivery ) {
+			header( 'X-LiteSpeed-Location: ' . ProtectedStorage::uri( $path ) );
 			exit;
 		}
 

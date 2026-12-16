@@ -182,6 +182,7 @@ For large files you can let the web server send them (**General > File delivery*
   ```
 
   and `/wpsac-protected/` as "nginx internal location".
+- **X-LiteSpeed-Location** works on LiteSpeed without any configuration: the plugin rewrites the `.htaccess` of the protected folder. Choose it if you have files over 2 GB, because LiteSpeed cuts longer PHP responses.
 
 Files uploaded before you choose them in an item were public until then: anyone who copied their address could have kept a copy.
 

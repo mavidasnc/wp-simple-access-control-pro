@@ -941,12 +941,12 @@ msgstr "File non trovato."
 msgid "Not found"
 msgstr "Non trovato"
 
-#: src/ReservedArea/Download/ProtectedStorage.php:290
+#: src/ReservedArea/Download/ProtectedStorage.php:360
 msgid "Reserved area: protected files are reachable without logging in."
 msgstr "Area riservata: i file protetti sono raggiungibili senza login."
 
 #. translators: %s: folder name.
-#: src/ReservedArea/Download/ProtectedStorage.php:294
+#: src/ReservedArea/Download/ProtectedStorage.php:364
 #, php-format
 msgid "The web server ignores the .htaccess file of the \"%s\" folder (for example on nginx). Deny the access to that folder in the server configuration: see the plugin README."
 msgstr "Il web server ignora il file .htaccess della cartella \"%s\" (per esempio su nginx). Nega l'accesso a quella cartella nella configurazione del server: vedi il README del plugin."
@@ -1594,15 +1594,11 @@ msgstr "X-Sendfile (Apache con mod_xsendfile)"
 msgid "X-Accel-Redirect (nginx)"
 msgstr "X-Accel-Redirect (nginx)"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:123
-msgid "The web server sends large files faster than PHP. Choose it only if the server is configured for it."
-msgstr "Il web server invia i file grandi più velocemente di PHP. Sceglilo solo se il server è configurato per farlo."
-
-#: src/js/admin/reserved-area/components/GeneralTab.js:161
+#: src/js/admin/reserved-area/components/GeneralTab.js:168
 msgid "nginx internal location"
 msgstr "Location interna di nginx"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:165
+#: src/js/admin/reserved-area/components/GeneralTab.js:172
 msgid "The \"internal\" location that points to the protected files folder."
 msgstr "La location \"internal\" che punta alla cartella dei file protetti."
 
@@ -2069,10 +2065,18 @@ msgstr "Puoi aggiungere solo file che hai il permesso di modificare."
 msgid "The file type \"%s\" cannot be allowed: it is not valid, or the server or the browser could run it."
 msgstr "Il formato \"%s\" non si può ammettere: non è valido, oppure il server o il browser potrebbero eseguirlo."
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:135
+#: src/js/admin/reserved-area/components/GeneralTab.js:142
 msgid "Additional file types"
 msgstr "Formati di file aggiuntivi"
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:151
+#: src/js/admin/reserved-area/components/GeneralTab.js:158
 msgid "Extensions that WordPress does not accept, for example exe, msi or cab. Press Enter after each one. Only editors and administrators can upload them. File types that the server or the browser could run (php, html, js, svg…) are refused."
 msgstr "Estensioni che WordPress non accetta, per esempio exe, msi o cab. Premi Invio dopo ognuna. Possono caricarle solo editor e amministratori. I formati che il server o il browser potrebbero eseguire (php, html, js, svg…) vengono rifiutati."
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:124
+msgid "X-LiteSpeed-Location (LiteSpeed)"
+msgstr "X-LiteSpeed-Location (LiteSpeed)"
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:130
+msgid "The web server sends large files faster than PHP. Choose it only if the server is configured for it. On LiteSpeed it is needed for files over 2 GB."
+msgstr "Il web server invia i file grandi più velocemente di PHP. Sceglilo solo se il server è configurato per farlo. Su LiteSpeed serve per i file oltre i 2 GB."

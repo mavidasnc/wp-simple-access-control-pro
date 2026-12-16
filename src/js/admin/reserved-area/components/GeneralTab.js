@@ -119,9 +119,16 @@ export default function GeneralTab( { value, onChange } ) {
 									'wp-simple-access-control'
 								),
 							},
+							{
+								value: 'litespeed',
+								label: __(
+									'X-LiteSpeed-Location (LiteSpeed)',
+									'wp-simple-access-control'
+								),
+							},
 						] }
 						help={ __(
-							'The web server sends large files faster than PHP. Choose it only if the server is configured for it.',
+							'The web server sends large files faster than PHP. Choose it only if the server is configured for it. On LiteSpeed it is needed for files over 2 GB.',
 							'wp-simple-access-control'
 						) }
 						onChange={ ( delivery ) =>

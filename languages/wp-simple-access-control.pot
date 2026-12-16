@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T16:20:53+00:00\n"
+"POT-Creation-Date: 2026-12-16T16:34:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-simple-access-control\n"
@@ -857,12 +857,12 @@ msgstr ""
 msgid "Not found"
 msgstr ""
 
-#: src/ReservedArea/Download/ProtectedStorage.php:290
+#: src/ReservedArea/Download/ProtectedStorage.php:360
 msgid "Reserved area: protected files are reachable without logging in."
 msgstr ""
 
 #. translators: %s: folder name.
-#: src/ReservedArea/Download/ProtectedStorage.php:294
+#: src/ReservedArea/Download/ProtectedStorage.php:364
 #, php-format
 msgid "The web server ignores the .htaccess file of the \"%s\" folder (for example on nginx). Deny the access to that folder in the server configuration: see the plugin README."
 msgstr ""
@@ -1506,23 +1506,27 @@ msgstr ""
 msgid "X-Accel-Redirect (nginx)"
 msgstr ""
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:123
-msgid "The web server sends large files faster than PHP. Choose it only if the server is configured for it."
+#: src/js/admin/reserved-area/components/GeneralTab.js:124
+msgid "X-LiteSpeed-Location (LiteSpeed)"
 msgstr ""
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:135
+#: src/js/admin/reserved-area/components/GeneralTab.js:130
+msgid "The web server sends large files faster than PHP. Choose it only if the server is configured for it. On LiteSpeed it is needed for files over 2 GB."
+msgstr ""
+
+#: src/js/admin/reserved-area/components/GeneralTab.js:142
 msgid "Additional file types"
 msgstr ""
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:151
+#: src/js/admin/reserved-area/components/GeneralTab.js:158
 msgid "Extensions that WordPress does not accept, for example exe, msi or cab. Press Enter after each one. Only editors and administrators can upload them. File types that the server or the browser could run (php, html, js, svg…) are refused."
 msgstr ""
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:161
+#: src/js/admin/reserved-area/components/GeneralTab.js:168
 msgid "nginx internal location"
 msgstr ""
 
-#: src/js/admin/reserved-area/components/GeneralTab.js:165
+#: src/js/admin/reserved-area/components/GeneralTab.js:172
 msgid "The \"internal\" location that points to the protected files folder."
 msgstr ""
 

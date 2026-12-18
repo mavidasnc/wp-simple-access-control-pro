@@ -1,6 +1,6 @@
-# WP Simple Access Control
+# WP Simple Access Control Pro
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![License](https://img.shields.io/badge/license-GPL--2.0--or--later-green)
 ![PHP](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
 ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
@@ -45,7 +45,7 @@ The standalone login mode:
 **From the repository.**
 
 ```bash
-git clone https://github.com/miziomon/wp-simple-access-control.git
+git clone https://github.com/mavidasnc/wp-simple-access-control-pro.git wp-simple-access-control
 cd wp-simple-access-control
 composer install --no-dev --optimize-autoloader
 npm install && npm run build

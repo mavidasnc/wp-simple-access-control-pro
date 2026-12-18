@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name:       WP Simple Access Control
- * Plugin URI:        https://github.com/miziomon/wp-simple-access-control
+ * Plugin Name:       WP Simple Access Control Pro
+ * Plugin URI:        https://github.com/mavidasnc/wp-simple-access-control-pro
  * Description:       Restrict access to single contents and to single blocks by user role, with an inline login form and an access log.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
- * Author:            Maurizio Pelizzone
- * Author URI:        https://maurizio.mavida.com
+ * Author:            Mavida
+ * Author URI:        https://www.mavida.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wp-simple-access-control
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Costanti principali del plugin.
-define( 'WPSAC_VERSION', '0.1.0' );
+define( 'WPSAC_VERSION', '0.2.0' );
 define( 'WPSAC_PLUGIN_FILE', __FILE__ );
 define( 'WPSAC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPSAC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

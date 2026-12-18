@@ -1,5 +1,5 @@
 {
-	"name": "miziomon/wp-simple-access-control",
+	"name": "mavidasnc/wp-simple-access-control-pro",
 	"description": "Restrict access to single contents and to single blocks by user role, with an inline login form and an access log.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

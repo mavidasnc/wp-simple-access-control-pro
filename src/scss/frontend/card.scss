@@ -2,7 +2,7 @@
 // Card di un elemento riservato nella griglia.
 // Elementi: __media, __video, __body, __title, __title-link, __terms,
 //           __description, __downloads, __download, __download-link,
-//           __download-icon, __download-meta.
+//           __download-icon, __download-name, __download-meta.
 // Modificatori: __media--video.
 // Dipendenze: _variables.scss
 
@@ -10,7 +10,9 @@
 
 .wpsac-card {
 	--wpsac-accent: #{$wpsac-accent};
+	--wpsac-accent-contrast: #{$wpsac-accent-contrast};
 	--wpsac-border: #{$wpsac-border};
+	--wpsac-muted: #{$wpsac-muted};
 	--wpsac-radius: #{$wpsac-radius};
 
 	display: flex;
@@ -91,25 +93,45 @@
 		list-style: none;
 	}
 
-	// Icona a sinistra, nome e dettagli (tipo, peso) uno sotto l'altro.
+	// Pulsante a tutta larghezza: icona del tipo di file a sinistra, nome e
+	// dettagli (tipo, peso) uno sotto l'altro.
 	&__download-link {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: 0.4rem;
+		align-items: center;
+		column-gap: 0.6rem;
+		padding: 0.55rem 0.8rem;
+		border: 1px solid var(--wpsac-accent);
+		border-radius: var(--wpsac-radius);
 		color: var(--wpsac-accent);
 		font-weight: 600;
+		line-height: 1.3;
 		text-decoration: none;
 		overflow-wrap: anywhere;
+		transition: background-color 0.15s ease, color 0.15s ease;
+
+		&:hover,
+		&:focus-visible {
+			background: var(--wpsac-accent);
+			color: var(--wpsac-accent-contrast);
+		}
 	}
 
 	&__download-icon {
 		grid-row: span 2;
-		font-weight: 400;
+		width: 1.5rem;
+		height: 1.5rem;
+		font-size: 1.5rem;
 	}
 
 	&__download-meta {
+		color: var(--wpsac-muted);
 		font-size: 0.8em;
 		font-weight: 400;
-		opacity: 0.7;
+
+		.wpsac-card__download-link:hover &,
+		.wpsac-card__download-link:focus-visible & {
+			color: inherit;
+		}
 	}
 }

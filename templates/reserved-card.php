@@ -10,10 +10,10 @@
  * - url         string      Pagina dell'elemento.
  * - image       string      HTML dell'immagine in evidenza (generato da WordPress), vuoto se assente.
  * - description string      Descrizione breve (testo semplice), vuota se nascosta.
- * - downloads   array       File: url, name, file, size, ext (vuoto se nascosti).
+ * - downloads   array       File: url, name, label (nome, o "Download" se uguale al titolo), file, size, ext, icon (dashicon) (vuoto se nascosti).
+ * - terms       array       Nomi delle categorie, senza quelle che si chiamano come l'elemento.
  * - zip_url     string      Link "Scarica tutto", vuoto se non disponibile.
  * - video       array|null  Video: type (embed|file), html (embed), src, mime.
- * - terms       array       Nomi delle categorie.
  *
  * @package WPSimpleAccessControl
  *
@@ -58,8 +58,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php foreach ( $args['downloads'] as $wpsac_download ) : ?>
 				<li class="wpsac-card__download">
 					<a class="wpsac-card__download-link" href="<?php echo esc_url( $wpsac_download['url'] ); ?>" rel="nofollow">
-						<span class="wpsac-card__download-icon" aria-hidden="true">&#8681;</span>
-						<?php echo esc_html( $wpsac_download['name'] ); ?>
+						<span class="dashicons <?php echo esc_attr( $wpsac_download['icon'] ); ?> wpsac-card__download-icon" aria-hidden="true"></span>
+						<span class="wpsac-card__download-name">
+							<?php echo esc_html( $wpsac_download['label'] ); ?>
+							<?php if ( $wpsac_download['label'] !== $wpsac_download['name'] ) : ?>
+								<?php // Senza il nome del file i link "Download" sarebbero tutti uguali per uno screen reader. ?>
+								<span class="screen-reader-text"><?php echo esc_html( $wpsac_download['name'] ); ?></span>
+							<?php endif; ?>
+						</span>
 						<span class="wpsac-card__download-meta"><?php echo esc_html( trim( $wpsac_download['ext'] . ' · ' . $wpsac_download['size'], ' ·' ) ); ?></span>
 					</a>
 				</li>

@@ -33,7 +33,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<ul class="wpsac-item__downloads">
 			<?php foreach ( $args['downloads'] as $wpsac_download ) : ?>
 				<li class="wpsac-item__download">
-					<a class="wpsac-item__download-link" href="<?php echo esc_url( $wpsac_download['url'] ); ?>" rel="nofollow"><?php echo esc_html( $wpsac_download['name'] ); ?></a>
+					<a class="wpsac-item__download-link" href="<?php echo esc_url( $wpsac_download['url'] ); ?>" rel="nofollow">
+						<span class="dashicons <?php echo esc_attr( $wpsac_download['icon'] ); ?> wpsac-item__download-icon" aria-hidden="true"></span>
+						<span class="wpsac-item__download-name"><?php echo esc_html( $wpsac_download['name'] ); ?></span>
+					</a>
 					<span class="wpsac-item__download-meta"><?php echo esc_html( trim( $wpsac_download['ext'] . ' · ' . $wpsac_download['size'], ' ·' ) ); ?></span>
 				</li>
 			<?php endforeach; ?>

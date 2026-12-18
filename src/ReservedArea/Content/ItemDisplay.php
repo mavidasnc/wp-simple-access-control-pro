@@ -82,6 +82,7 @@ class ItemDisplay {
 		}
 
 		Assets::enqueue();
+		wp_enqueue_style( 'dashicons' ); // Icone dei file.
 
 		return $content . Template::render( 'reserved-item', $item );
 	}

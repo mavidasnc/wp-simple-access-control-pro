@@ -6,6 +6,14 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e il p
 
 ## [Unreleased]
 
+### Changed
+
+- Card della griglia dell'area riservata: ogni file è un pulsante a tutta larghezza con l'icona del tipo di file (dashicons ricavate dall'estensione: archivio, PDF, documento, testo, foglio di calcolo, immagine, video, audio, programma) e, se il file si chiama come l'elemento, l'etichetta "Download" al posto del titolo ripetuto (il nome del file resta per gli screen reader, in `.screen-reader-text`); le categorie con lo stesso nome dell'elemento non vengono più mostrate. Nuove chiavi `label` e `icon` nei file passati ai template `reserved-card` e `reserved-item` (anche la pagina dell'elemento mostra l'icona).
+
+### Fixed
+
+- Tipo e peso dei file (card e pagina dell'elemento) in grigio scuro (`--wpsac-muted`) invece che con `opacity: .7`, che con un colore di accento chiaro scendeva sotto il contrasto minimo AA.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

@@ -91,6 +91,8 @@ class ContentGridBlock {
 			return $this->guest_fallback( (string) ( $a['guestFallback'] ?? 'login' ) );
 		}
 
+		wp_enqueue_style( 'dashicons' ); // Icone dei file.
+
 		$page_arg = 'wpsac_p_' . $type->slug;
 		$term_arg = 'wpsac_t_' . $type->slug;
 

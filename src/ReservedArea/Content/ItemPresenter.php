@@ -85,12 +85,18 @@ class ItemPresenter {
 					continue;
 				}
 
+				$name = get_the_title( $attachment_id );
+				$ext  = strtoupper( (string) pathinfo( $path, PATHINFO_EXTENSION ) );
+
 				$data['downloads'][] = array(
-					'url'  => $this->downloads->url( $post->ID, $attachment_id ),
-					'name' => get_the_title( $attachment_id ),
-					'file' => wp_basename( $path ),
-					'size' => (string) size_format( (int) filesize( $path ) ),
-					'ext'  => strtoupper( (string) pathinfo( $path, PATHINFO_EXTENSION ) ),
+					'url'   => $this->downloads->url( $post->ID, $attachment_id ),
+					'name'  => $name,
+					// Nella card un file con lo stesso nome dell'elemento ripeterebbe il titolo.
+					'label' => self::same_text( $name, $data['title'] ) ? __( 'Download', 'wp-simple-access-control' ) : $name,
+					'file'  => wp_basename( $path ),
+					'size'  => (string) size_format( (int) filesize( $path ) ),
+					'ext'   => $ext,
+					'icon'  => self::icon_for( $ext ),
 				);
 			}
 
@@ -104,11 +110,66 @@ class ItemPresenter {
 		}
 
 		if ( $type->has_field( 'taxonomy' ) ) {
-			$terms         = get_the_terms( $post, $type->taxonomy() );
-			$data['terms'] = is_array( $terms ) ? wp_list_pluck( $terms, 'name' ) : array();
+			$terms = get_the_terms( $post, $type->taxonomy() );
+			$names = is_array( $terms ) ? wp_list_pluck( $terms, 'name' ) : array();
+
+			// Una categoria che si chiama come l'elemento non aggiunge informazioni.
+			$data['terms'] = array_values(
+				array_filter(
+					$names,
+					static fn( $name ): bool => ! self::same_text( (string) $name, $data['title'] )
+				)
+			);
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Dashicon per l'estensione di un file.
+	 *
+	 * @param string $ext Estensione (maiuscola o minuscola, senza punto).
+	 * @return string Classe dashicons.
+	 */
+	public static function icon_for( string $ext ): string {
+		$groups = array(
+			'dashicons-media-archive'     => array( 'zip', 'rar', '7z', 'tar', 'gz', 'tgz', 'bz2', 'cab' ),
+			'dashicons-pdf'               => array( 'pdf' ),
+			'dashicons-media-document'    => array( 'doc', 'docx', 'odt', 'rtf', 'pages' ),
+			'dashicons-media-text'        => array( 'txt', 'md', 'log', 'ini', 'inf', 'xml', 'json' ),
+			'dashicons-media-spreadsheet' => array( 'xls', 'xlsx', 'ods', 'csv', 'numbers' ),
+			'dashicons-media-interactive' => array( 'ppt', 'pptx', 'odp', 'key' ),
+			'dashicons-format-image'      => array( 'jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'bmp', 'tif', 'tiff' ),
+			'dashicons-media-video'       => array( 'mp4', 'm4v', 'mov', 'avi', 'webm', 'mkv' ),
+			'dashicons-media-audio'       => array( 'mp3', 'wav', 'ogg', 'm4a', 'flac' ),
+			'dashicons-desktop'           => array( 'exe', 'msi', 'msu', 'dmg', 'pkg', 'apk' ),
+		);
+
+		$ext = strtolower( $ext );
+
+		foreach ( $groups as $icon => $extensions ) {
+			if ( in_array( $ext, $extensions, true ) ) {
+				return $icon;
+			}
+		}
+
+		return 'dashicons-media-default';
+	}
+
+	/**
+	 * Due testi uguali a meno di maiuscole, spazi ai lati ed entità HTML.
+	 *
+	 * I titoli arrivano da get_the_title() (`&#038;`), i nomi dei termini dal database
+	 * (`&amp;`): si confrontano decodificati.
+	 *
+	 * @param string $a Primo testo.
+	 * @param string $b Secondo testo.
+	 * @return bool
+	 */
+	private static function same_text( string $a, string $b ): bool {
+		$normalize = static fn( string $text ): string => mb_strtolower( trim( html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+
+		return '' !== $normalize( $a ) && $normalize( $a ) === $normalize( $b );
 	}
 
 	/**
